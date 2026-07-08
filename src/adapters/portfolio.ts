@@ -32,6 +32,7 @@ export function toShowcaseCardProps(proj: Project) {
     subtitle: proj.title,
     description: proj.description,
     tags: proj.tags,
+    link: proj.link,
   };
 }
 

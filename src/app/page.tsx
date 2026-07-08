@@ -56,7 +56,9 @@ export default function HomePage() {
           sectionId="projects"
           title={t.sections.projects}
           items={t.data.projects}
-          renderItem={(proj, i) => <ShowcaseCard {...toShowcaseCardProps(proj)} index={i} />}
+          renderItem={(proj, i) => (
+            <ShowcaseCard {...toShowcaseCardProps(proj)} index={i} linkLabel={t.common.visitSite} />
+          )}
         />,
         <Timeline
           key="education"

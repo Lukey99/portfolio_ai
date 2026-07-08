@@ -30,4 +30,17 @@ describe('ShowcaseCard', () => {
     expect(screen.getAllByText('React')[0]).toBeInTheDocument();
     expect(screen.getByText('TypeScript')).toBeInTheDocument();
   });
+
+  it("n'affiche pas de bouton de lien si aucun lien n'est fourni", () => {
+    render(<ShowcaseCard {...base} />);
+    expect(screen.queryByRole('link')).not.toBeInTheDocument();
+  });
+
+  it('affiche un bouton qui ouvre le lien dans un nouvel onglet quand un lien est fourni', () => {
+    render(<ShowcaseCard {...base} link="https://example.com" linkLabel="Voir le site" />);
+    const link = screen.getByRole('link', { name: 'Voir le site' });
+    expect(link).toHaveAttribute('href', 'https://example.com');
+    expect(link).toHaveAttribute('target', '_blank');
+    expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+  });
 });

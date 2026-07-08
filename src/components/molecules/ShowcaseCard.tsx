@@ -1,7 +1,19 @@
-'use client';
+import { Tag, Button } from '@/components/atoms';
 
-import { useRef, useState } from 'react';
-import { Tag } from '@/components/atoms';
+const ArrowUpRightIcon = () => (
+  <svg
+    width="14"
+    height="14"
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke="currentColor"
+    strokeWidth="2"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M7 17L17 7M7 7h10v10" />
+  </svg>
+);
 
 interface ShowcaseCardProps {
   period: string;
@@ -10,6 +22,8 @@ interface ShowcaseCardProps {
   description: string[];
   tags: string[];
   index: number;
+  link?: string;
+  linkLabel?: string;
 }
 
 export function ShowcaseCard({
@@ -19,39 +33,14 @@ export function ShowcaseCard({
   description,
   tags,
   index,
+  link,
+  linkLabel,
 }: ShowcaseCardProps) {
-  const cardRef = useRef<HTMLDivElement>(null);
-  const [tilt, setTilt] = useState({ x: 0, y: 0, hover: false });
-
-  const onMove = (e: React.MouseEvent<HTMLDivElement>) => {
-    if (!cardRef.current) return;
-    const r = cardRef.current.getBoundingClientRect();
-    setTilt({
-      x: -((e.clientY - r.top) / r.height - 0.5) * 7,
-      y: ((e.clientX - r.left) / r.width - 0.5) * 7,
-      hover: true,
-    });
-  };
-
-  const onLeave = () => setTilt({ x: 0, y: 0, hover: false });
-
   return (
-    <div
-      className={`reveal reveal-s${index}`}
-      ref={cardRef}
-      onMouseMove={onMove}
-      onMouseLeave={onLeave}
-      style={{ perspective: '1000px', cursor: 'default' }}
-    >
+    <div className={`reveal reveal-s${index}`}>
       <div
         className="glass-card"
-        style={{
-          padding: '2.5rem 3rem',
-          position: 'relative',
-          overflow: 'hidden',
-          transform: `perspective(1000px) rotateX(${tilt.x}deg) rotateY(${tilt.y}deg)`,
-          transition: tilt.hover ? 'transform 0.1s ease-out' : 'transform 0.5s ease-out',
-        }}
+        style={{ padding: '2.5rem 3rem', position: 'relative', overflow: 'hidden' }}
       >
         <div className="gradient-top-border" />
 
@@ -76,11 +65,18 @@ export function ShowcaseCard({
           ))}
         </ul>
 
-        <div className="sc-tags">
+        <div className="sc-tags" style={{ marginBottom: link ? '1.75rem' : 0 }}>
           {tags.map(tag => (
             <Tag key={tag}>{tag}</Tag>
           ))}
         </div>
+
+        {link && (
+          <Button variant="primary" href={link} target="_blank">
+            {linkLabel}
+            <ArrowUpRightIcon />
+          </Button>
+        )}
       </div>
     </div>
   );

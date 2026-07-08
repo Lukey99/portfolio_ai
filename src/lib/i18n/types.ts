@@ -13,6 +13,7 @@ export interface Translations {
     switchLocale: string;
     contactCta: string;
     seeRepo: string;
+    visitSite: string;
   };
 
   // ── Header ──────────────────────────────────────────────────
@@ -75,6 +76,7 @@ export interface Translations {
       period: string;
       description: string[];
       tags: string[];
+      link?: string;
     }[];
     languages: { name: string; level: string }[];
     interests: { name: string; description: string; icon: string }[];

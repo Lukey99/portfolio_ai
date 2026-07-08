@@ -6,6 +6,7 @@ export const en: Translations = {
     switchLocale: 'FR',
     contactCta: 'Contact me',
     seeRepo: 'See repo',
+    visitSite: 'Visit site',
   },
 
   // ── Header ──────────────────────────────────────────────────
@@ -162,6 +163,22 @@ export const en: Translations = {
           'Collaborating on branding, visual universe and interface consistency',
         ],
         tags: ['Shopify', 'Front-End', 'Art Direction', 'Branding', 'UI/UX'],
+        link: 'https://aerin-studio.com',
+      },
+      {
+        id: 'fenrir',
+        title: 'Full-Stack Developer',
+        company: 'Fenrir (Gym Tracker)',
+        period: '2026 — Present',
+        description: [
+          'Designing a workout-tracking app for my own personal use at the gym',
+          'Full-stack development with Next.js, TypeScript, Prisma and PostgreSQL',
+          'Building a program builder and a real-time workout tracker',
+          'Implementing a progress engine with estimated 1RM and trend charts',
+          'Secure authentication, end-to-end tests (Playwright) and deployment on Vercel',
+        ],
+        tags: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Full-Stack'],
+        link: 'https://fenrir-steel.vercel.app/',
       },
     ],
     languages: [

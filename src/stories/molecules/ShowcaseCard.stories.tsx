@@ -14,6 +14,8 @@ const meta = {
     subtitle: { control: 'text' },
     description: { control: 'object' },
     tags: { control: 'object' },
+    link: { control: 'text' },
+    linkLabel: { control: 'text' },
   },
   args: {
     index: 0,
@@ -33,6 +35,13 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Default: Story = {};
+
+export const WithLink: Story = {
+  args: {
+    link: 'https://example.com',
+    linkLabel: 'Voir le site',
+  },
+};
 
 export const SideProject: Story = {
   args: {

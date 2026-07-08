@@ -163,6 +163,22 @@ export const portfolioData: Portfolio = {
         "Collaboration sur le branding, l'univers visuel et la cohérence des interfaces",
       ],
       tags: ['Shopify', 'Front-End', 'Direction Artistique', 'Branding', 'UI/UX'],
+      link: 'https://aerin-studio.com',
+    },
+    {
+      id: 'fenrir',
+      title: 'Développeur Full-Stack',
+      company: 'Fenrir (Gym Tracker)',
+      period: '2026 — Présent',
+      description: [
+        "Conception d'une application de suivi de performances sportives pour mon usage personnel en salle de sport",
+        'Développement full-stack avec Next.js, TypeScript, Prisma et PostgreSQL',
+        "Création d'un constructeur de programmes et d'un tracker de séance en temps réel",
+        "Mise en place d'un moteur de progression avec estimation de 1RM et graphiques de tendance",
+        'Authentification sécurisée, tests end-to-end (Playwright) et déploiement sur Vercel',
+      ],
+      tags: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Full-Stack'],
+      link: 'https://fenrir-steel.vercel.app/',
     },
   ],
 };

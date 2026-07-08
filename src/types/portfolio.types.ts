@@ -51,6 +51,7 @@ export interface Project {
   period: string;
   description: string[];
   tags: string[];
+  link?: string;
 }
 
 export interface Portfolio {
