@@ -183,14 +183,28 @@ export function SubScoreCard({
   const count = useCount(q.score, parentInView, 900 + index * 100);
   const [hovered, setHovered] = useState(false);
   const [pos, setPos] = useState({ top: 0, left: 0 });
+  const [mounted, setMounted] = useState(false);
   const cardRef = useRef<HTMLDivElement>(null);
+  useEffect(() => setMounted(true), []);
 
-  const handleMouseEnter = () => {
+  const tooltipId = `score-tooltip-${q.label.replace(/\W+/g, '-').toLowerCase()}`;
+
+  // The explanation opens on hover, keyboard focus and tap; it closes on leave, blur and Escape
+  const open = () => {
     if (cardRef.current) {
       const r = cardRef.current.getBoundingClientRect();
       setPos({ top: r.top - 12, left: r.left + r.width / 2 });
     }
     setHovered(true);
+  };
+  const close = () => setHovered(false);
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    if (e.key === 'Escape') close();
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      if (hovered) close();
+      else open();
+    }
   };
 
   return (
@@ -199,8 +213,17 @@ export function SubScoreCard({
       initial={{ opacity: 0, x: 12 }}
       animate={parentInView ? { opacity: 1, x: 0 } : {}}
       transition={{ delay: 0.3 + index * 0.1, duration: 0.4 }}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={() => setHovered(false)}
+      onMouseEnter={open}
+      onMouseLeave={close}
+      onFocus={open}
+      onBlur={close}
+      // Focus already opens it; click only matters for touch (no hover). Tapping elsewhere blurs.
+      onClick={open}
+      onKeyDown={onKeyDown}
+      role="button"
+      tabIndex={0}
+      aria-expanded={hovered}
+      aria-describedby={hovered ? tooltipId : undefined}
       style={{
         position: 'relative',
         background: 'var(--card-bg)',
@@ -262,82 +285,90 @@ export function SubScoreCard({
           {q.desc}
         </div>
       </div>
-      <AnimatePresence>
-        {hovered &&
-          createPortal(
-            <motion.div
-              initial={{ opacity: 0, y: 6, scale: 0.96 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 6, scale: 0.96 }}
-              transition={{ duration: 0.15 }}
-              style={{
-                position: 'fixed',
-                top: pos.top,
-                left: pos.left,
-                transform: 'translateX(-50%) translateY(-100%)',
-                zIndex: 9999,
-                width: '240px',
-                background: 'var(--menu-bg)',
-                border: `1px solid ${mix(q.color, 21)}`,
-                borderRadius: '0.85rem',
-                padding: '1rem 1.1rem',
-                boxShadow: `0 12px 40px rgba(0,0,0,0.3), 0 0 0 1px ${mix(q.color, 8)}`,
-                pointerEvents: 'none',
-              }}
-            >
-              <div
+      {/* AnimatePresence must sit inside the portal: it ignores portal children */}
+      {mounted &&
+        createPortal(
+          <AnimatePresence>
+            {hovered && (
+              <motion.div
+                key={tooltipId}
+                id={tooltipId}
+                role="tooltip"
+                // Centred above the card: x/y are motion transforms, so a CSS
+                // `transform` here would be overwritten by the animation.
+                initial={{ opacity: 0, y: '-94%', scale: 0.96 }}
+                animate={{ opacity: 1, y: '-100%', scale: 1 }}
+                exit={{ opacity: 0, y: '-94%', scale: 0.96 }}
+                transition={{ duration: 0.15 }}
                 style={{
-                  position: 'absolute',
-                  bottom: '-5px',
-                  left: '50%',
-                  transform: 'translateX(-50%) rotate(45deg)',
-                  width: '10px',
-                  height: '10px',
+                  position: 'fixed',
+                  top: pos.top,
+                  left: pos.left,
+                  x: '-50%',
+                  zIndex: 9999,
+                  width: '240px',
                   background: 'var(--menu-bg)',
-                  borderRight: `1px solid ${mix(q.color, 21)}`,
-                  borderBottom: `1px solid ${mix(q.color, 21)}`,
-                }}
-              />
-              <div
-                style={{
-                  fontSize: 'var(--text-xs)',
-                  fontWeight: 800,
-                  color: q.color,
-                  marginBottom: '0.45rem',
+                  border: `1px solid ${mix(q.color, 21)}`,
+                  borderRadius: '0.85rem',
+                  padding: '1rem 1.1rem',
+                  boxShadow: `0 12px 40px rgba(0,0,0,0.3), 0 0 0 1px ${mix(q.color, 8)}`,
+                  pointerEvents: 'none',
                 }}
               >
-                {q.popover.title}
-              </div>
-              <div
-                style={{
-                  fontSize: '0.63rem',
-                  color: 'var(--fg-muted)',
-                  lineHeight: 1.55,
-                  marginBottom: '0.6rem',
-                }}
-              >
-                {q.popover.body}
-              </div>
-              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.28rem' }}>
-                {q.popover.items.map(item => (
-                  <div
-                    key={item}
-                    style={{
-                      display: 'flex',
-                      gap: '0.4rem',
-                      fontSize: '0.62rem',
-                      color: 'var(--fg-muted)',
-                    }}
-                  >
-                    <span style={{ color: q.color, flexShrink: 0 }}>›</span>
-                    <span>{item}</span>
-                  </div>
-                ))}
-              </div>
-            </motion.div>,
-            document.body
-          )}
-      </AnimatePresence>
+                <div
+                  style={{
+                    position: 'absolute',
+                    bottom: '-5px',
+                    left: '50%',
+                    transform: 'translateX(-50%) rotate(45deg)',
+                    width: '10px',
+                    height: '10px',
+                    background: 'var(--menu-bg)',
+                    borderRight: `1px solid ${mix(q.color, 21)}`,
+                    borderBottom: `1px solid ${mix(q.color, 21)}`,
+                  }}
+                />
+                <div
+                  style={{
+                    fontSize: 'var(--text-xs)',
+                    fontWeight: 800,
+                    color: q.color,
+                    marginBottom: '0.45rem',
+                  }}
+                >
+                  {q.popover.title}
+                </div>
+                <div
+                  style={{
+                    fontSize: '0.63rem',
+                    color: 'var(--fg-muted)',
+                    lineHeight: 1.55,
+                    marginBottom: '0.6rem',
+                  }}
+                >
+                  {q.popover.body}
+                </div>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.28rem' }}>
+                  {q.popover.items.map(item => (
+                    <div
+                      key={item}
+                      style={{
+                        display: 'flex',
+                        gap: '0.4rem',
+                        fontSize: '0.62rem',
+                        color: 'var(--fg-muted)',
+                      }}
+                    >
+                      <span style={{ color: q.color, flexShrink: 0 }}>›</span>
+                      <span>{item}</span>
+                    </div>
+                  ))}
+                </div>
+              </motion.div>
+            )}
+          </AnimatePresence>,
+          document.body
+        )}
     </motion.div>
   );
 }

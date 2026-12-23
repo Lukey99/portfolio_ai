@@ -262,6 +262,7 @@ export const fr: Translations = {
         'Route handlers Next.js qui exposent les données du portfolio. Cliquez sur un endpoint pour exécuter un fetch en direct.',
     },
     idleText: 'Sélectionnez un endpoint',
+    responseLabel: 'Réponse JSON',
     errorLabel: 'Erreur',
     endpoints: [
       { label: 'Portfolio', desc: 'Intégralité des données du portfolio.' },
