@@ -17,6 +17,7 @@ export default defineConfig({
     command: 'npm run dev',
     url: 'http://localhost:3000',
     reuseExistingServer: !process.env.CI,
-    timeout: 120_000,
+    // `next dev` can take well over 2 min to boot and compile on slow disks
+    timeout: 300_000,
   },
 });
