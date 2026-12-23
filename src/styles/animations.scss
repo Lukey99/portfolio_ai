@@ -766,6 +766,7 @@ $gradient: linear-gradient(135deg, $violet 0%, $cyan 100%);
   padding: 9rem 1.5rem 3rem;
   text-align: center;
   position: relative;
+  overflow: hidden; // the 600px glow must not widen the page on mobile
 
   &__glow {
     position: absolute;
@@ -844,6 +845,8 @@ $gradient: linear-gradient(135deg, $violet 0%, $cyan 100%);
   font-size: var(--text-xs);
   color: rgba(var(--fg-rgb), 0.35);
   font-family: monospace;
+  min-width: 0;
+  overflow-wrap: anywhere; // long file paths must wrap on 320px screens
 }
 
 .suite-card__list {
