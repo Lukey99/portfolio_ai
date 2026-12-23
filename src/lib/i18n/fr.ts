@@ -18,6 +18,10 @@ export const fr: Translations = {
     themeDark: 'Passer en mode sombre',
     menuOpen: 'Ouvrir le menu',
     menuClose: 'Fermer le menu',
+    switchLocaleLabel: 'Switch to English',
+    skipToContent: 'Aller au contenu',
+    homeLabel: 'Kévin Nguyen — accueil',
+    mobileNavLabel: 'Navigation principale',
   },
 
   // ── Tech page intro ─────────────────────────────────────────
@@ -35,7 +39,7 @@ export const fr: Translations = {
       { value: '4', label: 'Entreprises' },
       { value: '925', label: 'TOEIC anglais' },
     ],
-    scrollLabel: 'Scroll',
+    scrollLabel: 'Défiler',
   },
 
   // ── Portfolio sections ───────────────────────────────────────
@@ -196,6 +200,7 @@ export const fr: Translations = {
 
   // ── Contact page ─────────────────────────────────────────────
   contact: {
+    eyebrow: '01 — Contact',
     title: 'Travaillons ensemble',
     emailLabel: 'Mon adresse email',
     emailCta: 'Envoyer un email',

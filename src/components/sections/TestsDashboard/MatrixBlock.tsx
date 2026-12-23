@@ -24,7 +24,7 @@ export function MatrixBlock() {
               <span
                 style={{
                   fontSize: '0.58rem',
-                  color: 'rgba(var(--fg-rgb), 0.3)',
+                  color: 'var(--fg-subtle)',
                   fontWeight: 600,
                   textTransform: 'uppercase',
                   letterSpacing: '0.1em',
@@ -42,7 +42,7 @@ export function MatrixBlock() {
                     style={{
                       fontSize: '0.62rem',
                       fontWeight: 700,
-                      color: isActive ? COL_COLORS[col] : 'rgba(var(--fg-rgb), 0.45)',
+                      color: isActive ? COL_COLORS[col] : 'var(--fg-subtle)',
                       background: isActive ? mix(COL_COLORS[col], 9) : 'transparent',
                       border: `1px solid ${isActive ? mix(COL_COLORS[col], 31) : 'rgba(var(--overlay-rgb), 0.12)'}`,
                       borderRadius: '999px',
@@ -59,9 +59,7 @@ export function MatrixBlock() {
               );
             })}
             <th style={{ paddingBottom: '0.75rem', textAlign: 'right' }}>
-              <span
-                style={{ fontSize: '0.58rem', color: 'rgba(var(--fg-rgb), 0.3)', fontWeight: 600 }}
-              >
+              <span style={{ fontSize: '0.58rem', color: 'var(--fg-subtle)', fontWeight: 600 }}>
                 {t.testsDashboard.covColLabel}
               </span>
             </th>
@@ -101,7 +99,7 @@ export function MatrixBlock() {
                     <span
                       style={{
                         fontSize: 'var(--text-xs)',
-                        color: isHovered ? 'var(--fg)' : 'rgba(var(--fg-rgb), 0.6)',
+                        color: isHovered ? 'var(--fg)' : 'var(--fg-muted)',
                         fontFamily: 'monospace',
                         transition: 'color 0.15s',
                         whiteSpace: 'nowrap',
@@ -148,10 +146,10 @@ export function MatrixBlock() {
                       fontFamily: 'monospace',
                       color:
                         pct === 100
-                          ? '#4ade80'
+                          ? 'var(--t-organism)'
                           : pct >= 60
-                            ? '#f59e0b'
-                            : 'rgba(var(--fg-rgb), 0.3)',
+                            ? 'var(--t-a11y)'
+                            : 'var(--fg-subtle)',
                     }}
                   >
                     {pct}%
@@ -178,7 +176,7 @@ export function MatrixBlock() {
             <span
               style={{
                 fontSize: '0.6rem',
-                color: 'rgba(var(--fg-rgb), 0.38)',
+                color: 'var(--fg-subtle)',
                 textTransform: 'capitalize',
               }}
             >
@@ -195,7 +193,7 @@ export function MatrixBlock() {
               background: 'var(--t-unit)',
             }}
           />
-          <span style={{ fontSize: '0.6rem', color: 'rgba(var(--fg-rgb), 0.38)' }}>
+          <span style={{ fontSize: '0.6rem', color: 'var(--fg-subtle)' }}>
             {t.testsDashboard.coveredLabel}
           </span>
           <div
@@ -207,7 +205,7 @@ export function MatrixBlock() {
               marginLeft: '0.5rem',
             }}
           />
-          <span style={{ fontSize: '0.6rem', color: 'rgba(var(--fg-rgb), 0.38)' }}>
+          <span style={{ fontSize: '0.6rem', color: 'var(--fg-subtle)' }}>
             {t.testsDashboard.notCoveredLabel}
           </span>
         </div>

@@ -27,6 +27,18 @@ const letterVariants = {
   }),
 };
 
+// Each letter is masked while it rises from below. The extra top padding
+// (cancelled by a negative margin) keeps accents such as É inside the mask
+// despite the tight line-height. overflow:hidden is used rather than
+// clip-path, which would break the background-clip:text gradient.
+const LETTER_MASK: CSSProperties = {
+  display: 'inline-block',
+  overflow: 'hidden',
+  lineHeight: 'inherit',
+  paddingTop: '0.2em',
+  marginTop: '-0.2em',
+};
+
 export function AnimatedText({
   text,
   className,
@@ -44,20 +56,18 @@ export function AnimatedText({
 
   if (!mounted) {
     return (
-      <span className={cls} style={style} aria-label={text}>
+      <span className={cls} style={style}>
         {text}
       </span>
     );
   }
 
   return (
-    <span className={cls} style={style} aria-label={text}>
+    <span className={cls} style={style}>
+      {/* Read once as a word by screen readers; the split letters are decorative */}
+      <span className="sr-only">{text}</span>
       {text.split('').map((letter, i) => (
-        <span
-          key={`${i}-${letter}`}
-          aria-hidden="true"
-          style={{ display: 'inline-block', overflow: 'hidden', lineHeight: 'inherit' }}
-        >
+        <span key={`${i}-${letter}`} aria-hidden="true" style={LETTER_MASK}>
           <motion.span
             custom={i + delay / 0.05}
             variants={letterVariants}

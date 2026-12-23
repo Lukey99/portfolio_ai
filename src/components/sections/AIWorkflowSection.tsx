@@ -5,7 +5,7 @@ import { motion, useInView } from 'motion/react';
 import { useReveal } from '@/hooks/useReveal';
 import { useLocale } from '@/contexts/LocaleContext';
 import { SectionTitle } from '@/components/molecules';
-import { VIOLET, CYAN, va } from '@/lib/colors';
+import { VIOLET, CYAN, va, accentText } from '@/lib/colors';
 
 const TOOLS = [
   {
@@ -126,7 +126,7 @@ export function AIWorkflowSection() {
                 border: `1px solid ${tool.border}`,
                 fontSize: 'var(--text-sm)',
                 fontWeight: 600,
-                color: tool.color,
+                color: accentText(tool.color),
               }}
             >
               {tool.icon}

@@ -3,9 +3,12 @@ import { describe, it, expect } from 'vitest';
 import { SectionTitle } from './SectionTitle';
 
 describe('SectionTitle', () => {
-  it('affiche le numéro watermark', () => {
-    render(<SectionTitle number="03" label="IA" title="Mon titre" />);
-    expect(screen.getByText('03')).toBeInTheDocument();
+  it('affiche le numéro watermark en décoratif (pseudo-élément, masqué)', () => {
+    const { container } = render(<SectionTitle number="03" label="IA" title="Mon titre" />);
+    const watermark = container.querySelector('.section-watermark');
+    expect(watermark).toHaveAttribute('data-number', '03');
+    expect(watermark).toHaveAttribute('aria-hidden', 'true');
+    expect(watermark).toBeEmptyDOMElement();
   });
 
   it('affiche le label avec le numéro', () => {

@@ -4,7 +4,7 @@ import './globals.css';
 import '@/styles/animations.scss';
 import { Header } from '@/components/organisms/Header';
 import { CustomCursor } from '@/components/organisms/CustomCursor';
-import { LocaleProvider } from '@/contexts/LocaleContext';
+import { Providers } from './providers';
 
 const inter = Inter({
   subsets: ['latin'],
@@ -38,11 +38,13 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         />
       </head>
       <body suppressHydrationWarning>
-        <LocaleProvider>
+        <Providers>
           <CustomCursor />
           <Header />
-          {children}
-        </LocaleProvider>
+          <main id="main-content" tabIndex={-1} style={{ outline: 'none' }}>
+            {children}
+          </main>
+        </Providers>
       </body>
     </html>
   );

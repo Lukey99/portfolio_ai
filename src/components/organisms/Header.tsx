@@ -9,6 +9,7 @@ import { useLocale } from '@/contexts/LocaleContext';
 
 const SunIcon = () => (
   <svg
+    aria-hidden="true"
     width="16"
     height="16"
     viewBox="0 0 24 24"
@@ -25,6 +26,7 @@ const SunIcon = () => (
 
 const MoonIcon = () => (
   <svg
+    aria-hidden="true"
     width="16"
     height="16"
     viewBox="0 0 24 24"
@@ -39,7 +41,7 @@ const MoonIcon = () => (
 );
 
 const GitHubIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
     <path d="M12 2C6.477 2 2 6.477 2 12c0 4.42 2.865 8.166 6.839 9.489.5.092.682-.217.682-.482 0-.237-.008-.866-.013-1.7-2.782.603-3.369-1.342-3.369-1.342-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.087 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.268 2.75 1.026A9.578 9.578 0 0112 6.836c.85.004 1.705.114 2.504.336 1.909-1.294 2.747-1.026 2.747-1.026.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.741 0 .267.18.578.688.48C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z" />
   </svg>
 );
@@ -65,6 +67,7 @@ export function Header() {
   const { t, locale, setLocale } = useLocale();
   const pathname = usePathname();
   const firstMenuLinkRef = useRef<HTMLAnchorElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   const NAV_LINKS = [
     { href: '/', label: t.header.navPortfolio },
@@ -93,19 +96,28 @@ export function Header() {
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') setMenuOpen(false);
+      if (e.key === 'Escape') {
+        setMenuOpen(false);
+        menuButtonRef.current?.focus();
+      }
     };
     document.addEventListener('keydown', onKey);
     return () => document.removeEventListener('keydown', onKey);
   }, [menuOpen]);
 
+  const isCurrentPage = (href: string) =>
+    href === '/' ? pathname === '/' : pathname.startsWith(href);
+
   const isActive = (href: string) => {
     if (clickedHref !== null) return clickedHref === href;
-    return href === '/' ? pathname === '/' : pathname.startsWith(href);
+    return isCurrentPage(href);
   };
 
   return (
     <>
+      <a href="#main-content" className="skip-link">
+        {t.header.skipToContent}
+      </a>
       <header
         style={{
           position: 'fixed',
@@ -135,6 +147,7 @@ export function Header() {
           {/* Logo */}
           <Link
             href="/"
+            aria-label={t.header.homeLabel}
             style={{
               fontSize: 'var(--text-base)',
               fontWeight: 700,
@@ -144,16 +157,24 @@ export function Header() {
               flexShrink: 0,
             }}
           >
-            KN<span style={{ color: 'var(--violet-mid)' }}>.</span>
+            KN
+            <span aria-hidden="true" style={{ color: 'var(--violet-mid)' }}>
+              .
+            </span>
           </Link>
 
           {/* Desktop navigation */}
-          <nav className="hidden md:flex" style={{ alignItems: 'center', gap: '0.15rem' }}>
+          <nav
+            aria-label={t.header.mobileNavLabel}
+            className="hidden md:flex"
+            style={{ alignItems: 'center', gap: '0.15rem' }}
+          >
             {NAV_LINKS.map(link => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={() => setClickedHref(link.href)}
+                aria-current={isCurrentPage(link.href) ? 'page' : undefined}
                 style={{
                   padding: '0.45rem 0.85rem',
                   borderRadius: '0.6rem',
@@ -161,7 +182,7 @@ export function Header() {
                   fontWeight: 500,
                   textDecoration: 'none',
                   transition: 'color 0.2s ease, background 0.2s ease',
-                  color: isActive(link.href) ? 'var(--violet-soft)' : 'rgba(var(--fg-rgb), 0.5)',
+                  color: isActive(link.href) ? 'var(--violet-soft)' : 'var(--fg-muted)',
                   background: isActive(link.href) ? 'rgba(139, 92, 246, 0.15)' : 'transparent',
                 }}
               >
@@ -186,7 +207,8 @@ export function Header() {
             {/* Locale switcher */}
             <button
               onClick={() => setLocale(locale === 'fr' ? 'en' : 'fr')}
-              aria-label={`Switch to ${locale === 'fr' ? 'English' : 'French'}`}
+              aria-label={t.header.switchLocaleLabel}
+              lang={locale === 'fr' ? 'en' : 'fr'}
               className="header-icon-btn"
               style={{
                 ...iconBtnStyle,
@@ -231,6 +253,7 @@ export function Header() {
 
             {/* Hamburger — mobile */}
             <button
+              ref={menuButtonRef}
               className="flex md:hidden"
               onClick={() => setMenuOpen(!menuOpen)}
               aria-label={menuOpen ? t.header.menuClose : t.header.menuOpen}
@@ -240,9 +263,12 @@ export function Header() {
                 background: 'none',
                 border: 'none',
                 cursor: 'pointer',
-                padding: '0.4rem',
+                width: '2.75rem',
+                height: '2.75rem',
+                marginRight: '-0.4rem',
                 color: 'var(--fg)',
                 alignItems: 'center',
+                justifyContent: 'center',
                 borderRadius: '0.5rem',
                 transition: 'background 0.2s ease',
               }}
@@ -279,11 +305,9 @@ export function Header() {
       {/* Mobile menu */}
       <AnimatePresence>
         {menuOpen && (
-          <motion.div
+          <motion.nav
             id="mobile-menu"
-            role="dialog"
-            aria-modal="true"
-            aria-label={t.header.menuOpen}
+            aria-label={t.header.mobileNavLabel}
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
@@ -311,6 +335,7 @@ export function Header() {
                 <Link
                   href={link.href}
                   ref={i === 0 ? firstMenuLinkRef : undefined}
+                  aria-current={isCurrentPage(link.href) ? 'page' : undefined}
                   style={{
                     display: 'block',
                     padding: '0.9rem 1rem',
@@ -352,7 +377,7 @@ export function Header() {
                 {t.common.contactCta}
               </Link>
             </div>
-          </motion.div>
+          </motion.nav>
         )}
       </AnimatePresence>
     </>

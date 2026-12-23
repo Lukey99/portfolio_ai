@@ -5,7 +5,7 @@ import { motion, useInView } from 'motion/react';
 import { useReveal } from '@/hooks/useReveal';
 import { SectionTitle } from '@/components/molecules';
 import { useLocale } from '@/contexts/LocaleContext';
-import { VIOLET, CYAN, V_MID, GREEN, va } from '@/lib/colors';
+import { VIOLET, CYAN, V_MID, GREEN, va, accentText } from '@/lib/colors';
 
 // ─── Static data ─────────────────────────────────────────────────────────────
 
@@ -138,7 +138,7 @@ function SuiteCard({ suite, index }: { suite: UnitSuiteMerged; index: number }) 
         <span className={categoryClass[suite.category]}>{suite.category}</span>
         <span className="suite-card__path">
           {suite.path}
-          <strong style={{ color: suite.colorVar }}>{suite.file}</strong>
+          <strong style={{ color: accentText(suite.colorVar) }}>{suite.file}</strong>
         </span>
       </div>
 

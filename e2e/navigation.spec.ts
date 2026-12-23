@@ -10,7 +10,7 @@ test.describe('Navigation', () => {
   });
 
   test('le logo est présent et pointe vers /', async ({ page }) => {
-    const logo = page.getByRole('link', { name: /KN/i }).first();
+    const logo = page.getByRole('link', { name: /Kévin Nguyen — accueil/i });
     await expect(logo).toHaveAttribute('href', '/');
   });
 

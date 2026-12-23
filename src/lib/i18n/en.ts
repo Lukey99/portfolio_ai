@@ -18,6 +18,10 @@ export const en: Translations = {
     themeDark: 'Switch to dark mode',
     menuOpen: 'Open menu',
     menuClose: 'Close menu',
+    switchLocaleLabel: 'Passer en français',
+    skipToContent: 'Skip to content',
+    homeLabel: 'Kévin Nguyen — home',
+    mobileNavLabel: 'Main navigation',
   },
 
   // ── Tech page intro ─────────────────────────────────────────
@@ -194,6 +198,7 @@ export const en: Translations = {
 
   // ── Contact page ─────────────────────────────────────────────
   contact: {
+    eyebrow: '01 — Contact',
     title: "Let's work together",
     emailLabel: 'My email address',
     emailCta: 'Send an email',

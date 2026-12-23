@@ -43,30 +43,32 @@ export function Hero({ info }: HeroProps) {
             <span className="eyebrow__label">{info.title}</span>
           </div>
 
-          <AnimatedText
-            text="KÉVIN"
-            className="block font-black"
-            style={{
-              fontSize: 'clamp(4rem,13vw,10rem)',
-              letterSpacing: '-0.04em',
-              lineHeight: 0.93,
-              marginBottom: '0.1rem',
-              color: 'var(--fg)',
-            }}
-            delay={0.2}
-          />
-          <AnimatedText
-            text="NGUYEN"
-            gradient
-            className="block font-black"
-            style={{
-              fontSize: 'clamp(4rem,13vw,10rem)',
-              letterSpacing: '-0.04em',
-              lineHeight: 0.93,
-              marginBottom: '2.5rem',
-            }}
-            delay={0.6}
-          />
+          <h1 style={{ fontWeight: 'inherit' }}>
+            <AnimatedText
+              text="KÉVIN"
+              className="block font-black"
+              style={{
+                fontSize: 'clamp(4rem,13vw,10rem)',
+                letterSpacing: '-0.04em',
+                lineHeight: 0.93,
+                marginBottom: '0.1rem',
+                color: 'var(--fg)',
+              }}
+              delay={0.2}
+            />{' '}
+            <AnimatedText
+              text="NGUYEN"
+              gradient
+              className="block font-black"
+              style={{
+                fontSize: 'clamp(4rem,13vw,10rem)',
+                letterSpacing: '-0.04em',
+                lineHeight: 0.93,
+                marginBottom: '2.5rem',
+              }}
+              delay={0.6}
+            />
+          </h1>
 
           <p className="hero__description a-fade-up d-8">{info.description}</p>
 

@@ -25,6 +25,10 @@ export interface Translations {
     themeDark: string;
     menuOpen: string;
     menuClose: string;
+    switchLocaleLabel: string;
+    skipToContent: string;
+    homeLabel: string;
+    mobileNavLabel: string;
   };
 
   // ── Tech page intro ─────────────────────────────────────────
@@ -84,6 +88,7 @@ export interface Translations {
 
   // ── Contact page ─────────────────────────────────────────────
   contact: {
+    eyebrow: string;
     title: string;
     emailLabel: string;
     emailCta: string;

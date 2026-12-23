@@ -67,7 +67,7 @@ export function TestsDashboardSection() {
                     background: 'transparent',
                     cursor: 'pointer',
                     fontWeight: isActive ? 700 : 500,
-                    color: isActive ? 'var(--fg)' : 'rgba(var(--fg-rgb), 0.45)',
+                    color: isActive ? 'var(--fg)' : 'var(--fg-subtle)',
                     transition: 'color 0.2s',
                     display: 'flex',
                     flexDirection: isMobile ? 'column' : 'row',

@@ -1,5 +1,6 @@
 'use client';
 
+import { accentText } from '@/lib/colors';
 import { useRef, useState, useEffect } from 'react';
 import { createPortal } from 'react-dom';
 import { motion, useInView, AnimatePresence } from 'motion/react';
@@ -116,7 +117,7 @@ export function CoverageBar({
       <span
         style={{
           fontSize: 'var(--text-xs)',
-          color: hovered ? color : 'rgba(var(--fg-rgb), 0.55)',
+          color: hovered ? color : 'var(--fg-muted)',
           fontFamily: 'monospace',
           width: '72px',
           flexShrink: 0,
@@ -243,7 +244,7 @@ export function SubScoreCard({
           <span
             style={{
               fontSize: '0.52rem',
-              color: 'rgba(var(--fg-rgb), 0.4)',
+              color: 'var(--fg-subtle)',
               border: '1px solid rgba(var(--overlay-rgb), 0.18)',
               borderRadius: '50%',
               width: '13px',
@@ -257,7 +258,7 @@ export function SubScoreCard({
             ?
           </span>
         </div>
-        <div style={{ fontSize: '0.6rem', color: 'rgba(var(--fg-rgb), 0.4)', lineHeight: 1.4 }}>
+        <div style={{ fontSize: '0.6rem', color: 'var(--fg-subtle)', lineHeight: 1.4 }}>
           {q.desc}
         </div>
       </div>
@@ -310,7 +311,7 @@ export function SubScoreCard({
               <div
                 style={{
                   fontSize: '0.63rem',
-                  color: 'rgba(var(--fg-rgb), 0.6)',
+                  color: 'var(--fg-muted)',
                   lineHeight: 1.55,
                   marginBottom: '0.6rem',
                 }}
@@ -325,7 +326,7 @@ export function SubScoreCard({
                       display: 'flex',
                       gap: '0.4rem',
                       fontSize: '0.62rem',
-                      color: 'rgba(var(--fg-rgb), 0.5)',
+                      color: 'var(--fg-muted)',
                     }}
                   >
                     <span style={{ color: q.color, flexShrink: 0 }}>›</span>
@@ -372,7 +373,7 @@ export function StatHeroCard({
           fontWeight: 700,
           letterSpacing: '0.1em',
           textTransform: 'uppercase',
-          color: 'rgba(var(--fg-rgb), 0.3)',
+          color: 'var(--fg-subtle)',
         }}
       >
         {stat.label}
@@ -390,12 +391,12 @@ export function StatHeroCard({
           {count}
         </span>
         {stat.suffix && (
-          <span style={{ fontSize: '0.85rem', fontWeight: 700, color: stat.color, opacity: 0.7 }}>
+          <span style={{ fontSize: '0.85rem', fontWeight: 700, color: accentText(stat.color) }}>
             {stat.suffix}
           </span>
         )}
       </div>
-      <div style={{ fontSize: '0.6rem', color: 'rgba(var(--fg-rgb), 0.35)' }}>{stat.sub}</div>
+      <div style={{ fontSize: '0.6rem', color: 'var(--fg-subtle)' }}>{stat.sub}</div>
       <div
         style={{
           marginTop: '0.5rem',
