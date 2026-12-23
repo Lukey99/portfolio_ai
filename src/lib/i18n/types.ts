@@ -117,6 +117,7 @@ export interface Translations {
   api: {
     section: SectionTitleData;
     idleText: string;
+    responseLabel: string;
     errorLabel: string;
     endpoints: { label: string; desc: string }[];
   };

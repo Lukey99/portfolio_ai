@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { SectionTitle } from '@/components/molecules';
 import { useReveal } from '@/hooks/useReveal';
@@ -19,11 +19,38 @@ export function TestsDashboardSection() {
   const { t } = useLocale();
   const isMobile = useIsMobile();
   const [activeTab, setActiveTab] = useState<DashTab>('global');
+  const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const tabs = TABS_STATIC.map((tab, i) => ({
     ...tab,
     label: t.testsDashboard.tabs[i].label,
   }));
+
+  // Arrow keys move between tabs and activate them (automatic activation)
+  const onTabKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const current = tabs.findIndex(tab => tab.id === activeTab);
+    const last = tabs.length - 1;
+    const next =
+      e.key === 'ArrowRight'
+        ? current === last
+          ? 0
+          : current + 1
+        : e.key === 'ArrowLeft'
+          ? current === 0
+            ? last
+            : current - 1
+          : e.key === 'Home'
+            ? 0
+            : e.key === 'End'
+              ? last
+              : null;
+    if (next === null) return;
+    e.preventDefault();
+    setActiveTab(tabs[next].id);
+    const el = tabRefs.current[next];
+    el?.focus();
+    el?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+  };
 
   return (
     <section id="tests-dashboard" ref={ref} className="section">
@@ -35,9 +62,12 @@ export function TestsDashboardSection() {
           subtitle={t.testsDashboard.section.subtitle}
         />
 
-        {/* Tab bar */}
+        {/* Tab bar — WAI-ARIA tabs pattern: roving tabindex, arrows / Home / End */}
         <div className="reveal" style={{ marginBottom: '1.75rem' }}>
           <div
+            role="tablist"
+            aria-label={t.testsDashboard.section.title}
+            onKeyDown={onTabKeyDown}
             style={{
               display: 'flex',
               gap: '0.25rem',
@@ -46,33 +76,41 @@ export function TestsDashboardSection() {
               borderRadius: '0.875rem',
               padding: '0.3rem',
               width: isMobile ? '100%' : 'fit-content',
+              maxWidth: '100%',
+              // On small screens the full labels scroll horizontally instead of being truncated
+              overflowX: 'auto',
+              scrollbarWidth: 'none',
             }}
           >
-            {tabs.map(tab => {
+            {tabs.map((tab, i) => {
               const isActive = activeTab === tab.id;
-              const shortLabel =
-                tab.label.split(' ')[0].length > 5
-                  ? tab.label.split(' ')[0].slice(0, 5) + '.'
-                  : tab.label.split(' ')[0];
               return (
                 <button
                   key={tab.id}
+                  ref={el => {
+                    tabRefs.current[i] = el;
+                  }}
+                  id={`dash-tab-${tab.id}`}
+                  role="tab"
+                  aria-selected={isActive}
+                  aria-controls="dash-panel"
+                  tabIndex={isActive ? 0 : -1}
                   onClick={() => setActiveTab(tab.id)}
                   style={{
                     position: 'relative',
-                    flex: isMobile ? 1 : 'none',
-                    padding: isMobile ? '0.5rem 0.15rem' : '0.45rem 1rem',
+                    flex: 'none',
+                    padding: '0.5rem 0.9rem',
                     borderRadius: '0.6rem',
                     border: 'none',
                     background: 'transparent',
                     cursor: 'pointer',
                     fontWeight: isActive ? 700 : 500,
-                    color: isActive ? 'var(--fg)' : 'var(--fg-subtle)',
+                    fontSize: 'var(--text-xs)',
+                    color: isActive ? 'var(--fg)' : 'var(--fg-muted)',
                     transition: 'color 0.2s',
                     display: 'flex',
-                    flexDirection: isMobile ? 'column' : 'row',
                     alignItems: 'center',
-                    gap: isMobile ? '0.2rem' : '0.3rem',
+                    gap: '0.35rem',
                     whiteSpace: 'nowrap',
                   }}
                 >
@@ -90,33 +128,22 @@ export function TestsDashboardSection() {
                       transition={{ type: 'spring', stiffness: 400, damping: 35 }}
                     />
                   )}
-                  <span
-                    style={{
-                      position: 'relative',
-                      zIndex: 1,
-                      fontSize: isMobile ? 'var(--text-md)' : 'var(--text-xs)',
-                    }}
-                  >
+                  <span aria-hidden="true" style={{ position: 'relative', zIndex: 1 }}>
                     {tab.icon}
                   </span>
-                  <span
-                    style={{
-                      position: 'relative',
-                      zIndex: 1,
-                      fontSize: isMobile ? '0.48rem' : 'var(--text-xs)',
-                      lineHeight: 1.2,
-                    }}
-                  >
-                    {isMobile ? shortLabel : tab.label}
-                  </span>
+                  <span style={{ position: 'relative', zIndex: 1 }}>{tab.label}</span>
                 </button>
               );
             })}
           </div>
         </div>
 
-        {/* Views */}
+        {/* Views — the tab panel is focusable so its scroll area is keyboard-reachable */}
         <div
+          id="dash-panel"
+          role="tabpanel"
+          aria-labelledby={`dash-tab-${activeTab}`}
+          tabIndex={0}
           className="reveal"
           style={{
             maxHeight: isMobile ? 'none' : '680px',

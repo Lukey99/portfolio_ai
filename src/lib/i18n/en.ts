@@ -260,6 +260,7 @@ export const en: Translations = {
         'Next.js route handlers exposing portfolio data. Click an endpoint to run a live fetch.',
     },
     idleText: 'Select an endpoint',
+    responseLabel: 'JSON response',
     errorLabel: 'Error',
     endpoints: [
       { label: 'Portfolio', desc: 'Full portfolio data.' },

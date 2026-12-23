@@ -942,7 +942,7 @@ function ExplodeDemo({
                 >
                   {String(step + 1).padStart(2, '0')} / {steps.length}
                 </span>
-                <h4
+                <h3
                   style={{
                     fontSize: isMobile ? '1.4rem' : '2rem',
                     fontWeight: 800,
@@ -954,7 +954,7 @@ function ExplodeDemo({
                   }}
                 >
                   {current.label}
-                </h4>
+                </h3>
                 {current.component !== '—' && (
                   <p
                     className="text-mono"

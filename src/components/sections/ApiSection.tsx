@@ -418,6 +418,9 @@ export function ApiSection() {
                 {fetchState.status === 'done' && (
                   <motion.div
                     key={`done-${activeId}`}
+                    role="region"
+                    aria-label={`${t.api.responseLabel} — ${active.path}`}
+                    tabIndex={0}
                     initial={{ opacity: 0, y: 6 }}
                     animate={{ opacity: 1, y: 0 }}
                     exit={{ opacity: 0 }}
