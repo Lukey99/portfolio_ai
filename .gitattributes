@@ -1,0 +1,12 @@
+# Always check out text files with LF endings, whatever core.autocrlf says,
+# so Prettier (endOfLine: lf) and the pre-push format check pass on Windows.
+* text=auto eol=lf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
