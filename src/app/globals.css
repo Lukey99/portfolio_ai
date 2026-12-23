@@ -104,11 +104,10 @@ html {
   transition: background-color 0.4s ease;
 }
 
-@media (pointer: fine) {
-  html,
-  * {
-    cursor: none !important;
-  }
+/* Native cursor is hidden only while CustomCursor is active (see CustomCursor.tsx) */
+html.has-custom-cursor,
+html.has-custom-cursor * {
+  cursor: none !important;
 }
 
 body {
