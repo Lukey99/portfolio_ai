@@ -34,7 +34,7 @@ export function CoverageView() {
             fontWeight: 700,
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
-            color: 'rgba(var(--fg-rgb), 0.3)',
+            color: 'var(--fg-subtle)',
             marginBottom: '1.25rem',
           }}
         >
@@ -55,7 +55,7 @@ export function CoverageView() {
             fontWeight: 700,
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
-            color: 'rgba(var(--fg-rgb), 0.3)',
+            color: 'var(--fg-subtle)',
             marginBottom: '1rem',
           }}
         >
@@ -95,7 +95,7 @@ export function CoverageView() {
                   <span
                     style={{
                       fontSize: '0.57rem',
-                      color: 'rgba(var(--fg-rgb), 0.35)',
+                      color: 'var(--fg-subtle)',
                       background: 'rgba(var(--overlay-rgb), 0.06)',
                       borderRadius: '4px',
                       padding: '0.1rem 0.45rem',
@@ -142,7 +142,7 @@ export function CoverageView() {
                 <p
                   style={{
                     fontSize: '0.62rem',
-                    color: 'rgba(var(--fg-rgb), 0.5)',
+                    color: 'var(--fg-muted)',
                     lineHeight: 1.55,
                     margin: 0,
                   }}
@@ -162,7 +162,7 @@ export function CoverageView() {
             fontWeight: 700,
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
-            color: 'rgba(var(--fg-rgb), 0.3)',
+            color: 'var(--fg-subtle)',
             marginBottom: '1.25rem',
           }}
         >

@@ -44,7 +44,7 @@ export function PipelineView() {
             <div
               style={{
                 fontSize: '0.65rem',
-                color: 'rgba(var(--fg-rgb), 0.4)',
+                color: 'var(--fg-subtle)',
                 marginTop: '0.3rem',
               }}
             >
@@ -125,7 +125,7 @@ export function PipelineView() {
                       <span
                         style={{
                           fontSize: '0.58rem',
-                          color: 'rgba(var(--fg-rgb), 0.38)',
+                          color: 'var(--fg-subtle)',
                           marginLeft: '0.25rem',
                         }}
                       >
@@ -135,7 +135,7 @@ export function PipelineView() {
                     <span
                       style={{
                         fontSize: '0.55rem',
-                        color: 'rgba(var(--fg-rgb), 0.25)',
+                        color: 'var(--fg-subtle)',
                         marginLeft: '0.35rem',
                         display: 'inline-block',
                         transition: 'transform 0.2s',
@@ -259,7 +259,7 @@ export function PipelineView() {
                       <div
                         style={{
                           fontSize: '0.6rem',
-                          color: 'rgba(var(--fg-rgb), 0.4)',
+                          color: 'var(--fg-subtle)',
                           fontFamily: 'monospace',
                         }}
                       >
@@ -297,7 +297,7 @@ export function PipelineView() {
                           style={{
                             position: 'absolute',
                             fontSize: '0.55rem',
-                            color: 'rgba(var(--fg-rgb), 0.25)',
+                            color: 'var(--fg-subtle)',
                           }}
                         >
                           ▶
@@ -358,7 +358,7 @@ export function PipelineView() {
             fontWeight: 700,
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
-            color: 'rgba(var(--fg-rgb), 0.3)',
+            color: 'var(--fg-subtle)',
             marginBottom: '1rem',
           }}
         >
@@ -420,7 +420,7 @@ export function PipelineView() {
                     style={{
                       fontSize: '0.62rem',
                       fontFamily: 'monospace',
-                      color: isSlowest ? stage.color : 'rgba(var(--fg-rgb), 0.45)',
+                      color: isSlowest ? stage.color : 'var(--fg-subtle)',
                       fontWeight: isSlowest ? 700 : 400,
                       width: '36px',
                       textAlign: 'right',
@@ -442,7 +442,7 @@ export function PipelineView() {
             border: `1px solid ${mix(slowest.color, 19)}`,
             borderRadius: '0.5rem',
             fontSize: '0.62rem',
-            color: 'rgba(var(--fg-rgb), 0.55)',
+            color: 'var(--fg-muted)',
             lineHeight: 1.6,
           }}
         >

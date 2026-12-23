@@ -53,7 +53,7 @@ export default function NotFound() {
             fontWeight: 700,
             letterSpacing: '0.2em',
             textTransform: 'uppercase',
-            color: 'rgba(var(--fg-rgb), 0.35)',
+            color: 'var(--fg-subtle)',
             marginBottom: 'var(--space-5)',
           }}
         >
@@ -76,7 +76,7 @@ export default function NotFound() {
         <p
           style={{
             fontSize: 'var(--text-base)',
-            color: 'rgba(var(--fg-rgb), 0.45)',
+            color: 'var(--fg-subtle)',
             lineHeight: 1.7,
             marginBottom: 'var(--space-10)',
           }}

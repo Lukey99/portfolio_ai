@@ -19,8 +19,16 @@
   --cyan-soft: #67e8f9;
   --violet-mid: #a78bfa;
 
+  /* Text tiers — solid colours that meet WCAG AA (4.5:1) on --bg and on cards.
+     Use these instead of rgba(var(--fg-rgb), <0.65) for readable text. */
+  --fg-muted: #a3a3a8; /* secondary text — ≈7.5:1 */
+  --fg-subtle: #8e8e93; /* meta, labels, captions — ≈6:1, ≥4.5 on tinted chips */
+
+  /* How much of a brand accent to keep in accent-coloured text (see accentText()) */
+  --accent-text-mix: 85%;
+
   /* Test & layer palette — semantic test-type colors */
-  --t-unit: var(--violet); /* Vitest unit — purple */
+  --t-unit: var(--violet-mid); /* Vitest unit — purple (mid: readable as small text) */
   --t-api: var(--cyan); /* API routes  — cyan   */
   --t-bench: var(--violet-mid); /* Vitest bench — light purple */
   --t-a11y: #f59e0b; /* A11y — amber  */
@@ -86,6 +94,18 @@ html.light {
   --violet-soft: #5b21b6;
   --cyan-soft: #0c4a6e;
   --violet-mid: #6d28d9;
+  --fg-muted: #524e6a;
+  --fg-subtle: #635f7a;
+  --accent-text-mix: 45%;
+
+  /* Darker accents so they stay readable as text on the light background */
+  --cyan: #0b6680;
+  --t-a11y: #a14a08;
+  --t-e2e: #036b4d;
+  --t-perf: #be123c;
+  --t-organism: #166534;
+  --t-unit: var(--violet-mid);
+  --t-bench: var(--violet);
 }
 
 /* ── Base ──────────────────────────────── */

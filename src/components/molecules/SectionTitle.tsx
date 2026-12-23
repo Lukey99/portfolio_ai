@@ -8,9 +8,8 @@ interface SectionTitleProps {
 export function SectionTitle({ number, label, title, subtitle }: SectionTitleProps) {
   return (
     <div className="section-title-wrapper">
-      <span className="section-watermark" aria-hidden="true">
-        {number}
-      </span>
+      {/* Decorative: drawn via ::before so it is not exposed as low-contrast text */}
+      <span className="section-watermark" data-number={number} aria-hidden="true" />
 
       <div className="eyebrow reveal reveal--left reveal-s0">
         <div className="eyebrow__line" />

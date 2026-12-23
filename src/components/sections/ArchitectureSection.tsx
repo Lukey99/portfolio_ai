@@ -6,7 +6,7 @@ import { SectionTitle } from '@/components/molecules';
 import { useReveal } from '@/hooks/useReveal';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useIsMobile } from '@/hooks/useIsMobile';
-import { VIOLET, CYAN, V_MID, V_LITE, AMBER, SLATE, va } from '@/lib/colors';
+import { VIOLET, CYAN, V_MID, V_LITE, AMBER, SLATE, va, accentText } from '@/lib/colors';
 
 // ── Static layer data ─────────────────────────────────────────
 
@@ -122,7 +122,7 @@ function LayerRow({
             fontWeight: 700,
             letterSpacing: '0.08em',
             textTransform: 'uppercase',
-            color: layer.color,
+            color: accentText(layer.color),
             background: layer.bg,
             border: `1px solid ${layer.border}`,
             flexShrink: 0,
@@ -334,7 +334,7 @@ function MiniExperienceCard() {
             fontWeight: 700,
             background: va(VIOLET, 0.15),
             border: `1px solid ${va(VIOLET, 0.25)}`,
-            color: V_MID,
+            color: accentText(V_MID),
           }}
         >
           CDI
@@ -349,7 +349,7 @@ function MiniExperienceCard() {
       >
         Acme Corp
       </p>
-      <p style={{ fontSize: '0.67rem', color: 'rgba(var(--fg-rgb), 0.6)', fontWeight: 500 }}>
+      <p style={{ fontSize: '0.67rem', color: 'var(--fg-muted)', fontWeight: 500 }}>
         Développeur Front-End Sr
       </p>
     </div>
@@ -378,7 +378,7 @@ function DemoExperienceCard() {
             fontWeight: 700,
             background: va(VIOLET, 0.14),
             border: `1px solid ${va(VIOLET, 0.3)}`,
-            color: V_MID,
+            color: accentText(V_MID),
           }}
         >
           CDI
@@ -415,7 +415,7 @@ function DemoExperienceCard() {
           alignItems: 'flex-start',
           gap: '0.65rem',
           fontSize: '0.84rem',
-          color: 'rgba(var(--fg-rgb), 0.52)',
+          color: 'var(--fg-muted)',
           lineHeight: 1.6,
           marginBottom: '0.55rem',
         }}
@@ -438,7 +438,7 @@ function DemoExperienceCard() {
           alignItems: 'flex-start',
           gap: '0.65rem',
           fontSize: '0.84rem',
-          color: 'rgba(var(--fg-rgb), 0.52)',
+          color: 'var(--fg-muted)',
           lineHeight: 1.6,
         }}
       >
@@ -620,7 +620,7 @@ function SectionView() {
           fontWeight: 700,
           letterSpacing: '0.1em',
           textTransform: 'uppercase',
-          color: '#f59e0b',
+          color: accentText('#f59e0b'),
           fontFamily: 'monospace',
           background: 'var(--card-bg)',
           padding: '0 7px',
@@ -644,7 +644,7 @@ function SectionView() {
               fontWeight: 700,
               letterSpacing: '0.16em',
               textTransform: 'uppercase',
-              color: V_MID,
+              color: accentText(V_MID),
             }}
           >
             02 — Expériences
@@ -689,7 +689,7 @@ function AtomBreakdownView() {
             fontWeight: 700,
             background: va(VIOLET, 0.14),
             border: `1px solid ${va(VIOLET, 0.3)}`,
-            color: V_MID,
+            color: accentText(V_MID),
           }}
         >
           CDI
@@ -730,7 +730,7 @@ function AtomBreakdownView() {
       label: 'Atom · text',
       delay: 0.28,
       content: (
-        <p style={{ fontSize: '0.7rem', color: 'rgba(var(--fg-rgb), 0.45)', lineHeight: 1.5 }}>
+        <p style={{ fontSize: '0.7rem', color: 'var(--fg-subtle)', lineHeight: 1.5 }}>
           Design system React partagé entre 4 équipes.
         </p>
       ),
@@ -761,7 +761,7 @@ function AtomBreakdownView() {
               fontWeight: 700,
               letterSpacing: '0.1em',
               textTransform: 'uppercase',
-              color: CYAN,
+              color: accentText(CYAN),
               fontFamily: 'monospace',
               background: 'var(--card-bg)',
               padding: '0 5px',
@@ -812,7 +812,7 @@ function ExplodeDemo({
             fontWeight: 700,
             letterSpacing: '0.14em',
             textTransform: 'uppercase',
-            color: 'rgba(var(--fg-rgb), 0.28)',
+            color: 'var(--fg-subtle)',
             padding: '0.3rem 1.1rem',
             border: '1px solid rgba(var(--overlay-rgb), 0.09)',
             borderRadius: '9999px',
@@ -937,7 +937,7 @@ function ExplodeDemo({
                     fontWeight: 700,
                     letterSpacing: '0.14em',
                     textTransform: 'uppercase',
-                    color: 'rgba(var(--fg-rgb), 0.25)',
+                    color: 'var(--fg-subtle)',
                   }}
                 >
                   {String(step + 1).padStart(2, '0')} / {steps.length}
@@ -946,7 +946,7 @@ function ExplodeDemo({
                   style={{
                     fontSize: isMobile ? '1.4rem' : '2rem',
                     fontWeight: 800,
-                    color: current.color,
+                    color: accentText(current.color),
                     letterSpacing: '-0.03em',
                     lineHeight: 1.05,
                     marginTop: '0.5rem',
@@ -960,7 +960,7 @@ function ExplodeDemo({
                     className="text-mono"
                     style={{
                       fontSize: '0.7rem',
-                      color: 'rgba(var(--fg-rgb), 0.32)',
+                      color: 'var(--fg-subtle)',
                       letterSpacing: '0.05em',
                       marginBottom: '1.25rem',
                     }}
@@ -971,7 +971,7 @@ function ExplodeDemo({
                 <p
                   style={{
                     fontSize: isMobile ? '0.8rem' : '0.87rem',
-                    color: 'rgba(var(--fg-rgb), 0.5)',
+                    color: 'var(--fg-muted)',
                     lineHeight: 1.65,
                     marginTop: current.component === '—' ? '1.25rem' : 0,
                   }}
@@ -1040,10 +1040,11 @@ function ExplodeDemo({
                           borderColor: i <= step ? color : 'rgba(148,163,184,0.18)',
                           backgroundColor:
                             i === step ? `${color}20` : i < step ? `${color}0C` : 'rgba(0,0,0,0)',
-                          color: i <= step ? color : 'rgba(148,163,184,0.45)',
                         }}
                         transition={{ duration: 0.25 }}
                         style={{
+                          color: i <= step ? accentText(color) : 'var(--fg-subtle)',
+                          transition: 'color 0.25s',
                           padding: '0.35rem 0.85rem',
                           borderRadius: '9999px',
                           fontSize: '0.65rem',

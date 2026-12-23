@@ -182,7 +182,7 @@ export function Header() {
                   fontWeight: 500,
                   textDecoration: 'none',
                   transition: 'color 0.2s ease, background 0.2s ease',
-                  color: isActive(link.href) ? 'var(--violet-soft)' : 'rgba(var(--fg-rgb), 0.5)',
+                  color: isActive(link.href) ? 'var(--violet-soft)' : 'var(--fg-muted)',
                   background: isActive(link.href) ? 'rgba(139, 92, 246, 0.15)' : 'transparent',
                 }}
               >

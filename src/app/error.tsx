@@ -80,7 +80,7 @@ export default function Error({ error, reset }: ErrorProps) {
         <p
           style={{
             fontSize: 'var(--text-base)',
-            color: 'rgba(var(--fg-rgb), 0.45)',
+            color: 'var(--fg-subtle)',
             lineHeight: 1.7,
             marginBottom: 'var(--space-10)',
           }}
@@ -122,7 +122,7 @@ export default function Error({ error, reset }: ErrorProps) {
               alignItems: 'center',
               padding: '0.875rem 2rem',
               borderRadius: '9999px',
-              color: 'rgba(var(--fg-rgb), 0.6)',
+              color: 'var(--fg-muted)',
               fontWeight: 600,
               fontSize: 'var(--text-md)',
               textDecoration: 'none',

@@ -82,7 +82,7 @@ export function ScoreView() {
                   fontSize: '0.5rem',
                   textTransform: 'uppercase',
                   letterSpacing: '0.12em',
-                  color: 'rgba(var(--fg-rgb), 0.3)',
+                  color: 'var(--fg-subtle)',
                   marginBottom: '0.25rem',
                 }}
               >
@@ -100,7 +100,7 @@ export function ScoreView() {
                 >
                   {count}
                 </span>
-                <span style={{ fontSize: '0.85rem', color: gradeColor, opacity: 0.6 }}>/100</span>
+                <span style={{ fontSize: '0.85rem', color: 'var(--fg-subtle)' }}>/100</span>
               </div>
               <div
                 style={{
@@ -127,7 +127,7 @@ export function ScoreView() {
                     {grade}
                   </span>
                 </div>
-                <span style={{ fontSize: '0.6rem', color: 'rgba(var(--fg-rgb), 0.38)' }}>
+                <span style={{ fontSize: '0.6rem', color: 'var(--fg-subtle)' }}>
                   {t.testsDashboard.globalGradeLabel}
                 </span>
               </div>
@@ -183,7 +183,7 @@ export function ScoreView() {
                 <div
                   style={{
                     fontSize: '0.6rem',
-                    color: 'rgba(var(--fg-rgb), 0.35)',
+                    color: 'var(--fg-subtle)',
                     marginTop: '0.2rem',
                   }}
                 >
@@ -226,7 +226,7 @@ export function ScoreView() {
             fontWeight: 700,
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
-            color: 'rgba(var(--fg-rgb), 0.3)',
+            color: 'var(--fg-subtle)',
             marginBottom: '1rem',
           }}
         >
@@ -306,7 +306,7 @@ export function ScoreView() {
                   <span
                     style={{
                       fontSize: '0.6rem',
-                      color: 'rgba(var(--fg-rgb), 0.3)',
+                      color: 'var(--fg-subtle)',
                       transition: 'transform 0.2s',
                       transform: isOpen ? 'rotate(180deg)' : 'none',
                     }}
@@ -327,7 +327,7 @@ export function ScoreView() {
                         style={{
                           padding: '0.6rem 0.85rem 0.6rem 2rem',
                           fontSize: '0.65rem',
-                          color: 'rgba(var(--fg-rgb), 0.55)',
+                          color: 'var(--fg-muted)',
                           lineHeight: 1.6,
                           borderLeft: `2px solid ${mix(imp.color, 19)}`,
                           marginLeft: '0.85rem',
@@ -350,7 +350,7 @@ export function ScoreView() {
             background: 'rgba(var(--overlay-rgb), 0.04)',
             borderRadius: '0.5rem',
             fontSize: '0.62rem',
-            color: 'rgba(var(--fg-rgb), 0.4)',
+            color: 'var(--fg-subtle)',
             lineHeight: 1.6,
           }}
         >

@@ -64,7 +64,7 @@ function JsonView({ data }: { data: unknown }) {
         margin: 0,
         fontSize: 'var(--text-xs)',
         lineHeight: 1.75,
-        color: 'rgba(var(--fg-rgb), 0.55)',
+        color: 'var(--fg-muted)',
       }}
     >
       {nodes}
@@ -152,6 +152,9 @@ export function ApiSection() {
               '--overlay-rgb': '255,255,255',
               '--fg-rgb': '232,232,238',
               '--fg': '#e8e8ee',
+              '--fg-muted': '#a3a3a8',
+              '--fg-subtle': '#8e8e93',
+              '--accent-text-mix': '85%',
               '--card-bg': '#111118',
               '--card-bg-hover': '#1a1a24',
             } as React.CSSProperties
@@ -189,7 +192,7 @@ export function ApiSection() {
               style={{
                 fontSize: 'var(--text-sm)',
                 fontFamily: 'monospace',
-                color: 'rgba(var(--fg-rgb), 0.55)',
+                color: 'var(--fg-muted)',
                 overflow: 'hidden',
                 textOverflow: 'ellipsis',
                 whiteSpace: 'nowrap',
@@ -197,9 +200,7 @@ export function ApiSection() {
                 minWidth: 0,
               }}
             >
-              {!isMobile && (
-                <span style={{ color: 'rgba(var(--fg-rgb), 0.5)' }}>localhost:3000</span>
-              )}
+              {!isMobile && <span style={{ color: 'var(--fg-muted)' }}>localhost:3000</span>}
               <span style={{ color: active.color, fontWeight: 600 }}>{active.path}</span>
             </span>
 
@@ -228,7 +229,7 @@ export function ApiSection() {
                   <span
                     style={{
                       fontSize: '0.68rem',
-                      color: 'rgba(var(--fg-rgb), 0.55)',
+                      color: 'var(--fg-muted)',
                       fontFamily: 'monospace',
                     }}
                   >
@@ -289,7 +290,7 @@ export function ApiSection() {
                   fontWeight: 700,
                   letterSpacing: '0.12em',
                   textTransform: 'uppercase',
-                  color: 'rgba(var(--fg-rgb), 0.5)',
+                  color: 'var(--fg-muted)',
                 }}
               >
                 Endpoints
@@ -326,7 +327,7 @@ export function ApiSection() {
                         style={{
                           fontSize: '0.56rem',
                           fontWeight: 700,
-                          color: isActive ? ep.color : 'rgba(var(--fg-rgb),0.55)',
+                          color: isActive ? ep.color : 'var(--fg-muted)',
                           fontFamily: 'monospace',
                         }}
                       >
@@ -336,7 +337,7 @@ export function ApiSection() {
                         style={{
                           fontSize: '0.78rem',
                           fontWeight: isActive ? 600 : 400,
-                          color: isActive ? 'var(--fg)' : 'rgba(var(--fg-rgb), 0.55)',
+                          color: isActive ? 'var(--fg)' : 'var(--fg-muted)',
                         }}
                       >
                         {ep.label}
@@ -345,7 +346,7 @@ export function ApiSection() {
                     <p
                       style={{
                         fontSize: '0.64rem',
-                        color: 'rgba(var(--fg-rgb), 0.55)',
+                        color: 'var(--fg-muted)',
                         lineHeight: 1.4,
                       }}
                     >
@@ -380,7 +381,7 @@ export function ApiSection() {
                       alignItems: 'center',
                       justifyContent: 'center',
                       gap: '0.75rem',
-                      color: 'rgba(var(--fg-rgb), 0.25)',
+                      color: 'var(--fg-subtle)',
                     }}
                   >
                     <svg

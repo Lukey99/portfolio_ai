@@ -2,6 +2,7 @@
 
 import { motion, useInView } from 'motion/react';
 import { useReveal } from '@/hooks/useReveal';
+import { accentText } from '@/lib/colors';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { SectionTitle } from '@/components/molecules';
 import { useLocale } from '@/contexts/LocaleContext';
@@ -367,7 +368,7 @@ function ComponentShowcase({
           <p
             style={{
               fontSize: 'var(--text-sm)',
-              color: 'rgba(var(--fg-rgb), 0.4)',
+              color: 'var(--fg-subtle)',
               lineHeight: 1.5,
             }}
           >
@@ -382,7 +383,7 @@ function ComponentShowcase({
             fontWeight: 700,
             letterSpacing: '0.08em',
             textTransform: 'uppercase' as const,
-            color,
+            color: accentText(color),
             background: `${color}18`,
             border: `1px solid ${color}30`,
             padding: '0.2rem 0.55rem',
@@ -411,7 +412,7 @@ function ComponentShowcase({
               style={{
                 display: 'block',
                 fontSize: '0.68rem',
-                color: 'rgba(var(--fg-rgb), 0.3)',
+                color: 'var(--fg-subtle)',
                 fontFamily: 'monospace',
                 marginBottom: '0.6rem',
                 letterSpacing: '0.05em',
@@ -442,7 +443,7 @@ function ComponentShowcase({
       >
         <span
           className="text-mono"
-          style={{ fontSize: 'var(--text-xs)', color: 'rgba(var(--fg-rgb), 0.25)' }}
+          style={{ fontSize: 'var(--text-xs)', color: 'var(--fg-subtle)' }}
         >
           {block.path}
         </span>
@@ -481,7 +482,7 @@ function GroupLabel({
           fontWeight: 700,
           letterSpacing: '0.16em',
           textTransform: 'uppercase' as const,
-          color,
+          color: accentText(color),
         }}
       >
         {label}
@@ -610,7 +611,7 @@ export function StorybookSection() {
             >
               {t.storybook.exploreTitle}
             </p>
-            <p style={{ fontSize: 'var(--text-sm)', color: 'rgba(var(--fg-rgb), 0.4)' }}>
+            <p style={{ fontSize: 'var(--text-sm)', color: 'var(--fg-subtle)' }}>
               {t.storybook.exploreLaunch}{' '}
               <code
                 style={{

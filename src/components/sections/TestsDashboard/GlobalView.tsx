@@ -78,7 +78,7 @@ export function GlobalView() {
               fontWeight: 700,
               letterSpacing: '0.12em',
               textTransform: 'uppercase',
-              color: 'rgba(var(--fg-rgb), 0.3)',
+              color: 'var(--fg-subtle)',
               marginBottom: '1.1rem',
             }}
           >
@@ -118,7 +118,9 @@ export function GlobalView() {
                     }}
                   >
                     {q.score}
-                    <span style={{ fontSize: '0.55rem', opacity: 0.6, marginLeft: '1px' }}>
+                    <span
+                      style={{ fontSize: '0.55rem', color: 'var(--fg-subtle)', marginLeft: '1px' }}
+                    >
                       /100
                     </span>
                   </span>
@@ -173,7 +175,7 @@ export function GlobalView() {
                 {grade}
               </span>
             </div>
-            <span style={{ fontSize: '0.62rem', color: 'rgba(var(--fg-rgb), 0.4)' }}>
+            <span style={{ fontSize: '0.62rem', color: 'var(--fg-subtle)' }}>
               {t.testsDashboard.globalGradeLabel}
             </span>
           </div>
@@ -195,7 +197,7 @@ export function GlobalView() {
                 fontWeight: 700,
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
-                color: 'rgba(var(--fg-rgb), 0.3)',
+                color: 'var(--fg-subtle)',
               }}
             >
               {t.testsDashboard.pipelineCiLabel}
@@ -289,7 +291,7 @@ export function GlobalView() {
               alignItems: 'center',
             }}
           >
-            <span style={{ fontSize: '0.62rem', color: 'rgba(var(--fg-rgb), 0.35)' }}>
+            <span style={{ fontSize: '0.62rem', color: 'var(--fg-subtle)' }}>
               {t.testsDashboard.pipelineSummaryTemplate
                 .replace('{tests}', String(totalTests))
                 .replace('{total}', '31.3s')}
@@ -297,7 +299,7 @@ export function GlobalView() {
             <span
               style={{
                 fontSize: '0.6rem',
-                color: 'rgba(var(--fg-rgb), 0.3)',
+                color: 'var(--fg-subtle)',
                 fontFamily: 'monospace',
               }}
             >
@@ -323,14 +325,14 @@ export function GlobalView() {
               fontWeight: 700,
               letterSpacing: '0.12em',
               textTransform: 'uppercase',
-              color: 'rgba(var(--fg-rgb), 0.3)',
+              color: 'var(--fg-subtle)',
             }}
           >
             {t.testsDashboard.coverageAtomicLabel}
           </p>
-          <span style={{ fontSize: '0.62rem', color: 'rgba(var(--fg-rgb), 0.35)' }}>
+          <span style={{ fontSize: '0.62rem', color: 'var(--fg-subtle)' }}>
             {t.testsDashboard.coverageWeakPrefix}{' '}
-            <span style={{ color: '#f59e0b', fontWeight: 700 }}>
+            <span style={{ color: 'var(--t-a11y)', fontWeight: 700 }}>
               {(() => {
                 const w = [...COVERAGE_LAYERS].sort((a, b) => a.pct - b.pct)[0];
                 return `${w.label} ${w.pct}%`;
@@ -360,9 +362,7 @@ export function GlobalView() {
                   marginBottom: '0.3rem',
                 }}
               >
-                <span style={{ fontSize: '0.65rem', color: 'rgba(var(--fg-rgb), 0.6)' }}>
-                  {c.label}
-                </span>
+                <span style={{ fontSize: '0.65rem', color: 'var(--fg-muted)' }}>{c.label}</span>
                 <span style={{ fontSize: '0.7rem', fontWeight: 800, color: c.color }}>
                   {c.pct}%
                 </span>

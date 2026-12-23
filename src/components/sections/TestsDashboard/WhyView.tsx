@@ -1,5 +1,6 @@
 'use client';
 
+import { accentText } from '@/lib/colors';
 import { useRef, useState } from 'react';
 import { motion, useInView } from 'motion/react';
 import { useLocale } from '@/contexts/LocaleContext';
@@ -103,22 +104,18 @@ export function WhyView() {
                 {r.stat}
               </span>
               {r.statSuffix && (
-                <span
-                  style={{ fontSize: '0.75rem', fontWeight: 700, color: r.color, opacity: 0.7 }}
-                >
+                <span style={{ fontSize: '0.75rem', fontWeight: 700, color: accentText(r.color) }}>
                   {r.statSuffix}
                 </span>
               )}
-              <span
-                style={{ fontSize: '0.58rem', color: 'rgba(var(--fg-rgb), 0.35)', lineHeight: 1.3 }}
-              >
+              <span style={{ fontSize: '0.58rem', color: 'var(--fg-subtle)', lineHeight: 1.3 }}>
                 {r.statLabel}
               </span>
             </div>
             <p
               style={{
                 fontSize: '0.65rem',
-                color: 'rgba(var(--fg-rgb), 0.55)',
+                color: 'var(--fg-muted)',
                 lineHeight: 1.65,
                 margin: 0,
               }}
@@ -142,7 +139,7 @@ export function WhyView() {
             fontWeight: 700,
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
-            color: 'rgba(var(--fg-rgb), 0.3)',
+            color: 'var(--fg-subtle)',
             marginBottom: '1rem',
           }}
         >
@@ -208,7 +205,7 @@ export function WhyView() {
                   <span
                     style={{
                       fontSize: '0.62rem',
-                      color: 'rgba(var(--fg-rgb), 0.35)',
+                      color: 'var(--fg-subtle)',
                       fontFamily: 'monospace',
                       lineHeight: 1.35,
                     }}
@@ -234,7 +231,7 @@ export function WhyView() {
                         <span
                           style={{
                             fontSize: '0.65rem',
-                            color: 'rgba(var(--fg-rgb), 0.55)',
+                            color: 'var(--fg-muted)',
                             lineHeight: 1.6,
                           }}
                         >
@@ -260,7 +257,7 @@ export function WhyView() {
                   onClick={() => scrollToAngle(i)}
                   animate={{
                     width: i === angleIdx ? '18px' : '6px',
-                    background: i === angleIdx ? wt.color : 'rgba(var(--fg-rgb), 0.18)',
+                    background: i === angleIdx ? wt.color : 'var(--fg-subtle)',
                   }}
                   transition={{ duration: 0.22 }}
                   style={{
@@ -321,7 +318,7 @@ export function WhyView() {
                 <span
                   style={{
                     fontSize: '0.57rem',
-                    color: 'rgba(var(--fg-rgb), 0.3)',
+                    color: 'var(--fg-subtle)',
                     fontFamily: 'monospace',
                     lineHeight: 1.3,
                   }}
@@ -354,7 +351,7 @@ export function WhyView() {
                       <span
                         style={{
                           fontSize: '0.6rem',
-                          color: 'rgba(var(--fg-rgb), 0.5)',
+                          color: 'var(--fg-muted)',
                           lineHeight: 1.55,
                         }}
                       >

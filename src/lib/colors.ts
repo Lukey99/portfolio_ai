@@ -7,6 +7,15 @@ export const GREEN = '#10b981';
 export const AMBER = '#f59e0b';
 export const SLATE = '#94a3b8';
 
+/**
+ * Theme-aware text colour for a brand accent: mixes the accent with --fg
+ * according to --accent-text-mix (85% in dark, 45% in light, see globals.css)
+ * so accent-coloured text keeps a WCAG AA contrast on both themes.
+ */
+export function accentText(color: string): string {
+  return `color-mix(in srgb, ${color} var(--accent-text-mix), var(--fg))`;
+}
+
 /** Returns a CSS rgba() string from a hex color and an opacity (0–1). */
 export function va(hex: string, alpha: number): string {
   const r = parseInt(hex.slice(1, 3), 16);
