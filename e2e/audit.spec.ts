@@ -138,11 +138,13 @@ test('EN/FR toggle works', async ({ page }) => {
   await page.goto('/');
   await page.waitForLoadState('networkidle');
   await page.waitForTimeout(500);
-  const before = await page.locator('h1, h2').first().innerText();
+  // The h1 is the (untranslated) name, so compare the first section heading
+  const heading = page.locator('main h2').first();
+  const before = await heading.innerText();
   await page.click('button:has-text("EN"), button:has-text("FR")');
   await page.waitForTimeout(500);
-  const after = await page.locator('h1, h2').first().innerText();
-  expect(before).not.toBe(after);
+  expect(await heading.innerText()).not.toBe(before);
+  await expect(page.locator('html')).toHaveAttribute('lang', 'en');
 });
 
 // ── API ────────────────────────────────────────────────────────
