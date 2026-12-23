@@ -75,8 +75,8 @@ export function ContactSection({ info }: { info: PersonalInfo }) {
       <div className="container" style={{ position: 'relative' }}>
         {/* Header */}
         <div className="reveal contact-header">
-          <p className="contact-eyebrow">01 — Contact</p>
-          <h2 className="contact-title">{t.contact.title}</h2>
+          <p className="contact-eyebrow">{t.contact.eyebrow}</p>
+          <h1 className="contact-title">{t.contact.title}</h1>
         </div>
 
         {/* Email card CTA */}

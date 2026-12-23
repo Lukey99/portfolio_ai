@@ -73,4 +73,25 @@ describe('Header', () => {
     fireEvent.click(screen.getByRole('button', { name: /fermer le menu/i }));
     expect(screen.getByRole('button', { name: /ouvrir le menu/i })).toBeInTheDocument();
   });
+
+  it('propose un lien d’évitement vers le contenu principal', () => {
+    render(<Header />);
+    const skip = screen.getByRole('link', { name: 'Aller au contenu' });
+    expect(skip).toHaveAttribute('href', '#main-content');
+  });
+
+  it('marque la page courante avec aria-current', () => {
+    render(<Header />);
+    expect(screen.getByRole('link', { name: 'Portfolio' })).toHaveAttribute('aria-current', 'page');
+    expect(screen.getByRole('link', { name: 'Tech' })).not.toHaveAttribute('aria-current');
+  });
+
+  it('ferme le menu avec Échap et rend le focus au bouton', () => {
+    render(<Header />);
+    fireEvent.click(screen.getByRole('button', { name: /ouvrir le menu/i }));
+    fireEvent.keyDown(document, { key: 'Escape' });
+    const hamburger = screen.getByRole('button', { name: /ouvrir le menu/i });
+    expect(hamburger).toHaveFocus();
+    expect(hamburger).toHaveAttribute('aria-expanded', 'false');
+  });
 });

@@ -110,6 +110,24 @@ html.has-custom-cursor * {
   cursor: none !important;
 }
 
+/* ── Skip link ──────────────────────────── */
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 0.75rem;
+  background: var(--violet);
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+.skip-link:focus {
+  transform: none;
+}
+
 body {
   background-color: var(--bg);
   color: var(--fg);

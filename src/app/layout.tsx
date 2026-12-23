@@ -41,7 +41,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Providers>
           <CustomCursor />
           <Header />
-          {children}
+          <main id="main-content" tabIndex={-1} style={{ outline: 'none' }}>
+            {children}
+          </main>
         </Providers>
       </body>
     </html>
