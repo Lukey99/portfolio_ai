@@ -19,12 +19,12 @@ describe('TestsDashboardSection', () => {
     expect(screen.getByText('Dashboard qualité')).toBeInTheDocument();
   });
 
-  it('affiche les 4 onglets de navigation', () => {
+  it('affiche les onglets de navigation (role tab)', () => {
     render(<TestsDashboardSection />);
-    expect(screen.getByRole('button', { name: /Vue globale/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Score qualité/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Pipeline/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /Couverture/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Vue globale/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Score qualité/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Pipeline/i })).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: /Couverture/i })).toBeInTheDocument();
   });
 
   it('affiche la Vue globale par défaut avec les stats', () => {
@@ -35,7 +35,7 @@ describe('TestsDashboardSection', () => {
 
   it('passe à la vue Score qualité', async () => {
     render(<TestsDashboardSection />);
-    fireEvent.click(screen.getByRole('button', { name: /Score qualité/i }));
+    fireEvent.click(screen.getByRole('tab', { name: /Score qualité/i }));
     await waitFor(() => {
       expect(screen.getByText("Axes d'amélioration")).toBeInTheDocument();
     });
@@ -43,7 +43,7 @@ describe('TestsDashboardSection', () => {
 
   it('passe à la vue Pipeline', async () => {
     render(<TestsDashboardSection />);
-    fireEvent.click(screen.getByRole('button', { name: /Pipeline/i }));
+    fireEvent.click(screen.getByRole('tab', { name: /Pipeline/i }));
     await waitFor(() => {
       expect(screen.getByText('Répartition du temps CI')).toBeInTheDocument();
     });
@@ -51,10 +51,38 @@ describe('TestsDashboardSection', () => {
 
   it('passe à la vue Couverture', async () => {
     render(<TestsDashboardSection />);
-    fireEvent.click(screen.getByRole('button', { name: /Couverture/i }));
+    fireEvent.click(screen.getByRole('tab', { name: /Couverture/i }));
     await waitFor(() => {
       expect(screen.getByText('Lacunes identifiées')).toBeInTheDocument();
     });
+  });
+
+  it('expose le motif ARIA tabs (tablist, aria-selected, tabpanel)', () => {
+    render(<TestsDashboardSection />);
+    expect(screen.getByRole('tablist')).toBeInTheDocument();
+    const global = screen.getByRole('tab', { name: /Vue globale/i });
+    expect(global).toHaveAttribute('aria-selected', 'true');
+    expect(global).toHaveAttribute('tabindex', '0');
+    expect(screen.getByRole('tab', { name: /Pipeline/i })).toHaveAttribute('tabindex', '-1');
+    expect(screen.getByRole('tabpanel')).toHaveAttribute('aria-labelledby', global.id);
+  });
+
+  it('navigue entre les onglets avec les flèches, Début et Fin', () => {
+    render(<TestsDashboardSection />);
+    const tablist = screen.getByRole('tablist');
+    fireEvent.keyDown(tablist, { key: 'ArrowRight' });
+    const score = screen.getByRole('tab', { name: /Score qualité/i });
+    expect(score).toHaveAttribute('aria-selected', 'true');
+    expect(score).toHaveFocus();
+    fireEvent.keyDown(tablist, { key: 'End' });
+    expect(screen.getByRole('tab', { name: /Pourquoi/i })).toHaveAttribute('aria-selected', 'true');
+    fireEvent.keyDown(tablist, { key: 'ArrowRight' });
+    expect(screen.getByRole('tab', { name: /Vue globale/i })).toHaveAttribute(
+      'aria-selected',
+      'true'
+    );
+    fireEvent.keyDown(tablist, { key: 'ArrowLeft' });
+    expect(screen.getByRole('tab', { name: /Pourquoi/i })).toHaveAttribute('aria-selected', 'true');
   });
 
   it('expose un id "tests-dashboard" sur la section', () => {
