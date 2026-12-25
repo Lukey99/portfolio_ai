@@ -93,6 +93,7 @@ export interface Translations {
     emailLabel: string;
     emailCta: string;
     emailCopied: string;
+    emailCopyFailed: string;
     emailItemLabel: string;
     phoneItemLabel: string;
     locationItemLabel: string;

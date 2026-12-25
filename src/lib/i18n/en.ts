@@ -203,6 +203,7 @@ export const en: Translations = {
     emailLabel: 'My email address',
     emailCta: 'Send an email',
     emailCopied: 'Email copied!',
+    emailCopyFailed: "Couldn't copy: select the address above.",
     emailItemLabel: 'Email',
     phoneItemLabel: 'Phone',
     locationItemLabel: 'Location',
