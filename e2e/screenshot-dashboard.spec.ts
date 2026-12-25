@@ -32,7 +32,7 @@ test('screenshot tests-dashboard section mobile', async ({ browser }) => {
   // Click Score tab and capture
   await page.evaluate((y) => window.scrollTo(0, y - 80), dashY);
   await page.waitForTimeout(500);
-  await page.getByRole('button', { name: /Score/i }).first().click();
+  await page.getByRole('tab', { name: /Score/i }).first().click();
   await page.waitForTimeout(600);
   await page.screenshot({ path: 'C:/Users/Lukey/AppData/Local/Temp/claude/d--Kevin-Nguyen-Documents-Dev-Claude/b5e5bfaf-ddda-49f3-a115-41ed7415b7b5/scratchpad/dash-score-top.png' });
 
