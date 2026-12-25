@@ -1,6 +1,16 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Performance E2E', () => {
+  // `next dev` compiles each route on its first request. Warm every measured
+  // route first, so the budgets measure responses, not compilation.
+  test.beforeAll(async ({ request }) => {
+    test.setTimeout(300_000);
+    const routes = ['/', '/tech/', '/contact/', '/api/portfolio/all', '/api/portfolio/experiences'];
+    for (const path of routes) {
+      await request.get(path, { timeout: 300_000 });
+    }
+  });
+
   test('page accueil — chargement initial < 5s', async ({ page }) => {
     const start = Date.now();
     await page.goto('/');

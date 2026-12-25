@@ -11,7 +11,20 @@ export default defineConfig({
     trace: 'on-first-retry',
   },
   projects: [
-    { name: 'chromium', use: { ...devices['Desktop Chrome'] } },
+    {
+      name: 'chromium',
+      use: { ...devices['Desktop Chrome'] },
+      testIgnore: /performance\.spec\.ts/,
+    },
+    {
+      // Timing budgets are measured alone, after every other test has finished,
+      // one test at a time, so parallel workers don't skew the numbers.
+      name: 'performance',
+      use: { ...devices['Desktop Chrome'] },
+      testMatch: /performance\.spec\.ts/,
+      dependencies: ['chromium'],
+      fullyParallel: false,
+    },
   ],
   webServer: {
     command: 'npm run dev',
