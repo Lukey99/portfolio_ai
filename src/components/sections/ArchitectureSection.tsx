@@ -233,7 +233,7 @@ function LevelBorder({
                 position: 'absolute',
                 top: '-11px',
                 left: '14px',
-                fontSize: '0.58rem',
+                fontSize: 'var(--text-2xs)',
                 fontWeight: 700,
                 letterSpacing: '0.1em',
                 textTransform: 'uppercase',
@@ -330,7 +330,7 @@ function MiniExperienceCard() {
             display: 'inline-block',
             padding: '0.1rem 0.45rem',
             borderRadius: '9999px',
-            fontSize: '0.58rem',
+            fontSize: 'var(--text-2xs)',
             fontWeight: 700,
             background: va(VIOLET, 0.15),
             border: `1px solid ${va(VIOLET, 0.25)}`,
@@ -339,7 +339,7 @@ function MiniExperienceCard() {
         >
           CDI
         </span>
-        <span className="text-mono text-faint" style={{ fontSize: '0.55rem' }}>
+        <span className="text-mono text-faint" style={{ fontSize: 'var(--text-2xs)' }}>
           2023 — Ajd
         </span>
       </div>
@@ -349,7 +349,7 @@ function MiniExperienceCard() {
       >
         Acme Corp
       </p>
-      <p style={{ fontSize: '0.67rem', color: 'var(--fg-muted)', fontWeight: 500 }}>
+      <p style={{ fontSize: 'var(--text-2xs)', color: 'var(--fg-muted)', fontWeight: 500 }}>
         Développeur Front-End Sr
       </p>
     </div>
@@ -616,7 +616,7 @@ function SectionView() {
           position: 'absolute',
           top: '-10px',
           left: '14px',
-          fontSize: '0.52rem',
+          fontSize: 'var(--text-2xs)',
           fontWeight: 700,
           letterSpacing: '0.1em',
           textTransform: 'uppercase',
@@ -640,7 +640,7 @@ function SectionView() {
           />
           <span
             style={{
-              fontSize: '0.5rem',
+              fontSize: 'var(--text-2xs)',
               fontWeight: 700,
               letterSpacing: '0.16em',
               textTransform: 'uppercase',
@@ -721,7 +721,7 @@ function AtomBreakdownView() {
       label: 'Atom · text',
       delay: 0.21,
       content: (
-        <p className="text-mono text-faint" style={{ fontSize: '0.65rem' }}>
+        <p className="text-mono text-faint" style={{ fontSize: 'var(--text-2xs)' }}>
           Jan. 2023 — Aujourd'hui
         </p>
       ),
@@ -757,7 +757,7 @@ function AtomBreakdownView() {
               position: 'absolute',
               top: '-9px',
               left: '8px',
-              fontSize: '0.48rem',
+              fontSize: 'var(--text-2xs)',
               fontWeight: 700,
               letterSpacing: '0.1em',
               textTransform: 'uppercase',
@@ -808,7 +808,7 @@ function ExplodeDemo({
         <div className="divider" style={{ flex: 1 }} />
         <span
           style={{
-            fontSize: '0.62rem',
+            fontSize: 'var(--text-2xs)',
             fontWeight: 700,
             letterSpacing: '0.14em',
             textTransform: 'uppercase',
@@ -933,7 +933,7 @@ function ExplodeDemo({
                 <span
                   className="text-mono"
                   style={{
-                    fontSize: '0.52rem',
+                    fontSize: 'var(--text-2xs)',
                     fontWeight: 700,
                     letterSpacing: '0.14em',
                     textTransform: 'uppercase',
@@ -1004,7 +1004,7 @@ function ExplodeDemo({
                       style={{
                         padding: '0.45rem 0.5rem',
                         borderRadius: '0.5rem',
-                        fontSize: '0.62rem',
+                        fontSize: 'var(--text-2xs)',
                         fontWeight: i <= step ? 700 : 400,
                         fontFamily: 'monospace',
                         letterSpacing: '0.03em',
@@ -1047,7 +1047,7 @@ function ExplodeDemo({
                           transition: 'color 0.25s',
                           padding: '0.35rem 0.85rem',
                           borderRadius: '9999px',
-                          fontSize: '0.65rem',
+                          fontSize: 'var(--text-2xs)',
                           fontWeight: i <= step ? 700 : 400,
                           fontFamily: 'monospace',
                           letterSpacing: '0.05em',

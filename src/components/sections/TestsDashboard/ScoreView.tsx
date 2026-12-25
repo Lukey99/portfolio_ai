@@ -70,7 +70,7 @@ export function ScoreView() {
                   >
                     {count}
                   </div>
-                  <div style={{ fontSize: '0.65rem', fontWeight: 900, color: gradeColor }}>
+                  <div style={{ fontSize: 'var(--text-2xs)', fontWeight: 900, color: gradeColor }}>
                     {grade}
                   </div>
                 </motion.div>
@@ -79,7 +79,7 @@ export function ScoreView() {
             <div>
               <div
                 style={{
-                  fontSize: '0.5rem',
+                  fontSize: 'var(--text-2xs)',
                   textTransform: 'uppercase',
                   letterSpacing: '0.12em',
                   color: 'var(--fg-subtle)',
@@ -123,11 +123,11 @@ export function ScoreView() {
                     flexShrink: 0,
                   }}
                 >
-                  <span style={{ fontSize: '0.58rem', fontWeight: 900, color: gradeColor }}>
+                  <span style={{ fontSize: 'var(--text-2xs)', fontWeight: 900, color: gradeColor }}>
                     {grade}
                   </span>
                 </div>
-                <span style={{ fontSize: '0.6rem', color: 'var(--fg-subtle)' }}>
+                <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--fg-subtle)' }}>
                   {t.testsDashboard.globalGradeLabel}
                 </span>
               </div>
@@ -182,7 +182,7 @@ export function ScoreView() {
                 </div>
                 <div
                   style={{
-                    fontSize: '0.6rem',
+                    fontSize: 'var(--text-2xs)',
                     color: 'var(--fg-subtle)',
                     marginTop: '0.2rem',
                   }}
@@ -222,7 +222,7 @@ export function ScoreView() {
       <div style={CARD}>
         <p
           style={{
-            fontSize: '0.6rem',
+            fontSize: 'var(--text-2xs)',
             fontWeight: 700,
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
@@ -281,7 +281,7 @@ export function ScoreView() {
                   </span>
                   <span
                     style={{
-                      fontSize: '0.58rem',
+                      fontSize: 'var(--text-2xs)',
                       color: pc,
                       background: mix(pc, 9),
                       border: `1px solid ${mix(pc, 19)}`,
@@ -294,7 +294,7 @@ export function ScoreView() {
                   </span>
                   <span
                     style={{
-                      fontSize: '0.62rem',
+                      fontSize: 'var(--text-2xs)',
                       color: imp.color,
                       fontFamily: 'monospace',
                       fontWeight: 700,
@@ -305,7 +305,7 @@ export function ScoreView() {
                   </span>
                   <span
                     style={{
-                      fontSize: '0.6rem',
+                      fontSize: 'var(--text-2xs)',
                       color: 'var(--fg-subtle)',
                       transition: 'transform 0.2s',
                       transform: isOpen ? 'rotate(180deg)' : 'none',
@@ -326,7 +326,7 @@ export function ScoreView() {
                       <div
                         style={{
                           padding: '0.6rem 0.85rem 0.6rem 2rem',
-                          fontSize: '0.65rem',
+                          fontSize: 'var(--text-2xs)',
                           color: 'var(--fg-muted)',
                           lineHeight: 1.6,
                           borderLeft: `2px solid ${mix(imp.color, 19)}`,
@@ -349,7 +349,7 @@ export function ScoreView() {
             padding: '0.65rem 0.85rem',
             background: 'rgba(var(--overlay-rgb), 0.04)',
             borderRadius: '0.5rem',
-            fontSize: '0.62rem',
+            fontSize: 'var(--text-2xs)',
             color: 'var(--fg-subtle)',
             lineHeight: 1.6,
           }}

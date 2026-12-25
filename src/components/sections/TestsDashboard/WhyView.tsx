@@ -108,13 +108,15 @@ export function WhyView() {
                   {r.statSuffix}
                 </span>
               )}
-              <span style={{ fontSize: '0.58rem', color: 'var(--fg-subtle)', lineHeight: 1.3 }}>
+              <span
+                style={{ fontSize: 'var(--text-2xs)', color: 'var(--fg-subtle)', lineHeight: 1.3 }}
+              >
                 {r.statLabel}
               </span>
             </div>
             <p
               style={{
-                fontSize: '0.65rem',
+                fontSize: 'var(--text-2xs)',
                 color: 'var(--fg-muted)',
                 lineHeight: 1.65,
                 margin: 0,
@@ -135,7 +137,7 @@ export function WhyView() {
       >
         <p
           style={{
-            fontSize: '0.6rem',
+            fontSize: 'var(--text-2xs)',
             fontWeight: 700,
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
@@ -198,13 +200,13 @@ export function WhyView() {
                     >
                       {wt.id}
                     </span>
-                    <span style={{ fontSize: '0.65rem', fontWeight: 700, color: wt.color }}>
+                    <span style={{ fontSize: 'var(--text-2xs)', fontWeight: 700, color: wt.color }}>
                       {wt.count}
                     </span>
                   </div>
                   <span
                     style={{
-                      fontSize: '0.62rem',
+                      fontSize: 'var(--text-2xs)',
                       color: 'var(--fg-subtle)',
                       fontFamily: 'monospace',
                       lineHeight: 1.35,
@@ -230,7 +232,7 @@ export function WhyView() {
                         />
                         <span
                           style={{
-                            fontSize: '0.65rem',
+                            fontSize: 'var(--text-2xs)',
                             color: 'var(--fg-muted)',
                             lineHeight: 1.6,
                           }}
@@ -299,7 +301,7 @@ export function WhyView() {
                 >
                   <span
                     style={{
-                      fontSize: '0.65rem',
+                      fontSize: 'var(--text-2xs)',
                       fontWeight: 800,
                       fontFamily: 'monospace',
                       color: wt.color,
@@ -311,13 +313,13 @@ export function WhyView() {
                   >
                     {wt.id}
                   </span>
-                  <span style={{ fontSize: '0.6rem', fontWeight: 700, color: wt.color }}>
+                  <span style={{ fontSize: 'var(--text-2xs)', fontWeight: 700, color: wt.color }}>
                     {wt.count}
                   </span>
                 </div>
                 <span
                   style={{
-                    fontSize: '0.57rem',
+                    fontSize: 'var(--text-2xs)',
                     color: 'var(--fg-subtle)',
                     fontFamily: 'monospace',
                     lineHeight: 1.3,
@@ -350,7 +352,7 @@ export function WhyView() {
                       />
                       <span
                         style={{
-                          fontSize: '0.6rem',
+                          fontSize: 'var(--text-2xs)',
                           color: 'var(--fg-muted)',
                           lineHeight: 1.55,
                         }}

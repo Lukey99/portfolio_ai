@@ -30,7 +30,7 @@ export function CoverageView() {
       <div style={CARD}>
         <p
           style={{
-            fontSize: '0.6rem',
+            fontSize: 'var(--text-2xs)',
             fontWeight: 700,
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
@@ -51,7 +51,7 @@ export function CoverageView() {
       <div style={CARD}>
         <p
           style={{
-            fontSize: '0.6rem',
+            fontSize: 'var(--text-2xs)',
             fontWeight: 700,
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
@@ -94,7 +94,7 @@ export function CoverageView() {
                   </span>
                   <span
                     style={{
-                      fontSize: '0.57rem',
+                      fontSize: 'var(--text-2xs)',
                       color: 'var(--fg-subtle)',
                       background: 'rgba(var(--overlay-rgb), 0.06)',
                       borderRadius: '4px',
@@ -105,7 +105,7 @@ export function CoverageView() {
                   </span>
                   <span
                     style={{
-                      fontSize: '0.57rem',
+                      fontSize: 'var(--text-2xs)',
                       color: pc,
                       background: mix(pc, 9),
                       border: `1px solid ${mix(pc, 19)}`,
@@ -124,7 +124,7 @@ export function CoverageView() {
                       <span
                         key={testType}
                         style={{
-                          fontSize: '0.58rem',
+                          fontSize: 'var(--text-2xs)',
                           fontWeight: 600,
                           color: tc,
                           background: mix(tc, 8),
@@ -141,7 +141,7 @@ export function CoverageView() {
                 </div>
                 <p
                   style={{
-                    fontSize: '0.62rem',
+                    fontSize: 'var(--text-2xs)',
                     color: 'var(--fg-muted)',
                     lineHeight: 1.55,
                     margin: 0,
@@ -158,7 +158,7 @@ export function CoverageView() {
       <div style={CARD}>
         <p
           style={{
-            fontSize: '0.6rem',
+            fontSize: 'var(--text-2xs)',
             fontWeight: 700,
             letterSpacing: '0.12em',
             textTransform: 'uppercase',

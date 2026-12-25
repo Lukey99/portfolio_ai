@@ -22,7 +22,7 @@ export function ContactItem({ icon, label, value, href, index }: ContactItemProp
       <div>
         <p
           style={{
-            fontSize: '0.68rem',
+            fontSize: 'var(--text-2xs)',
             color: 'var(--fg-subtle)',
             fontWeight: 600,
             textTransform: 'uppercase',

@@ -23,7 +23,7 @@ export function MatrixBlock() {
             <th style={{ width: '120px', paddingBottom: '0.75rem', textAlign: 'left' }}>
               <span
                 style={{
-                  fontSize: '0.58rem',
+                  fontSize: 'var(--text-2xs)',
                   color: 'var(--fg-subtle)',
                   fontWeight: 600,
                   textTransform: 'uppercase',
@@ -40,7 +40,7 @@ export function MatrixBlock() {
                   <button
                     onClick={() => setActiveCol(isActive ? null : col)}
                     style={{
-                      fontSize: '0.62rem',
+                      fontSize: 'var(--text-2xs)',
                       fontWeight: 700,
                       color: isActive ? COL_COLORS[col] : 'var(--fg-subtle)',
                       background: isActive ? mix(COL_COLORS[col], 9) : 'transparent',
@@ -59,7 +59,9 @@ export function MatrixBlock() {
               );
             })}
             <th style={{ paddingBottom: '0.75rem', textAlign: 'right' }}>
-              <span style={{ fontSize: '0.58rem', color: 'var(--fg-subtle)', fontWeight: 600 }}>
+              <span
+                style={{ fontSize: 'var(--text-2xs)', color: 'var(--fg-subtle)', fontWeight: 600 }}
+              >
                 {t.testsDashboard.covColLabel}
               </span>
             </th>
@@ -141,7 +143,7 @@ export function MatrixBlock() {
                 <td style={{ textAlign: 'right', padding: '0.35rem 0 0.35rem 0.5rem' }}>
                   <span
                     style={{
-                      fontSize: '0.65rem',
+                      fontSize: 'var(--text-2xs)',
                       fontWeight: 800,
                       fontFamily: 'monospace',
                       color:
@@ -175,7 +177,7 @@ export function MatrixBlock() {
             <div style={{ width: '6px', height: '6px', borderRadius: '50%', background: color }} />
             <span
               style={{
-                fontSize: '0.6rem',
+                fontSize: 'var(--text-2xs)',
                 color: 'var(--fg-subtle)',
                 textTransform: 'capitalize',
               }}
@@ -193,7 +195,7 @@ export function MatrixBlock() {
               background: 'var(--t-unit)',
             }}
           />
-          <span style={{ fontSize: '0.6rem', color: 'var(--fg-subtle)' }}>
+          <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--fg-subtle)' }}>
             {t.testsDashboard.coveredLabel}
           </span>
           <div
@@ -205,7 +207,7 @@ export function MatrixBlock() {
               marginLeft: '0.5rem',
             }}
           />
-          <span style={{ fontSize: '0.6rem', color: 'var(--fg-subtle)' }}>
+          <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--fg-subtle)' }}>
             {t.testsDashboard.notCoveredLabel}
           </span>
         </div>

@@ -74,7 +74,7 @@ export function GlobalView() {
         <div style={CARD}>
           <p
             style={{
-              fontSize: '0.6rem',
+              fontSize: 'var(--text-2xs)',
               fontWeight: 700,
               letterSpacing: '0.12em',
               textTransform: 'uppercase',
@@ -102,7 +102,7 @@ export function GlobalView() {
                 >
                   <span
                     style={{
-                      fontSize: '0.68rem',
+                      fontSize: 'var(--text-2xs)',
                       fontWeight: 600,
                       color: 'rgba(var(--fg-rgb), 0.7)',
                     }}
@@ -119,7 +119,11 @@ export function GlobalView() {
                   >
                     {q.score}
                     <span
-                      style={{ fontSize: '0.55rem', color: 'var(--fg-subtle)', marginLeft: '1px' }}
+                      style={{
+                        fontSize: 'var(--text-2xs)',
+                        color: 'var(--fg-subtle)',
+                        marginLeft: '1px',
+                      }}
                     >
                       /100
                     </span>
@@ -175,7 +179,7 @@ export function GlobalView() {
                 {grade}
               </span>
             </div>
-            <span style={{ fontSize: '0.62rem', color: 'var(--fg-subtle)' }}>
+            <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--fg-subtle)' }}>
               {t.testsDashboard.globalGradeLabel}
             </span>
           </div>
@@ -193,7 +197,7 @@ export function GlobalView() {
           >
             <p
               style={{
-                fontSize: '0.6rem',
+                fontSize: 'var(--text-2xs)',
                 fontWeight: 700,
                 letterSpacing: '0.12em',
                 textTransform: 'uppercase',
@@ -204,7 +208,7 @@ export function GlobalView() {
             </p>
             <span
               style={{
-                fontSize: '0.6rem',
+                fontSize: 'var(--text-2xs)',
                 color: 'var(--t-organism)',
                 fontWeight: 700,
                 background: mix('var(--t-organism)', 8),
@@ -239,7 +243,7 @@ export function GlobalView() {
                   />
                   <span
                     style={{
-                      fontSize: '0.68rem',
+                      fontSize: 'var(--text-2xs)',
                       fontWeight: 600,
                       color: 'rgba(var(--fg-rgb), 0.75)',
                       flex: 1,
@@ -266,7 +270,7 @@ export function GlobalView() {
                   </div>
                   <span
                     style={{
-                      fontSize: '0.6rem',
+                      fontSize: 'var(--text-2xs)',
                       fontFamily: 'monospace',
                       color: stage.color,
                       fontWeight: 700,
@@ -291,14 +295,14 @@ export function GlobalView() {
               alignItems: 'center',
             }}
           >
-            <span style={{ fontSize: '0.62rem', color: 'var(--fg-subtle)' }}>
+            <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--fg-subtle)' }}>
               {t.testsDashboard.pipelineSummaryTemplate
                 .replace('{tests}', String(totalTests))
                 .replace('{total}', '31.3s')}
             </span>
             <span
               style={{
-                fontSize: '0.6rem',
+                fontSize: 'var(--text-2xs)',
                 color: 'var(--fg-subtle)',
                 fontFamily: 'monospace',
               }}
@@ -321,7 +325,7 @@ export function GlobalView() {
         >
           <p
             style={{
-              fontSize: '0.6rem',
+              fontSize: 'var(--text-2xs)',
               fontWeight: 700,
               letterSpacing: '0.12em',
               textTransform: 'uppercase',
@@ -330,7 +334,7 @@ export function GlobalView() {
           >
             {t.testsDashboard.coverageAtomicLabel}
           </p>
-          <span style={{ fontSize: '0.62rem', color: 'var(--fg-subtle)' }}>
+          <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--fg-subtle)' }}>
             {t.testsDashboard.coverageWeakPrefix}{' '}
             <span style={{ color: 'var(--t-a11y)', fontWeight: 700 }}>
               {(() => {
@@ -362,7 +366,9 @@ export function GlobalView() {
                   marginBottom: '0.3rem',
                 }}
               >
-                <span style={{ fontSize: '0.65rem', color: 'var(--fg-muted)' }}>{c.label}</span>
+                <span style={{ fontSize: 'var(--text-2xs)', color: 'var(--fg-muted)' }}>
+                  {c.label}
+                </span>
                 <span style={{ fontSize: '0.7rem', fontWeight: 800, color: c.color }}>
                   {c.pct}%
                 </span>

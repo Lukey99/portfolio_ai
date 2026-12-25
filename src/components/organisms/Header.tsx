@@ -105,6 +105,22 @@ export function Header() {
     return () => document.removeEventListener('keydown', onKey);
   }, [menuOpen]);
 
+  // While the mobile menu is open, the page behind it must not scroll. The menu
+  // only exists below the md breakpoint, so it closes if the viewport grows past it.
+  useEffect(() => {
+    if (!menuOpen) return;
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    root.style.overflow = 'hidden';
+    const desktop = window.matchMedia('(min-width: 768px)');
+    const onChange = (e: MediaQueryListEvent) => e.matches && setMenuOpen(false);
+    desktop.addEventListener('change', onChange);
+    return () => {
+      root.style.overflow = previous;
+      desktop.removeEventListener('change', onChange);
+    };
+  }, [menuOpen]);
+
   const isCurrentPage = (href: string) =>
     href === '/' ? pathname === '/' : pathname.startsWith(href);
 
@@ -305,7 +321,28 @@ export function Header() {
       {/* Mobile menu */}
       <AnimatePresence>
         {menuOpen && (
+          // Dimmed backdrop: a click outside the menu closes it. Keyboard users
+          // close it with Escape or the menu button, so it stays out of the tab order.
+          <motion.div
+            key="mobile-menu-backdrop"
+            data-testid="mobile-menu-backdrop"
+            aria-hidden="true"
+            onClick={() => setMenuOpen(false)}
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            style={{
+              position: 'fixed',
+              inset: '64px 0 0 0',
+              zIndex: 48,
+              background: 'rgba(0, 0, 0, 0.5)',
+            }}
+          />
+        )}
+        {menuOpen && (
           <motion.nav
+            key="mobile-menu"
             id="mobile-menu"
             aria-label={t.header.mobileNavLabel}
             initial={{ opacity: 0, y: -8 }}
