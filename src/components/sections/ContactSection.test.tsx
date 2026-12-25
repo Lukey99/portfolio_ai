@@ -5,8 +5,8 @@ vi.mock('@/contexts/LocaleContext', async () => {
   return { useLocale: () => ({ locale: 'fr' as const, t: fr, setLocale: () => {} }) };
 });
 
-import { render, screen } from '@testing-library/react';
-import { describe, it, expect } from 'vitest';
+import { render, screen, fireEvent, waitFor } from '@testing-library/react';
+import { describe, it, expect, afterEach } from 'vitest';
 import { ContactSection } from './ContactSection';
 import type { PersonalInfo } from '@/types/portfolio.types';
 
@@ -43,6 +43,39 @@ describe('ContactSection', () => {
     render(<ContactSection info={INFO} />);
     const mailto = document.querySelector(`a[href="mailto:${INFO.email}"]`);
     expect(mailto).toBeTruthy();
+  });
+
+  describe('copie de l’email', () => {
+    const original = Object.getOwnPropertyDescriptor(navigator, 'clipboard');
+    const setClipboard = (value: unknown) =>
+      Object.defineProperty(navigator, 'clipboard', { value, configurable: true });
+    afterEach(() => {
+      if (original) Object.defineProperty(navigator, 'clipboard', original);
+      else delete (navigator as { clipboard?: unknown }).clipboard;
+    });
+
+    it('copie l’adresse et l’annonce aux lecteurs d’écran', async () => {
+      const writeText = vi.fn().mockResolvedValue(undefined);
+      setClipboard({ writeText });
+      render(<ContactSection info={INFO} />);
+      fireEvent.click(screen.getByRole('button', { name: 'Envoyer un email' }));
+      await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent('Email copié !'));
+      expect(writeText).toHaveBeenCalledWith(INFO.email);
+    });
+
+    it('affiche et annonce un message si le navigateur refuse la copie', async () => {
+      setClipboard({ writeText: vi.fn().mockRejectedValue(new Error('denied')) });
+      render(<ContactSection info={INFO} />);
+      fireEvent.click(screen.getByRole('button', { name: 'Envoyer un email' }));
+      await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(/Copie impossible/));
+    });
+
+    it('gère l’absence d’API presse-papier (contexte non sécurisé)', async () => {
+      setClipboard(undefined);
+      render(<ContactSection info={INFO} />);
+      fireEvent.click(screen.getByRole('button', { name: 'Envoyer un email' }));
+      await waitFor(() => expect(screen.getByRole('status')).toHaveTextContent(/Copie impossible/));
+    });
   });
 
   it('expose un id "contact" sur la section', () => {

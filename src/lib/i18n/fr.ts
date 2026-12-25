@@ -10,6 +10,9 @@ export const fr: Translations = {
   },
 
   // ── Header ──────────────────────────────────────────────────
+  meta: {
+    homeTitle: 'Kévin Nguyen — Développeur Front End',
+  },
   header: {
     navPortfolio: 'Portfolio',
     navTech: 'Tech',
@@ -205,6 +208,7 @@ export const fr: Translations = {
     emailLabel: 'Mon adresse email',
     emailCta: 'Envoyer un email',
     emailCopied: 'Email copié !',
+    emailCopyFailed: "Copie impossible : sélectionnez l'adresse ci-dessus.",
     emailItemLabel: 'Email',
     phoneItemLabel: 'Téléphone',
     locationItemLabel: 'Localisation',

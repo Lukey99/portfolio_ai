@@ -12,9 +12,27 @@ function blocking(violations: Result[]) {
     .map(v => `${v.impact} ${v.id} (${v.nodes.length}) → ${v.nodes[0]?.target.join(' ')}`);
 }
 
+// Waits for time-based animations and transitions (fade-ins, theme colour
+// transitions) to finish, so axe never measures colours halfway through.
+// Ignored: infinite loops (decorative orbs) and scroll-driven animations
+// (hero parallax), which stay "running" for as long as the page is open.
+async function settle(page: import('@playwright/test').Page) {
+  await page.waitForFunction(() =>
+    document
+      .getAnimations()
+      .every(
+        a =>
+          a.playState !== 'running' ||
+          a.effect?.getTiming().iterations === Infinity ||
+          a.timeline !== document.timeline
+      )
+  );
+}
+
 // Helper : active le light mode via la classe CSS, puis restaure
 async function withLightMode(page: import('@playwright/test').Page, fn: () => Promise<void>) {
   await page.evaluate(() => document.documentElement.classList.add('light'));
+  await settle(page);
   await fn();
   await page.evaluate(() => document.documentElement.classList.remove('light'));
 }
@@ -23,6 +41,7 @@ test.describe('Accessibilité E2E — Dark mode', () => {
   test('page accueil — aucune violation critique ou sérieuse', async ({ page }) => {
     await page.goto('/');
     await page.waitForLoadState('networkidle');
+    await settle(page);
 
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa'])
@@ -35,6 +54,7 @@ test.describe('Accessibilité E2E — Dark mode', () => {
   test('page tech — aucune violation critique ou sérieuse', async ({ page }) => {
     await page.goto('/tech');
     await page.waitForLoadState('networkidle');
+    await settle(page);
 
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa'])
@@ -47,6 +67,7 @@ test.describe('Accessibilité E2E — Dark mode', () => {
   test('page contact — aucune violation critique ou sérieuse', async ({ page }) => {
     await page.goto('/contact');
     await page.waitForLoadState('networkidle');
+    await settle(page);
 
     const results = await new AxeBuilder({ page })
       .withTags(['wcag2a', 'wcag2aa'])

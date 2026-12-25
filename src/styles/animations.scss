@@ -919,6 +919,57 @@ $gradient: linear-gradient(135deg, $violet 0%, $cyan 100%);
   margin-bottom: 0.75rem;
 }
 
+.contact-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.9rem 2.25rem;
+  border-radius: 9999px;
+  background: var(--gradient);
+  color: #fff;
+  font-weight: 700;
+  font-size: var(--text-base);
+  border: none;
+  cursor: pointer;
+  box-shadow: 0 4px 24px rgba(139, 92, 246, 0.4);
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.3s ease;
+
+  &:hover,
+  &:focus-visible {
+    opacity: 0.88;
+    transform: scale(1.04);
+    box-shadow: 0 8px 36px rgba(139, 92, 246, 0.55);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 3px;
+  }
+
+  &--copied {
+    background: linear-gradient(135deg, #22c55e, #16a34a);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover,
+    &:focus-visible {
+      transform: none;
+    }
+  }
+}
+
+.contact-copy-error {
+  margin-top: 1rem;
+  font-size: var(--text-sm);
+  color: var(--fg-muted);
+}
+
 .contact-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));

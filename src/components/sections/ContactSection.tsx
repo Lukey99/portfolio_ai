@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useReveal } from '@/hooks/useReveal';
 import { useLocale } from '@/contexts/LocaleContext';
 import { ContactItem } from '@/components/molecules';
@@ -59,13 +59,24 @@ const GitHubIcon = () => (
 export function ContactSection({ info }: { info: PersonalInfo }) {
   const ref = useReveal();
   const { t } = useLocale();
-  const [copied, setCopied] = useState(false);
+  const [copyState, setCopyState] = useState<'idle' | 'copied' | 'failed'>('idle');
+  const copied = copyState === 'copied';
+  const resetTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  function handleCopyEmail() {
-    navigator.clipboard.writeText(info.email).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    });
+  useEffect(() => () => clearTimeout(resetTimer.current ?? undefined), []);
+
+  async function handleCopyEmail() {
+    try {
+      // navigator.clipboard is undefined outside secure contexts, and writeText
+      // rejects when the browser denies access: both end up in the catch.
+      await navigator.clipboard.writeText(info.email);
+      setCopyState('copied');
+      clearTimeout(resetTimer.current ?? undefined);
+      resetTimer.current = setTimeout(() => setCopyState('idle'), 2000);
+    } catch {
+      clearTimeout(resetTimer.current ?? undefined);
+      setCopyState('failed');
+    }
   }
 
   return (
@@ -137,39 +148,10 @@ export function ContactSection({ info }: { info: PersonalInfo }) {
                 {info.email}
               </p>
 
-              {/* background switches on copied state — must stay inline */}
               <button
+                type="button"
                 onClick={handleCopyEmail}
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '0.6rem',
-                  padding: '0.9rem 2.25rem',
-                  borderRadius: '9999px',
-                  background: copied
-                    ? 'linear-gradient(135deg,#22c55e,#16a34a)'
-                    : 'var(--gradient)',
-                  color: '#fff',
-                  fontWeight: 700,
-                  fontSize: 'var(--text-base)',
-                  border: 'none',
-                  cursor: 'pointer',
-                  boxShadow: '0 4px 24px rgba(139,92,246,0.4)',
-                  transition:
-                    'opacity 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, background 0.3s ease',
-                }}
-                onMouseEnter={e => {
-                  const el = e.currentTarget;
-                  el.style.opacity = '0.88';
-                  el.style.transform = 'scale(1.04)';
-                  el.style.boxShadow = '0 8px 36px rgba(139,92,246,0.55)';
-                }}
-                onMouseLeave={e => {
-                  const el = e.currentTarget;
-                  el.style.opacity = '1';
-                  el.style.transform = 'scale(1)';
-                  el.style.boxShadow = '0 4px 24px rgba(139,92,246,0.4)';
-                }}
+                className={`contact-copy-btn${copied ? ' contact-copy-btn--copied' : ''}`}
               >
                 {copied ? (
                   <svg
@@ -202,6 +184,15 @@ export function ContactSection({ info }: { info: PersonalInfo }) {
                 )}
                 {copied ? t.contact.emailCopied : t.contact.emailCta}
               </button>
+              {/* Announces the result to screen readers: the button's own text change is not.
+                  A failure is also shown, since the copy silently did nothing. */}
+              <p
+                role="status"
+                className={copyState === 'failed' ? 'contact-copy-error' : 'sr-only'}
+              >
+                {copyState === 'copied' && t.contact.emailCopied}
+                {copyState === 'failed' && t.contact.emailCopyFailed}
+              </p>
             </div>
           </div>
         </div>

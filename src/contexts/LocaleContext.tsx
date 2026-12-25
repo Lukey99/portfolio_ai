@@ -34,6 +34,20 @@ export function LocaleProvider({ children }: { children: ReactNode }) {
     document.documentElement.lang = locale;
   }, [locale]);
 
+  // The home page title comes from static (French) metadata, and Next writes it
+  // again on every client-side navigation: translate it whenever it shows up.
+  useEffect(() => {
+    const current = locale === 'fr' ? fr : en;
+    const other = locale === 'fr' ? en : fr;
+    const sync = () => {
+      if (document.title === other.meta.homeTitle) document.title = current.meta.homeTitle;
+    };
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(document.head, { childList: true, subtree: true, characterData: true });
+    return () => observer.disconnect();
+  }, [locale]);
+
   const setLocale = (l: Locale) => {
     setLocaleState(l);
     try {

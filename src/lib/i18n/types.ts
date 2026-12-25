@@ -17,6 +17,10 @@ export interface Translations {
   };
 
   // ── Header ──────────────────────────────────────────────────
+  meta: {
+    /** Document title of the home page (the other pages' titles are language-neutral) */
+    homeTitle: string;
+  };
   header: {
     navPortfolio: string;
     navTech: string;
@@ -93,6 +97,7 @@ export interface Translations {
     emailLabel: string;
     emailCta: string;
     emailCopied: string;
+    emailCopyFailed: string;
     emailItemLabel: string;
     phoneItemLabel: string;
     locationItemLabel: string;
