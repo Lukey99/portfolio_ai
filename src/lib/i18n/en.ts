@@ -10,6 +10,9 @@ export const en: Translations = {
   },
 
   // ── Header ──────────────────────────────────────────────────
+  meta: {
+    homeTitle: 'Kévin Nguyen — Front-End Developer',
+  },
   header: {
     navPortfolio: 'Portfolio',
     navTech: 'Tech',

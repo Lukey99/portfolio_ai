@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import manifest from './manifest';
 
 describe('manifest', () => {
@@ -33,5 +33,20 @@ describe('manifest', () => {
   it('icons définis', () => {
     expect(Array.isArray(manifest().icons)).toBe(true);
     expect((manifest().icons as unknown[]).length).toBeGreaterThan(0);
+  });
+});
+
+describe('manifest en production (basePath)', () => {
+  it('préfixe start_url et les icônes avec le basePath', async () => {
+    vi.stubEnv('NEXT_PUBLIC_BASE_PATH', '/portfolio_ai');
+    vi.resetModules();
+    const { default: prodManifest } = await import('./manifest');
+    const m = prodManifest();
+    expect(m.start_url).toBe('/portfolio_ai/');
+    expect((m.icons ?? []).map(i => i.src)).toEqual([
+      '/portfolio_ai/icon',
+      '/portfolio_ai/apple-icon',
+    ]);
+    vi.unstubAllEnvs();
   });
 });

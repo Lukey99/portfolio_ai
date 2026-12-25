@@ -1,5 +1,6 @@
 import type React from 'react';
 import dynamic from 'next/dynamic';
+import { pageMetadata } from '@/lib/metadata';
 import {
   AIWorkflowSection,
   TestsSection,
@@ -24,11 +25,12 @@ const ArchitectureSection = dynamic(
   { loading: () => <div style={{ minHeight: '200px' }} /> }
 );
 
-export const metadata = {
+export const metadata = pageMetadata({
   title: 'Tech — Kévin Nguyen',
   description:
     'Stack technique, workflow IA, tests automatisés, API REST, architecture atomique et Storybook.',
-};
+  path: '/tech/',
+});
 
 const Divider = () => (
   <div style={{ padding: '0 1.5rem' }}>
