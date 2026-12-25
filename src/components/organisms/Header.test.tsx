@@ -94,4 +94,24 @@ describe('Header', () => {
     expect(hamburger).toHaveFocus();
     expect(hamburger).toHaveAttribute('aria-expanded', 'false');
   });
+
+  it('ferme le menu au clic sur le fond', () => {
+    render(<Header />);
+    fireEvent.click(screen.getByRole('button', { name: /ouvrir le menu/i }));
+    fireEvent.click(screen.getByTestId('mobile-menu-backdrop'));
+    expect(screen.getByRole('button', { name: /ouvrir le menu/i })).toHaveAttribute(
+      'aria-expanded',
+      'false'
+    );
+  });
+
+  it('bloque le défilement de la page tant que le menu est ouvert', () => {
+    render(<Header />);
+    const root = document.documentElement;
+    expect(root.style.overflow).toBe('');
+    fireEvent.click(screen.getByRole('button', { name: /ouvrir le menu/i }));
+    expect(root.style.overflow).toBe('hidden');
+    fireEvent.click(screen.getByRole('button', { name: /fermer le menu/i }));
+    expect(root.style.overflow).toBe('');
+  });
 });
