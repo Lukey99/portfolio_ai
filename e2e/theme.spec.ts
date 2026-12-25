@@ -46,3 +46,19 @@ test.describe('Thème dark/light', () => {
     expect(stored).toBe('light');
   });
 });
+
+test.describe('Thème selon le système', () => {
+  test.use({ colorScheme: 'light' });
+
+  test('sans choix enregistré, un système clair affiche le thème clair', async ({ page }) => {
+    await page.goto('/');
+    await expect(page.locator('html')).toHaveClass(/light/);
+  });
+
+  test('le choix enregistré l’emporte sur le système', async ({ page }) => {
+    await page.goto('/');
+    await page.getByRole('button', { name: /passer en mode sombre/i }).click();
+    await page.reload();
+    await expect(page.locator('html')).not.toHaveClass(/light/);
+  });
+});

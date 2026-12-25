@@ -9,6 +9,9 @@ export default defineConfig({
   use: {
     baseURL: 'http://localhost:3000',
     trace: 'on-first-retry',
+    // The site follows the system theme, and Playwright emulates a light one
+    // by default: run in dark, the site's primary theme, unless a test says so.
+    colorScheme: 'dark',
   },
   projects: [
     {

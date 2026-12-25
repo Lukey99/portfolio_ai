@@ -1,5 +1,5 @@
 import { renderHook, act } from '@testing-library/react';
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { useTheme } from './useTheme';
 
 beforeEach(() => {
@@ -56,5 +56,37 @@ describe('useTheme', () => {
 
     expect(result.current.theme).toBe('dark');
     expect(document.documentElement.classList.contains('light')).toBe(false);
+  });
+
+  describe('suit le thème du système', () => {
+    const realMatchMedia = window.matchMedia;
+    let fire: (matches: boolean) => void = () => {};
+    beforeEach(() => {
+      window.matchMedia = ((query: string) => ({
+        matches: false,
+        media: query,
+        addEventListener: (_: string, cb: (e: { matches: boolean }) => void) => {
+          fire = matches => cb({ matches });
+        },
+        removeEventListener: () => {},
+      })) as unknown as typeof window.matchMedia;
+    });
+    afterEach(() => {
+      window.matchMedia = realMatchMedia;
+    });
+
+    it('passe en clair quand le système change, sans choix enregistré', () => {
+      const { result } = renderHook(() => useTheme());
+      act(() => fire(true));
+      expect(result.current.theme).toBe('light');
+      expect(document.documentElement.classList.contains('light')).toBe(true);
+    });
+
+    it('ignore le système une fois que le visiteur a choisi', () => {
+      const { result } = renderHook(() => useTheme());
+      act(() => result.current.toggle());
+      act(() => fire(false));
+      expect(result.current.theme).toBe('light');
+    });
   });
 });
