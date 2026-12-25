@@ -411,7 +411,7 @@ function ComponentShowcase({
             <span
               style={{
                 display: 'block',
-                fontSize: '0.68rem',
+                fontSize: 'var(--text-2xs)',
                 color: 'var(--fg-subtle)',
                 fontFamily: 'monospace',
                 marginBottom: '0.6rem',

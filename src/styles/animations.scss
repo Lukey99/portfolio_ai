@@ -259,12 +259,21 @@ $gradient: linear-gradient(135deg, $violet 0%, $cyan 100%);
   gap: 1rem;
 
   @media (max-width: 900px) {
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, 1fr);
 
     > * {
       grid-column: auto !important;
       grid-row: auto !important;
     }
+
+    // An odd card count would leave the last card alone on half a row
+    > :last-child:nth-child(odd) {
+      grid-column: 1 / -1 !important;
+    }
+  }
+
+  @media (max-width: 600px) {
+    grid-template-columns: 1fr;
   }
 }
 
@@ -749,7 +758,7 @@ $gradient: linear-gradient(135deg, $violet 0%, $cyan 100%);
   }
 
   &__scroll-label {
-    font-size: 0.62rem;
+    font-size: var(--text-2xs);
     color: rgba(var(--overlay-rgb), 0.22);
     letter-spacing: 0.22em;
     text-transform: uppercase;

@@ -266,7 +266,7 @@ export function SubScoreCard({
           {q.label}
           <span
             style={{
-              fontSize: '0.52rem',
+              fontSize: 'var(--text-2xs)',
               color: 'var(--fg-subtle)',
               border: '1px solid rgba(var(--overlay-rgb), 0.18)',
               borderRadius: '50%',
@@ -281,7 +281,7 @@ export function SubScoreCard({
             ?
           </span>
         </div>
-        <div style={{ fontSize: '0.6rem', color: 'var(--fg-subtle)', lineHeight: 1.4 }}>
+        <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--fg-subtle)', lineHeight: 1.4 }}>
           {q.desc}
         </div>
       </div>
@@ -340,7 +340,7 @@ export function SubScoreCard({
                 </div>
                 <div
                   style={{
-                    fontSize: '0.63rem',
+                    fontSize: 'var(--text-2xs)',
                     color: 'var(--fg-muted)',
                     lineHeight: 1.55,
                     marginBottom: '0.6rem',
@@ -355,7 +355,7 @@ export function SubScoreCard({
                       style={{
                         display: 'flex',
                         gap: '0.4rem',
-                        fontSize: '0.62rem',
+                        fontSize: 'var(--text-2xs)',
                         color: 'var(--fg-muted)',
                       }}
                     >
@@ -400,7 +400,7 @@ export function StatHeroCard({
     >
       <div
         style={{
-          fontSize: '0.58rem',
+          fontSize: 'var(--text-2xs)',
           fontWeight: 700,
           letterSpacing: '0.1em',
           textTransform: 'uppercase',
@@ -427,7 +427,7 @@ export function StatHeroCard({
           </span>
         )}
       </div>
-      <div style={{ fontSize: '0.6rem', color: 'var(--fg-subtle)' }}>{stat.sub}</div>
+      <div style={{ fontSize: 'var(--text-2xs)', color: 'var(--fg-subtle)' }}>{stat.sub}</div>
       <div
         style={{
           marginTop: '0.5rem',

@@ -174,7 +174,7 @@ export function ApiSection() {
           >
             <span
               style={{
-                fontSize: '0.6rem',
+                fontSize: 'var(--text-2xs)',
                 fontWeight: 700,
                 letterSpacing: '0.08em',
                 padding: '0.2rem 0.55rem',
@@ -228,7 +228,7 @@ export function ApiSection() {
                   </span>
                   <span
                     style={{
-                      fontSize: '0.68rem',
+                      fontSize: 'var(--text-2xs)',
                       color: 'var(--fg-muted)',
                       fontFamily: 'monospace',
                     }}
@@ -286,7 +286,7 @@ export function ApiSection() {
               <p
                 style={{
                   padding: '0 1rem 0.65rem',
-                  fontSize: '0.6rem',
+                  fontSize: 'var(--text-2xs)',
                   fontWeight: 700,
                   letterSpacing: '0.12em',
                   textTransform: 'uppercase',
@@ -325,7 +325,7 @@ export function ApiSection() {
                     >
                       <span
                         style={{
-                          fontSize: '0.56rem',
+                          fontSize: 'var(--text-2xs)',
                           fontWeight: 700,
                           color: isActive ? ep.color : 'var(--fg-muted)',
                           fontFamily: 'monospace',
@@ -345,7 +345,7 @@ export function ApiSection() {
                     </div>
                     <p
                       style={{
-                        fontSize: '0.64rem',
+                        fontSize: 'var(--text-2xs)',
                         color: 'var(--fg-muted)',
                         lineHeight: 1.4,
                       }}

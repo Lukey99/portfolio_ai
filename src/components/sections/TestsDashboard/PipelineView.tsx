@@ -27,7 +27,13 @@ export function PipelineView() {
   return (
     <div ref={ref} style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
       {/* Stats header */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '0.875rem' }}>
+      <div
+        style={{
+          display: 'grid',
+          gridTemplateColumns: 'repeat(3, 1fr)',
+          gap: isMobile ? '0.5rem' : '0.875rem',
+        }}
+      >
         {[
           { label: statsLabels[0], value: TOTAL_DURATION, color: 'var(--t-unit)' },
           { label: statsLabels[1], value: String(totalTests), color: 'var(--t-api)' },
@@ -37,13 +43,24 @@ export function PipelineView() {
             color: 'var(--t-organism)',
           },
         ].map(({ label, value, color }) => (
-          <div key={label} style={{ ...CARD, textAlign: 'center', padding: '1rem' }}>
-            <div style={{ fontSize: '1.4rem', fontWeight: 900, color, letterSpacing: '-0.03em' }}>
+          <div
+            key={label}
+            style={{ ...CARD, textAlign: 'center', padding: isMobile ? '0.85rem 0.4rem' : '1rem' }}
+          >
+            <div
+              style={{
+                fontSize: isMobile ? '1.15rem' : '1.4rem',
+                fontWeight: 900,
+                color,
+                letterSpacing: '-0.03em',
+                whiteSpace: 'nowrap',
+              }}
+            >
               {value}
             </div>
             <div
               style={{
-                fontSize: '0.65rem',
+                fontSize: 'var(--text-2xs)',
                 color: 'var(--fg-subtle)',
                 marginTop: '0.3rem',
               }}
@@ -92,7 +109,7 @@ export function PipelineView() {
                     />
                     <span
                       style={{
-                        fontSize: '0.6rem',
+                        fontSize: 'var(--text-2xs)',
                         color: stage.color,
                         fontWeight: 700,
                         flexShrink: 0,
@@ -113,7 +130,7 @@ export function PipelineView() {
                     </span>
                     <span
                       style={{
-                        fontSize: '0.65rem',
+                        fontSize: 'var(--text-2xs)',
                         fontFamily: 'monospace',
                         color: stage.color,
                         fontWeight: 700,
@@ -124,7 +141,7 @@ export function PipelineView() {
                     {stage.count !== null && (
                       <span
                         style={{
-                          fontSize: '0.58rem',
+                          fontSize: 'var(--text-2xs)',
                           color: 'var(--fg-subtle)',
                           marginLeft: '0.25rem',
                         }}
@@ -134,7 +151,7 @@ export function PipelineView() {
                     )}
                     <span
                       style={{
-                        fontSize: '0.55rem',
+                        fontSize: 'var(--text-2xs)',
                         color: 'var(--fg-subtle)',
                         marginLeft: '0.35rem',
                         display: 'inline-block',
@@ -241,7 +258,13 @@ export function PipelineView() {
                             boxShadow: `0 0 6px ${stage.color}`,
                           }}
                         />
-                        <span style={{ fontSize: '0.6rem', color: stage.color, fontWeight: 700 }}>
+                        <span
+                          style={{
+                            fontSize: 'var(--text-2xs)',
+                            color: stage.color,
+                            fontWeight: 700,
+                          }}
+                        >
                           ✓
                         </span>
                       </div>
@@ -258,7 +281,7 @@ export function PipelineView() {
                       </div>
                       <div
                         style={{
-                          fontSize: '0.6rem',
+                          fontSize: 'var(--text-2xs)',
                           color: 'var(--fg-subtle)',
                           fontFamily: 'monospace',
                         }}
@@ -296,7 +319,7 @@ export function PipelineView() {
                         <div
                           style={{
                             position: 'absolute',
-                            fontSize: '0.55rem',
+                            fontSize: 'var(--text-2xs)',
                             color: 'var(--fg-subtle)',
                           }}
                         >
@@ -354,7 +377,7 @@ export function PipelineView() {
       <div style={CARD}>
         <p
           style={{
-            fontSize: '0.6rem',
+            fontSize: 'var(--text-2xs)',
             fontWeight: 700,
             letterSpacing: '0.12em',
             textTransform: 'uppercase',
@@ -386,7 +409,7 @@ export function PipelineView() {
                 >
                   <span
                     style={{
-                      fontSize: '0.65rem',
+                      fontSize: 'var(--text-2xs)',
                       fontWeight: 600,
                       color: stage.color,
                       width: '80px',
@@ -418,7 +441,7 @@ export function PipelineView() {
                   </div>
                   <span
                     style={{
-                      fontSize: '0.62rem',
+                      fontSize: 'var(--text-2xs)',
                       fontFamily: 'monospace',
                       color: isSlowest ? stage.color : 'var(--fg-subtle)',
                       fontWeight: isSlowest ? 700 : 400,
@@ -441,7 +464,7 @@ export function PipelineView() {
             background: mix(slowest.color, 5),
             border: `1px solid ${mix(slowest.color, 19)}`,
             borderRadius: '0.5rem',
-            fontSize: '0.62rem',
+            fontSize: 'var(--text-2xs)',
             color: 'var(--fg-muted)',
             lineHeight: 1.6,
           }}
