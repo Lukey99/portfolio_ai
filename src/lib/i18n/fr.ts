@@ -469,10 +469,10 @@ export const fr: Translations = {
         desc: 'Score WCAG 2A/2AA via axe-core',
         popover: {
           title: 'Score accessibilité',
-          body: '0 violation critique détectée sur les 3 pages testées, conforme au standard WCAG 2.1 Niveau AA.',
+          body: '0 violation critique ou sérieuse sur les 3 pages, en thème sombre et clair, conforme au standard WCAG 2.1 Niveau AA.',
           items: [
             '9 tests unitaires via axe-core',
-            '5 tests E2E dark + 5 tests E2E light',
+            'Tests E2E sur les 3 pages et les 5 onglets du dashboard',
             'Alt texts + rôles ARIA vérifiés',
           ],
         },

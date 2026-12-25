@@ -89,9 +89,37 @@ function countInFile(testResults, partial) {
   return file?.assertionResults?.length ?? 0;
 }
 
+// Ask Playwright for the real list (it expands tests declared in loops);
+// `--list` runs nothing and starts no server.
+function listPlaywrightTests() {
+  try {
+    const out = execSync('npx playwright test --list --reporter=json', {
+      cwd: root,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      maxBuffer: 16 * 1024 * 1024,
+    });
+    const counts = {};
+    const walk = suite => {
+      for (const spec of suite.specs ?? []) {
+        counts[spec.file] = (counts[spec.file] ?? 0) + spec.tests.length;
+      }
+      for (const child of suite.suites ?? []) walk(child);
+    };
+    for (const suite of JSON.parse(out).suites ?? []) walk(suite);
+    return counts;
+  } catch {
+    return null;
+  }
+}
+const playwrightList = listPlaywrightTests();
+
 function countPlaywrightTests(specRelPath) {
   const absPath = join(root, specRelPath);
   if (!existsSync(absPath)) return 0;
+  const listed = playwrightList?.[specRelPath.replace(/^e2e\//, '')];
+  if (listed !== undefined) return listed;
+  // Fallback: count `test(` calls in the source
   const src = readFileSync(absPath, 'utf8');
   return (src.match(/\btest\s*\(/g) ?? []).length;
 }
