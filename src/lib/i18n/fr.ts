@@ -15,6 +15,7 @@ export const fr: Translations = {
   },
   header: {
     navPortfolio: 'Portfolio',
+    navApps: 'Applications',
     navTech: 'Tech',
     navContact: 'Contact',
     themeLight: 'Passer en mode clair',
@@ -25,6 +26,46 @@ export const fr: Translations = {
     skipToContent: 'Aller au contenu',
     homeLabel: 'Kévin Nguyen — accueil',
     mobileNavLabel: 'Navigation principale',
+  },
+
+  // ── Applications page ───────────────────────────────────────
+  appsPage: {
+    menuLabel: 'Applications',
+    groups: {
+      artifact: {
+        title: 'Artefacts Claude',
+        description: 'Applications web créées et publiées directement dans Claude.',
+      },
+      web: { title: 'Apps web' },
+    },
+    kinds: { artifact: 'Artefact Claude', web: 'App web' },
+    chooseApp: 'Choisir une application',
+    steps: {
+      overview: 'Aperçu',
+      problem: 'Problème',
+      product: 'Choix produit',
+      tech: 'Tech',
+      role: 'Mon rôle',
+    },
+    previousStep: 'Étape précédente',
+    nextStep: 'Étape suivante',
+    chooseStep: 'Choisir une étape',
+    statusLabel: 'Statut :',
+    tagsLabel: 'Technos',
+    demo: 'Voir la démo',
+    code: 'Code',
+    mediaNote: 'Captures avec des données fictives',
+    mediaMissing: 'Visuel à venir',
+    enlarge: 'Agrandir le visuel',
+    enlarged: 'Visuel agrandi',
+    close: 'Fermer',
+    play: 'Lire la vidéo',
+    pause: 'Mettre la vidéo en pause',
+    callout: {
+      title: 'Mes applications',
+      text: "Les applis que j'ai imaginées, du suivi de musculation à l'apprentissage du vietnamien : le problème de départ, les choix produit et la technique.",
+      link: 'Découvrir les applications',
+    },
   },
 
   // ── Tech page intro ─────────────────────────────────────────

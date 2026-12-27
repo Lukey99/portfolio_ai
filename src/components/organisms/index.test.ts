@@ -6,7 +6,16 @@ vi.mock('next/link', () => ({
 }));
 
 import { describe, it, expect } from 'vitest';
-import { Header, CustomCursor, Timeline, BentoGrid, CardList } from './index';
+import {
+  Header,
+  CustomCursor,
+  Timeline,
+  BentoGrid,
+  CardList,
+  AppsMenu,
+  AppPicker,
+  AppCarousel,
+} from './index';
 
 describe('organisms/index barrel', () => {
   it('re-exporte Header', () => {
@@ -23,5 +32,14 @@ describe('organisms/index barrel', () => {
   });
   it('re-exporte CardList', () => {
     expect(CardList).toBeDefined();
+  });
+  it('re-exporte AppsMenu', () => {
+    expect(AppsMenu).toBeDefined();
+  });
+  it('re-exporte AppPicker', () => {
+    expect(AppPicker).toBeDefined();
+  });
+  it('re-exporte AppCarousel', () => {
+    expect(AppCarousel).toBeDefined();
   });
 });

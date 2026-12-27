@@ -1,0 +1,521 @@
+// Applications page: menu, app picker, carousel, enlarged visual.
+// The two-column layout starts at $desktop; below it, the menu is a picker.
+$desktop: 1024px;
+$violet: #8b5cf6;
+$line: rgba(var(--overlay-rgb), 0.1);
+
+@mixin floating-panel {
+  position: absolute;
+  z-index: 20;
+  background: var(--bg);
+  border: 1px solid $line;
+  box-shadow: 0 16px 48px rgba(0, 0, 0, 0.3);
+}
+
+.disclosure-chevron {
+  display: inline-flex;
+  flex-shrink: 0;
+  transition: transform 0.2s ease;
+
+  &[data-open='true'] {
+    transform: rotate(180deg);
+  }
+}
+
+// ── Layout ─────────────────────────────────────────────────
+
+.apps-layout {
+  max-width: 90rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 5.5rem 1.5rem 4rem;
+
+  &__menu {
+    display: none;
+  }
+  &__picker {
+    margin-bottom: var(--space-6);
+  }
+
+  @media (min-width: $desktop) {
+    display: grid;
+    grid-template-columns: 16rem minmax(0, 1fr);
+    align-items: start;
+    gap: var(--space-10);
+    padding-top: 7rem;
+
+    &__menu {
+      display: block;
+      position: sticky;
+      top: 6rem;
+    }
+    &__picker {
+      display: none;
+    }
+  }
+}
+
+// ── Menu ───────────────────────────────────────────────────
+
+.apps-menu {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-6);
+
+  ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin-top: var(--space-2);
+  }
+
+  &__group {
+    padding: 0 var(--space-3);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--violet-mid);
+  }
+
+  &__description {
+    padding: 0 var(--space-3);
+    margin-top: var(--space-1);
+    font-size: var(--text-sm);
+    line-height: var(--leading-normal);
+    color: var(--fg-subtle);
+  }
+
+  &__link {
+    display: block;
+    padding: var(--space-3);
+    border: 1px solid transparent;
+    border-radius: 0.75rem;
+    text-decoration: none;
+    transition: background 0.2s ease;
+
+    &:hover {
+      background: rgba(var(--overlay-rgb), 0.05);
+    }
+
+    &[aria-current] {
+      background: rgba($violet, 0.13);
+      border-color: rgba($violet, 0.35);
+    }
+  }
+
+  &__name {
+    display: block;
+    font-weight: 600;
+    color: var(--fg);
+
+    [aria-current] > & {
+      color: var(--violet-soft);
+    }
+  }
+
+  &__tagline {
+    display: block;
+    margin-top: 0.1rem;
+    font-size: var(--text-sm);
+    color: var(--fg-muted);
+  }
+}
+
+// ── App picker (small screens) ─────────────────────────────
+
+.app-picker {
+  position: relative;
+
+  &__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+    width: 100%;
+    padding: var(--space-4) var(--space-5);
+    border: 1px solid rgba($violet, 0.4);
+    border-radius: 1rem;
+    background: rgba($violet, 0.1);
+    color: var(--violet-soft);
+    font: inherit;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  &__text {
+    min-width: 0;
+  }
+
+  &__meta {
+    display: block;
+    font-size: var(--text-sm);
+    color: var(--fg-muted);
+  }
+
+  &__name {
+    display: block;
+    font-size: var(--text-2xl);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: var(--leading-snug);
+    color: var(--fg);
+  }
+
+  &__list {
+    @include floating-panel;
+    top: calc(100% + var(--space-2));
+    left: 0;
+    right: 0;
+    max-height: 70vh;
+    overflow-y: auto;
+    padding: var(--space-4) var(--space-2);
+    border-radius: 1rem;
+  }
+}
+
+// ── Carousel ───────────────────────────────────────────────
+
+.app-carousel {
+  min-width: 0;
+
+  &__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-4) var(--space-6);
+    margin-bottom: var(--space-5);
+
+    ul {
+      list-style: none;
+    }
+  }
+
+  &__title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2) var(--space-4);
+    width: 100%;
+  }
+
+  &__name {
+    font-size: var(--text-page);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: var(--leading-tight);
+
+    // The picker right above already shows the name, in large type
+    @media (max-width: #{$desktop - 1px}) {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+
+    .btn {
+      padding: 0.7rem 1.4rem;
+    }
+
+    @media (min-width: $desktop) {
+      margin-left: auto;
+    }
+  }
+
+  &__step {
+    display: grid;
+    gap: var(--space-6);
+    margin-top: var(--space-5);
+    animation: fadeIn 0.35s ease both;
+
+    @media (min-width: 1200px) {
+      grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+      gap: var(--space-8);
+    }
+  }
+
+  &__step-title {
+    margin-bottom: var(--space-3);
+    font-size: var(--text-xl);
+    font-weight: 700;
+  }
+
+  &__paragraph {
+    line-height: 1.75;
+    color: var(--fg-muted);
+
+    & + ul {
+      margin-top: var(--space-3);
+    }
+  }
+
+  .bullet-list__item {
+    font-size: var(--text-base);
+  }
+}
+
+// ── Step bar ───────────────────────────────────────────────
+
+.step-bar {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  max-width: 100%;
+  color: var(--fg);
+  border: 1px solid $line;
+  border-radius: 9999px;
+  background: var(--card-bg);
+
+  &__arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex-shrink: 0;
+    cursor: pointer;
+
+    &:focus-visible {
+      border-radius: 9999px;
+    }
+
+    &:hover {
+      color: var(--violet-mid);
+    }
+
+    &[aria-disabled='true'] {
+      color: var(--fg);
+      opacity: 0.3;
+      cursor: default;
+    }
+  }
+
+  &__trigger {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    // Wide enough for the longest name: the arrows don't move between steps
+    min-width: 12rem;
+    height: 2.75rem;
+    font-size: var(--text-md);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  &__list {
+    @include floating-panel;
+    top: calc(100% + var(--space-2));
+    left: 0;
+    right: 0;
+    list-style: none;
+    padding: var(--space-2);
+    border-radius: 1rem;
+  }
+
+  &__option {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    width: 100%;
+    min-height: 2.75rem;
+    padding: 0 var(--space-3);
+    border-radius: 0.6rem;
+    font-size: var(--text-md);
+    text-align: left;
+    cursor: pointer;
+
+    &:hover {
+      background: rgba(var(--overlay-rgb), 0.06);
+    }
+
+    &[aria-current] {
+      background: rgba($violet, 0.13);
+      color: var(--violet-soft);
+      font-weight: 600;
+    }
+  }
+
+  &__number {
+    color: var(--fg-subtle);
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+// ── Visual ─────────────────────────────────────────────────
+
+.app-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 1px solid $line;
+  border-radius: 1rem;
+  background: var(--card-bg);
+
+  img,
+  video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  &--empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-2);
+    font-size: var(--text-md);
+    color: var(--fg-subtle);
+  }
+
+  &__enlarge {
+    position: absolute;
+    inset: 0;
+    border: none;
+    border-radius: 1rem;
+    background: none;
+    cursor: zoom-in;
+
+    &:focus-visible {
+      outline-offset: -4px;
+      border-radius: 1rem;
+    }
+
+    .app-media__icon {
+      position: absolute;
+      right: var(--space-3);
+      bottom: var(--space-3);
+    }
+  }
+
+  // Dark in both themes: it sits on the visual, not on the page
+  &__icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: 9999px;
+    background: rgba(6, 6, 9, 0.75);
+    color: #fff;
+  }
+
+  &__play {
+    position: absolute;
+    left: var(--space-3);
+    bottom: var(--space-3);
+    cursor: pointer;
+
+    &:focus-visible {
+      border-radius: 9999px;
+    }
+  }
+
+  &__note {
+    margin-top: var(--space-2);
+    font-size: var(--text-sm);
+    color: var(--fg-subtle);
+  }
+}
+
+// ── Enlarged visual ────────────────────────────────────────
+
+.app-lightbox {
+  width: 100vw;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  border: none;
+  background: transparent;
+  overflow: hidden;
+
+  &[open] {
+    display: grid;
+    align-items: center;
+    justify-items: center;
+  }
+
+  &::backdrop {
+    background: rgba(6, 6, 9, 0.92);
+  }
+
+  &__scroll {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+
+  img,
+  video {
+    display: block;
+    // At least 48rem wide, so the text of a visual can be read on a phone
+    width: max(48rem, min(94vw, 100rem, 138vh));
+    max-width: none;
+    height: auto;
+    aspect-ratio: 16 / 10;
+  }
+
+  &__close {
+    position: fixed;
+    top: var(--space-4);
+    right: var(--space-4);
+    z-index: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 9999px;
+    background: #060609;
+    color: #fff;
+    cursor: pointer;
+  }
+}
+
+html:has(.app-lightbox[open]) {
+  overflow: hidden;
+}
+
+// The custom cursor is drawn under a modal dialog: show the native one there
+html.has-custom-cursor .app-lightbox,
+html.has-custom-cursor .app-lightbox * {
+  cursor: auto !important;
+}
+
+// ── Link to the page, on the home page ─────────────────────
+
+.callout-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5) var(--space-8);
+  padding: var(--space-8) clamp(1.5rem, 5vw, 3rem);
+
+  > div {
+    flex: 1 1 18rem;
+  }
+
+  &__title {
+    margin-bottom: var(--space-2);
+    font-size: var(--text-xl);
+    font-weight: 700;
+  }
+
+  &__text {
+    line-height: var(--leading-relaxed);
+    color: var(--fg-muted);
+  }
+}

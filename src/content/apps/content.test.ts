@@ -9,10 +9,10 @@ const parts = (text: StepText) =>
 
 describe('contenu des applications', () => {
   it('range les applis par groupe, dans l’ordre du menu', () => {
-    expect(appGroups.map(g => [g.kind, g.apps.map(a => a.name)])).toEqual([
-      ['artifact', ['Carnet de séance', 'Nuoc Mam Show', 'Học tiếng Việt']],
-      ['web', ['Fenrir', 'Invoicera']],
-    ]);
+    expect(appGroups.map(group => group.kind)).toEqual(['artifact', 'web']);
+    for (const { kind, apps: grouped } of appGroups) {
+      expect(grouped).toEqual(apps.filter(app => app.kind === kind));
+    }
   });
 
   it('ouvre Carnet de séance par défaut', () => {

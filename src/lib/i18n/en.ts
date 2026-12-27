@@ -15,6 +15,7 @@ export const en: Translations = {
   },
   header: {
     navPortfolio: 'Portfolio',
+    navApps: 'Applications',
     navTech: 'Tech',
     navContact: 'Contact',
     themeLight: 'Switch to light mode',
@@ -25,6 +26,46 @@ export const en: Translations = {
     skipToContent: 'Skip to content',
     homeLabel: 'Kévin Nguyen — home',
     mobileNavLabel: 'Main navigation',
+  },
+
+  // ── Applications page ───────────────────────────────────────
+  appsPage: {
+    menuLabel: 'Applications',
+    groups: {
+      artifact: {
+        title: 'Claude artifacts',
+        description: 'Web applications created and published directly in Claude.',
+      },
+      web: { title: 'Web apps' },
+    },
+    kinds: { artifact: 'Claude artifact', web: 'Web app' },
+    chooseApp: 'Choose an application',
+    steps: {
+      overview: 'Overview',
+      problem: 'Problem',
+      product: 'Product choices',
+      tech: 'Tech',
+      role: 'My role',
+    },
+    previousStep: 'Previous step',
+    nextStep: 'Next step',
+    chooseStep: 'Choose a step',
+    statusLabel: 'Status:',
+    tagsLabel: 'Technologies',
+    demo: 'View the demo',
+    code: 'Code',
+    mediaNote: 'Screenshots with made-up data',
+    mediaMissing: 'Visual coming soon',
+    enlarge: 'Enlarge the visual',
+    enlarged: 'Enlarged visual',
+    close: 'Close',
+    play: 'Play the video',
+    pause: 'Pause the video',
+    callout: {
+      title: 'My applications',
+      text: 'The apps I came up with, from strength-training logs to learning Vietnamese: the starting problem, the product choices and the tech.',
+      link: 'Explore the applications',
+    },
   },
 
   // ── Tech page intro ─────────────────────────────────────────

@@ -2,6 +2,7 @@ import type { Preview } from '@storybook/react';
 import { useEffect, useRef } from 'react';
 import '../src/app/globals.css';
 import '../src/styles/animations.scss';
+import '../src/styles/apps.scss';
 
 function StoryWrapper({ children }: { children: React.ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
