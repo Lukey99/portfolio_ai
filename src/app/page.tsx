@@ -5,7 +5,13 @@ import { useLocale } from '@/contexts/LocaleContext';
 import { MainLayout } from '@/components/templates/MainLayout';
 import { Hero, ProfileSection } from '@/components/sections';
 import { Timeline, BentoGrid, CardList } from '@/components/organisms';
-import { TimelineCard, CredentialCard, ShowcaseCard, BentoCell } from '@/components/molecules';
+import {
+  TimelineCard,
+  CredentialCard,
+  ShowcaseCard,
+  BentoCell,
+  CalloutCard,
+} from '@/components/molecules';
 import {
   toTimelineCardProps,
   toCredentialCardProps,
@@ -59,6 +65,14 @@ export default function HomePage() {
           renderItem={(proj, i) => (
             <ShowcaseCard {...toShowcaseCardProps(proj)} index={i} linkLabel={t.common.visitSite} />
           )}
+          footer={
+            <CalloutCard
+              title={t.appsPage.callout.title}
+              text={t.appsPage.callout.text}
+              href="/apps/"
+              linkLabel={t.appsPage.callout.link}
+            />
+          }
         />,
         <Timeline
           key="education"

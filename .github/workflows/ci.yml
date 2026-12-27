@@ -28,7 +28,8 @@ jobs:
 
   e2e-tests:
     name: Tests E2E (Playwright)
-    runs-on: ubuntu-latest
+    # Playwright 1.60 has no browser build for Ubuntu 26.04, now ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
       - uses: actions/checkout@v4

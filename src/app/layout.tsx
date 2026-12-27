@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from 'next';
 import { Inter } from 'next/font/google';
 import './globals.css';
 import '@/styles/animations.scss';
+import '@/styles/apps.scss';
 import { Header } from '@/components/organisms/Header';
 import { CustomCursor } from '@/components/organisms/CustomCursor';
 import { Providers } from './providers';

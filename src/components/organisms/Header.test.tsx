@@ -44,7 +44,10 @@ describe('Header', () => {
   it('affiche les liens de navigation desktop', () => {
     render(<Header />);
     expect(screen.getByText('Portfolio')).toBeInTheDocument();
-    expect(screen.getByText('Tech')).toBeInTheDocument();
+    const links = screen.getAllByRole('link').map(link => link.textContent);
+    expect(links).toEqual(expect.arrayContaining(['Portfolio', 'Applications', 'Tech']));
+    expect(links.indexOf('Applications')).toBe(links.indexOf('Portfolio') + 1);
+    expect(links.indexOf('Tech')).toBe(links.indexOf('Applications') + 1);
     expect(screen.getAllByText('Contact')[0]).toBeInTheDocument();
   });
 

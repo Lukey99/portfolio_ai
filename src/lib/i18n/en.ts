@@ -15,6 +15,7 @@ export const en: Translations = {
   },
   header: {
     navPortfolio: 'Portfolio',
+    navApps: 'Applications',
     navTech: 'Tech',
     navContact: 'Contact',
     themeLight: 'Switch to light mode',
@@ -25,6 +26,46 @@ export const en: Translations = {
     skipToContent: 'Skip to content',
     homeLabel: 'Kévin Nguyen — home',
     mobileNavLabel: 'Main navigation',
+  },
+
+  // ── Applications page ───────────────────────────────────────
+  appsPage: {
+    menuLabel: 'Applications',
+    groups: {
+      artifact: {
+        title: 'Claude artifacts',
+        description: 'Web applications created and published directly in Claude.',
+      },
+      web: { title: 'Web apps' },
+    },
+    kinds: { artifact: 'Claude artifact', web: 'Web app' },
+    chooseApp: 'Choose an application',
+    steps: {
+      overview: 'Overview',
+      problem: 'Problem',
+      product: 'Product choices',
+      tech: 'Tech',
+      role: 'My role',
+    },
+    previousStep: 'Previous step',
+    nextStep: 'Next step',
+    chooseStep: 'Choose a step',
+    statusLabel: 'Status:',
+    tagsLabel: 'Technologies',
+    demo: 'View the demo',
+    code: 'Code',
+    mediaNote: 'Screenshots with made-up data',
+    mediaMissing: 'Visual coming soon',
+    enlarge: 'Enlarge the visual',
+    enlarged: 'Enlarged visual',
+    close: 'Close',
+    play: 'Play the video',
+    pause: 'Pause the video',
+    callout: {
+      title: 'My applications',
+      text: 'The apps I came up with, from strength-training logs to learning Vietnamese: the starting problem, the product choices and the tech.',
+      link: 'Explore the applications',
+    },
   },
 
   // ── Tech page intro ─────────────────────────────────────────
@@ -171,21 +212,6 @@ export const en: Translations = {
         ],
         tags: ['Shopify', 'Front-End', 'Art Direction', 'Branding', 'UI/UX'],
         link: 'https://aerin-studio.com',
-      },
-      {
-        id: 'fenrir',
-        title: 'Full-Stack Developer',
-        company: 'Fenrir (Gym Tracker)',
-        period: '2026 — Present',
-        description: [
-          'Designing a workout-tracking app for my own personal use at the gym',
-          'Full-stack development with Next.js, TypeScript, Prisma and PostgreSQL',
-          'Building a program builder and a real-time workout tracker',
-          'Implementing a progress engine with estimated 1RM and trend charts',
-          'Secure authentication, end-to-end tests (Playwright) and deployment on Vercel',
-        ],
-        tags: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Full-Stack'],
-        link: 'https://fenrir-steel.vercel.app/',
       },
     ],
     languages: [
@@ -463,10 +489,10 @@ export const en: Translations = {
         desc: 'WCAG 2A/2AA score via axe-core',
         popover: {
           title: 'Accessibility score',
-          body: '0 critical or serious violations on the 3 pages, in dark and light themes, compliant with WCAG 2.1 Level AA.',
+          body: '0 critical or serious violations on the 4 pages, in dark and light themes, compliant with WCAG 2.1 Level AA.',
           items: [
             '9 unit tests via axe-core',
-            'E2E tests on the 3 pages and the 5 dashboard tabs',
+            'E2E tests on the 4 pages and the 5 dashboard tabs',
             'Alt texts + ARIA roles verified',
           ],
         },
@@ -520,7 +546,7 @@ export const en: Translations = {
       '46 files · 246 tests · App · Atoms · Molecules · Organisms · Hooks · Service · Lib',
       '5 REST routes · mocked data',
       'axe-core + Playwright · dark & light mode · WCAG 2A + 2AA',
-      'Playwright · 3 pages · navigation + content',
+      'Playwright · 4 pages · navigation + content',
       'LCP < 2.5s · CLS < 0.1 · TTFB < 500ms',
     ],
     coverageLayerLabel: 'By atomic layer',

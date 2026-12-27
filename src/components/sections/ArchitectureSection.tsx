@@ -30,6 +30,9 @@ const LAYERS_STATIC = [
       'EducationCard',
       'ContactItem',
       'SkillBento',
+      'StepBar',
+      'AppMedia',
+      'CalloutCard',
     ],
   },
   {
@@ -51,6 +54,9 @@ const LAYERS_STATIC = [
       'ArchitectureSection',
       'StorybookSection',
       'CustomCursor',
+      'AppsMenu',
+      'AppPicker',
+      'AppCarousel',
     ],
   },
   {
@@ -58,14 +64,14 @@ const LAYERS_STATIC = [
     color: V_LITE,
     bg: va(V_LITE, 0.06),
     border: va(V_LITE, 0.18),
-    components: ['MainLayout'],
+    components: ['MainLayout', 'AppsLayout'],
   },
   {
     level: 'Pages',
     color: 'var(--fg)',
     bg: 'rgba(var(--overlay-rgb), 0.04)',
     border: 'rgba(var(--overlay-rgb), 0.12)',
-    components: ['Portfolio (/)', 'Tech (/tech)', 'Contact (/contact)'],
+    components: ['Portfolio (/)', 'Applications (/apps)', 'Tech (/tech)', 'Contact (/contact)'],
   },
 ];
 
@@ -76,7 +82,10 @@ const DEMO_STATIC = [
   { color: CYAN, component: 'Badge · GradientText · text' },
 ];
 
-const STATS_N = ['4', '6', '13', '3'];
+// Atoms, molecules, organisms, pages (the templates are left out)
+const STATS_N = LAYERS_STATIC.filter(l => l.level !== 'Templates').map(l =>
+  String(l.components.length)
+);
 
 // ── Sub-components ────────────────────────────────────────────
 

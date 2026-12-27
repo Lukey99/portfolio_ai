@@ -6,6 +6,9 @@ import {
   ShowcaseCard,
   CredentialCard,
   ContactItem,
+  StepBar,
+  AppMedia,
+  CalloutCard,
 } from './index';
 
 describe('molecules/index barrel', () => {
@@ -26,5 +29,14 @@ describe('molecules/index barrel', () => {
   });
   it('re-exporte ContactItem', () => {
     expect(ContactItem).toBeDefined();
+  });
+  it('re-exporte StepBar', () => {
+    expect(StepBar).toBeDefined();
+  });
+  it('re-exporte AppMedia', () => {
+    expect(AppMedia).toBeDefined();
+  });
+  it('re-exporte CalloutCard', () => {
+    expect(CalloutCard).toBeDefined();
   });
 });

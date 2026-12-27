@@ -151,6 +151,7 @@ const stats = {
     navigation:  countPlaywrightTests('e2e/navigation.spec.ts'),
     performance: countPlaywrightTests('e2e/performance.spec.ts'),
     theme:       countPlaywrightTests('e2e/theme.spec.ts'),
+    apps:        countPlaywrightTests('e2e/apps.spec.ts'),
   },
   bench: {
     total: countBenchTests('src/tests/performance.bench.ts'),
@@ -158,7 +159,7 @@ const stats = {
 };
 
 const A11Y_E2E  = stats.playwright.a11y;
-const E2E_TOTAL = stats.playwright.navigation + stats.playwright.theme + stats.playwright.audit;
+const E2E_TOTAL = stats.playwright.navigation + stats.playwright.theme + stats.playwright.audit + stats.playwright.apps;
 const totalAll  = stats.unit.total + A11Y_E2E + E2E_TOTAL + stats.playwright.performance + stats.bench.total;
 
 // ── Write generated file ──────────────────────────────────────────
@@ -177,7 +178,7 @@ export const A11Y_UNIT   = TEST_STATS.unit.byFile['accessibility.test.tsx'];
 export const A11Y_E2E    = TEST_STATS.playwright.a11y;
 export const A11Y_TOTAL  = A11Y_UNIT + A11Y_E2E;
 export const API_COUNT   = TEST_STATS.unit.byFile['api.test.ts'];
-export const E2E_TOTAL   = TEST_STATS.playwright.navigation + TEST_STATS.playwright.theme + TEST_STATS.playwright.audit;
+export const E2E_TOTAL   = TEST_STATS.playwright.navigation + TEST_STATS.playwright.theme + TEST_STATS.playwright.audit + TEST_STATS.playwright.apps;
 export const PERF_TOTAL  = TEST_STATS.playwright.performance;
 export const BENCH_TOTAL = TEST_STATS.bench.total;
 export const TOTAL_ALL   = ${totalAll};
@@ -191,7 +192,7 @@ writeFileSync(outPath, content, 'utf8');
 console.log(`✓ Written to src/lib/generated/test-stats.ts`);
 console.log(`  Unit:     ${stats.unit.passed}/${stats.unit.total} passed · ${stats.unit.files} files`);
 console.log(`  A11y:     ${A11Y_E2E} E2E + ${stats.unit.byFile['accessibility.test.tsx']} unit = ${A11Y_E2E + stats.unit.byFile['accessibility.test.tsx']} total`);
-console.log(`  E2E:      nav(${stats.playwright.navigation}) + theme(${stats.playwright.theme}) + audit(${stats.playwright.audit}) = ${E2E_TOTAL}`);
+console.log(`  E2E:      nav(${stats.playwright.navigation}) + theme(${stats.playwright.theme}) + audit(${stats.playwright.audit}) + apps(${stats.playwright.apps}) = ${E2E_TOTAL}`);
 console.log(`  Perf:     ${stats.playwright.performance} · Bench: ${stats.bench.total}`);
 console.log(`  Total:    ${totalAll} tests across all types`);
 console.log(`  Coverage: avg ${coverageAvg}%`, coverageByLayer);

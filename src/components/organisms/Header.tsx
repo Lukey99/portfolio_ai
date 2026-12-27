@@ -71,6 +71,7 @@ export function Header() {
 
   const NAV_LINKS = [
     { href: '/', label: t.header.navPortfolio },
+    { href: '/apps', label: t.header.navApps },
     { href: '/tech', label: t.header.navTech },
     { href: '/contact', label: t.header.navContact },
   ];

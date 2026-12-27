@@ -15,6 +15,7 @@ export const fr: Translations = {
   },
   header: {
     navPortfolio: 'Portfolio',
+    navApps: 'Applications',
     navTech: 'Tech',
     navContact: 'Contact',
     themeLight: 'Passer en mode clair',
@@ -25,6 +26,46 @@ export const fr: Translations = {
     skipToContent: 'Aller au contenu',
     homeLabel: 'Kévin Nguyen — accueil',
     mobileNavLabel: 'Navigation principale',
+  },
+
+  // ── Applications page ───────────────────────────────────────
+  appsPage: {
+    menuLabel: 'Applications',
+    groups: {
+      artifact: {
+        title: 'Artefacts Claude',
+        description: 'Applications web créées et publiées directement dans Claude.',
+      },
+      web: { title: 'Apps web' },
+    },
+    kinds: { artifact: 'Artefact Claude', web: 'App web' },
+    chooseApp: 'Choisir une application',
+    steps: {
+      overview: 'Aperçu',
+      problem: 'Problème',
+      product: 'Choix produit',
+      tech: 'Tech',
+      role: 'Mon rôle',
+    },
+    previousStep: 'Étape précédente',
+    nextStep: 'Étape suivante',
+    chooseStep: 'Choisir une étape',
+    statusLabel: 'Statut :',
+    tagsLabel: 'Technos',
+    demo: 'Voir la démo',
+    code: 'Code',
+    mediaNote: 'Captures avec des données fictives',
+    mediaMissing: 'Visuel à venir',
+    enlarge: 'Agrandir le visuel',
+    enlarged: 'Visuel agrandi',
+    close: 'Fermer',
+    play: 'Lire la vidéo',
+    pause: 'Mettre la vidéo en pause',
+    callout: {
+      title: 'Mes applications',
+      text: "Les applis que j'ai imaginées, du suivi de musculation à l'apprentissage du vietnamien : le problème de départ, les choix produit et la technique.",
+      link: 'Découvrir les applications',
+    },
   },
 
   // ── Tech page intro ─────────────────────────────────────────
@@ -173,21 +214,6 @@ export const fr: Translations = {
         ],
         tags: ['Shopify', 'Front-End', 'Direction Artistique', 'Branding', 'UI/UX'],
         link: 'https://aerin-studio.com',
-      },
-      {
-        id: 'fenrir',
-        title: 'Développeur Full-Stack',
-        company: 'Fenrir (Gym Tracker)',
-        period: '2026 — Présent',
-        description: [
-          "Conception d'une application de suivi de performances sportives pour mon usage personnel en salle de sport",
-          'Développement full-stack avec Next.js, TypeScript, Prisma et PostgreSQL',
-          "Création d'un constructeur de programmes et d'un tracker de séance en temps réel",
-          "Mise en place d'un moteur de progression avec estimation de 1RM et graphiques de tendance",
-          'Authentification sécurisée, tests end-to-end (Playwright) et déploiement sur Vercel',
-        ],
-        tags: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Full-Stack'],
-        link: 'https://fenrir-steel.vercel.app/',
       },
     ],
     languages: [
@@ -473,10 +499,10 @@ export const fr: Translations = {
         desc: 'Score WCAG 2A/2AA via axe-core',
         popover: {
           title: 'Score accessibilité',
-          body: '0 violation critique ou sérieuse sur les 3 pages, en thème sombre et clair, conforme au standard WCAG 2.1 Niveau AA.',
+          body: '0 violation critique ou sérieuse sur les 4 pages, en thème sombre et clair, conforme au standard WCAG 2.1 Niveau AA.',
           items: [
             '9 tests unitaires via axe-core',
-            'Tests E2E sur les 3 pages et les 5 onglets du dashboard',
+            'Tests E2E sur les 4 pages et les 5 onglets du dashboard',
             'Alt texts + rôles ARIA vérifiés',
           ],
         },
@@ -530,7 +556,7 @@ export const fr: Translations = {
       '46 fichiers · 246 tests · App · Atoms · Molecules · Organisms · Hooks · Service · Lib',
       '5 routes REST · données mockées',
       'axe-core + Playwright · dark & light mode · WCAG 2A + 2AA',
-      'Playwright · 3 pages · navigation + contenu',
+      'Playwright · 4 pages · navigation + contenu',
       'LCP < 2.5s · CLS < 0.1 · TTFB < 500ms',
     ],
     coverageLayerLabel: 'Par couche atomique',

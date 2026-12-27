@@ -29,6 +29,7 @@ vi.mock('@/components/molecules', () => ({
   CredentialCard: () => null,
   ShowcaseCard: () => null,
   BentoCell: () => null,
+  CalloutCard: () => null,
 }));
 
 vi.mock('@/adapters/portfolio', () => ({

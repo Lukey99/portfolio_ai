@@ -1,3 +1,5 @@
+import type { AppKind, StepId } from '@/content/apps/types';
+
 export type Locale = 'fr' | 'en';
 
 export interface SectionTitleData {
@@ -23,6 +25,7 @@ export interface Translations {
   };
   header: {
     navPortfolio: string;
+    navApps: string;
     navTech: string;
     navContact: string;
     themeLight: string;
@@ -33,6 +36,31 @@ export interface Translations {
     skipToContent: string;
     homeLabel: string;
     mobileNavLabel: string;
+  };
+
+  // ── Applications page ───────────────────────────────────────
+  appsPage: {
+    menuLabel: string;
+    groups: Record<AppKind, { title: string; description?: string }>;
+    kinds: Record<AppKind, string>;
+    chooseApp: string;
+    steps: Record<StepId, string>;
+    previousStep: string;
+    nextStep: string;
+    chooseStep: string;
+    statusLabel: string;
+    tagsLabel: string;
+    demo: string;
+    code: string;
+    mediaNote: string;
+    mediaMissing: string;
+    enlarge: string;
+    enlarged: string;
+    close: string;
+    play: string;
+    pause: string;
+    /** Link to the page, under the home page projects */
+    callout: { title: string; text: string; link: string };
   };
 
   // ── Tech page intro ─────────────────────────────────────────

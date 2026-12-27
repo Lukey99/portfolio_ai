@@ -8,6 +8,8 @@ const config: StorybookConfig = {
     '@storybook/addon-essentials',
     '@storybook/addon-interactions',
   ],
+  // Visuals of the Applications page
+  staticDirs: ['../public'],
   framework: {
     name: '@storybook/react-vite',
     options: {},
