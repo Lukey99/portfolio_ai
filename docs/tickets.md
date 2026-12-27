@@ -28,7 +28,7 @@ Ordre de commit = ordre des tickets : chaque commit compile et passe les tests s
 | PF-21 | Refaire le haut de l'accueil                      | feat  | P0       | ✅ Fait            |
 | PF-22 | Montrer les applis avant le parcours              | feat  | P1       | ✅ Fait            |
 | PF-23 | Des expériences qui montrent un impact            | feat  | P1       | ✅ Fait            |
-| PF-24 | Réduire les compétences                           | feat  | P1       | À faire            |
+| PF-24 | Réduire les compétences                           | feat  | P1       | ✅ Fait            |
 | PF-25 | Séparer l'essentiel et les coulisses techniques   | feat  | P1       | À faire            |
 | PF-26 | Essayer le Carnet de séance (démo)                | feat  | P2       | En attente         |
 
@@ -224,9 +224,9 @@ Nouvelle section Applications en tête de l'accueil (champ `featured`), sections
 
 Nouvelles descriptions des quatre expériences et nouveau sous-titre de section.
 
-### PF-24 — Réduire les compétences
+### PF-24 — Réduire les compétences ✅
 
-Trois groupes : Front-end, Design system, Méthode (avec Vitest et Playwright).
+Trois groupes et 14 compétences : Front-end (Vue, Nuxt, React, Next.js, TypeScript), Design system (Storybook, Chromatic, SCSS, Tailwind CSS), Méthode / Workflow (Git, Claude Code, Cursor, Vitest, Playwright). Vitest et Playwright ajoutés à la liste du brief, validés. Les noms de groupes sont traduits ; l'API sert les mêmes données.
 
 ### PF-25 — Séparer l'essentiel et les coulisses techniques
 

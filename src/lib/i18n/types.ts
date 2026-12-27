@@ -116,6 +116,7 @@ export interface Translations {
       period: string;
       specialization?: string;
     }[];
+    skills: { id: string; name: string; icon: string; skills: string[] }[];
     projects: {
       id: string;
       title: string;

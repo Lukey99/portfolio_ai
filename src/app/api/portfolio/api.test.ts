@@ -74,9 +74,10 @@ describe('GET /api/portfolio/skills', () => {
     expect(res.status).toBe(200);
   });
 
-  it('retourne 4 catégories avec id, name et skills[]', async () => {
+  it('retourne 3 catégories avec id, name et skills[]', async () => {
     const data = await (await getSkills()).json();
-    expect(data).toHaveLength(portfolioData.skills.length);
+    expect(data).toHaveLength(3);
+    expect(data).toEqual(portfolioData.skills);
     for (const cat of data) {
       expect(cat).toHaveProperty('id');
       expect(cat).toHaveProperty('name');

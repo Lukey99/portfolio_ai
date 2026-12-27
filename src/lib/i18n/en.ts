@@ -101,7 +101,7 @@ export const en: Translations = {
       number: '04',
       label: 'Skills',
       title: 'My Stack',
-      subtitle: 'The technologies and tools I use daily to build high-quality interfaces.',
+      subtitle: 'The tools I know well and can discuss in depth.',
     },
     projects: {
       number: '03',
@@ -202,6 +202,26 @@ export const en: Translations = {
         degree: 'DUT Electrical Engineering and Industrial Computing',
         school: 'IUT de Créteil Vitry',
         period: '2017 — 2019',
+      },
+    ],
+    skills: [
+      {
+        id: 'front-end',
+        name: 'Front-end',
+        icon: '⚡',
+        skills: ['Vue', 'Nuxt', 'React', 'Next.js', 'TypeScript'],
+      },
+      {
+        id: 'design-system',
+        name: 'Design system',
+        icon: '✦',
+        skills: ['Storybook', 'Chromatic', 'SCSS', 'Tailwind CSS'],
+      },
+      {
+        id: 'workflow',
+        name: 'Workflow',
+        icon: '◈',
+        skills: ['Git', 'Claude Code', 'Cursor', 'Vitest', 'Playwright'],
       },
     ],
     projects: [
@@ -439,7 +459,7 @@ export const en: Translations = {
         'returns an array of 4 experiences',
         'each experience has a valid id, company and type',
         'GET /api/portfolio/skills — returns 200',
-        'returns 4 categories with id, name and skills[]',
+        'returns 3 categories with id, name and skills[]',
         'GET /api/portfolio/education — returns 200',
         'returns 2 education entries with id and degree',
         'GET /api/portfolio/projects — returns 200',

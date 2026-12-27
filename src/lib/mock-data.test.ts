@@ -1,4 +1,6 @@
 import { describe, it, expect } from 'vitest';
+import { fr } from './i18n/fr';
+import { en } from './i18n/en';
 import { portfolioData } from './mock-data';
 
 describe('portfolioData', () => {
@@ -54,6 +56,23 @@ describe('portfolioData', () => {
         expect(cat.id).toBeTruthy();
         expect(cat.skills.length).toBeGreaterThan(0);
       });
+    });
+    it('trois groupes, identiques à ceux affichés sur la page en FR et EN', () => {
+      expect(portfolioData.skills.map(cat => cat.id)).toEqual([
+        'front-end',
+        'design-system',
+        'workflow',
+      ]);
+      expect(fr.data.skills).toEqual(portfolioData.skills);
+      // Only the group names are translated
+      expect(en.data.skills.map(({ id, skills }) => ({ id, skills }))).toEqual(
+        portfolioData.skills.map(({ id, skills }) => ({ id, skills }))
+      );
+      expect(en.data.skills.map(cat => cat.name)).toEqual([
+        'Front-end',
+        'Design system',
+        'Workflow',
+      ]);
     });
   });
 

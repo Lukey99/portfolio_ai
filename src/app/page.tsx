@@ -15,7 +15,6 @@ import {
 
 export default function HomePage() {
   const { t } = useLocale();
-  const { skills } = portfolioData;
 
   const personalInfo = {
     ...portfolioData.personalInfo,
@@ -52,15 +51,8 @@ export default function HomePage() {
           key="skills"
           sectionId="skills"
           title={t.sections.skills}
-          items={[
-            { data: skills[0], colSpan: 4 },
-            { data: skills[1], colSpan: 2, rowSpan: 2 },
-            { data: skills[2], colSpan: 2 },
-            { data: skills[3], colSpan: 2 },
-            { data: skills[4], colSpan: 3 },
-            { data: skills[5], colSpan: 3 },
-            { data: skills[6], colSpan: 6 },
-          ]}
+          // Three equal columns from 900px; two below, the last one full width
+          items={t.data.skills.map(data => ({ data, colSpan: 2 }))}
           renderItem={(skill, i) => <BentoCell {...toBentoCellProps(skill)} index={i} />}
         />,
         <Timeline
