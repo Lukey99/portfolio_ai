@@ -11,7 +11,7 @@ export const fr: Translations = {
 
   // ── Header ──────────────────────────────────────────────────
   meta: {
-    homeTitle: 'Kévin Nguyen — Développeur Front End',
+    homeTitle: 'Kévin Nguyen — Développeur front-end orienté produit',
   },
   header: {
     navPortfolio: 'Portfolio',
@@ -76,13 +76,14 @@ export const fr: Translations = {
 
   // ── Hero ────────────────────────────────────────────────────
   hero: {
-    ctaExperience: 'Voir mon parcours',
+    ctaApps: 'Voir mes applications',
     ctaContact: 'Me contacter',
-    stats: [
-      { value: '3+', label: "Années d'expérience" },
-      { value: '4', label: 'Entreprises' },
-      { value: '925', label: 'TOEIC anglais' },
-    ],
+    stats: {
+      years: { value: '3+', label: "Années d'expérience" },
+      appsLabel: 'Applis imaginées',
+      toeic: { value: '925', label: 'TOEIC anglais' },
+    },
+    visualCaption: "Carnet de séance, l'appli que j'utilise au quotidien",
     scrollLabel: 'Défiler',
   },
 
@@ -132,9 +133,9 @@ export const fr: Translations = {
 
   // ── Portfolio data ───────────────────────────────────────────
   data: {
-    personalTitle: 'Développeur Front End',
+    personalTitle: 'Développeur front-end orienté produit',
     personalDescription:
-      "Développeur front-end spécialisé en création d'interfaces scalables et performantes (React / Vue), avec une forte exigence sur le pixel perfect et l'expérience utilisateur. Expérience dans la mise en place de design systems et l'amélioration des workflows d'équipe.",
+      "J'imagine, je conçois et je développe des applis utiles, en m'appuyant sur l'IA. En entreprise, j'ai construit des design systems et des outils métier en Vue et React.",
     experiences: [
       {
         id: 'jane-energie',

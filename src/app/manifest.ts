@@ -7,7 +7,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH ?? '';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: 'Kévin Nguyen — Développeur Front End',
+    name: 'Kévin Nguyen — Développeur front-end orienté produit',
     short_name: 'KN',
     description:
       'Portfolio de Kévin Nguyen, développeur front-end spécialisé en React / Vue et design systems.',

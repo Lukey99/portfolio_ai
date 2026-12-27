@@ -72,9 +72,16 @@ export interface Translations {
 
   // ── Hero ────────────────────────────────────────────────────
   hero: {
-    ctaExperience: string;
+    ctaApps: string;
     ctaContact: string;
-    stats: { value: string; label: string }[];
+    /** The number of apps is computed from the app list */
+    stats: {
+      years: { value: string; label: string };
+      appsLabel: string;
+      toeic: { value: string; label: string };
+    };
+    /** Under the Carnet de séance visual */
+    visualCaption: string;
     scrollLabel: string;
   };
 

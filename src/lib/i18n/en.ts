@@ -11,7 +11,7 @@ export const en: Translations = {
 
   // ── Header ──────────────────────────────────────────────────
   meta: {
-    homeTitle: 'Kévin Nguyen — Front-End Developer',
+    homeTitle: 'Kévin Nguyen — Product-minded front-end developer',
   },
   header: {
     navPortfolio: 'Portfolio',
@@ -76,13 +76,14 @@ export const en: Translations = {
 
   // ── Hero ────────────────────────────────────────────────────
   hero: {
-    ctaExperience: 'View my career',
+    ctaApps: 'See my apps',
     ctaContact: 'Contact me',
-    stats: [
-      { value: '3+', label: 'Years of experience' },
-      { value: '4', label: 'Companies' },
-      { value: '925', label: 'TOEIC English' },
-    ],
+    stats: {
+      years: { value: '3+', label: 'Years of experience' },
+      appsLabel: 'Apps created',
+      toeic: { value: '925', label: 'TOEIC English' },
+    },
+    visualCaption: 'Carnet de séance, the app I use every day',
     scrollLabel: 'Scroll',
   },
 
@@ -130,9 +131,9 @@ export const en: Translations = {
 
   // ── Portfolio data ───────────────────────────────────────────
   data: {
-    personalTitle: 'Front-End Developer',
+    personalTitle: 'Product-minded front-end developer',
     personalDescription:
-      'Front-end developer specialised in building scalable, high-performance interfaces (React / Vue), with a strong focus on pixel-perfect design and user experience. Experience in setting up design systems and improving team workflows.',
+      'I imagine, design and build useful apps, with AI as part of my workflow. In companies, I have built design systems and business tools with Vue and React.',
     experiences: [
       {
         id: 'jane-energie',

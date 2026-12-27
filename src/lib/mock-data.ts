@@ -3,7 +3,7 @@ import type { Portfolio } from '@/types/portfolio.types';
 export const portfolioData: Portfolio = {
   personalInfo: {
     name: 'Kévin Nguyen',
-    title: 'Développeur Front End',
+    title: 'Développeur front-end orienté produit',
     description:
       "Développeur front-end spécialisé en création d'interfaces scalables et performantes (React / Vue), avec une forte exigence sur le pixel perfect et l'expérience utilisateur. Expérience dans la mise en place de design systems et l'amélioration des workflows d'équipe.",
     phone: '07 77 69 01 82',
