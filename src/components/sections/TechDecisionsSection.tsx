@@ -15,7 +15,7 @@ export function TechDecisionsSection() {
         <SectionTitle {...section} />
         <ol className="decisions">
           {items.map((item, i) => (
-            <li key={item.title} className={`glass-card decision reveal reveal-s${i + 1}`}>
+            <li key={i} className={`glass-card decision reveal reveal-s${i + 1}`}>
               <h3 className="decision__title">{item.title}</h3>
               <dl className="decision__steps">
                 <div>

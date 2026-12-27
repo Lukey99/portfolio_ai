@@ -53,6 +53,9 @@ const LAYERS_STATIC = [
       'TestsDashboardSection',
       'ArchitectureSection',
       'StorybookSection',
+      'AppsSection',
+      'TechDecisionsSection',
+      'QualitySummarySection',
       'CustomCursor',
       'AppsMenu',
       'AppPicker',
@@ -64,14 +67,20 @@ const LAYERS_STATIC = [
     color: V_LITE,
     bg: va(V_LITE, 0.06),
     border: va(V_LITE, 0.18),
-    components: ['MainLayout', 'AppsLayout'],
+    components: ['MainLayout', 'AppsLayout', 'TechDivider'],
   },
   {
     level: 'Pages',
     color: 'var(--fg)',
     bg: 'rgba(var(--overlay-rgb), 0.04)',
     border: 'rgba(var(--overlay-rgb), 0.12)',
-    components: ['Portfolio (/)', 'Applications (/apps)', 'Tech (/tech)', 'Contact (/contact)'],
+    components: [
+      'Portfolio (/)',
+      'Applications (/apps)',
+      'Tech (/tech)',
+      'Coulisses (/tech/coulisses)',
+      'Contact (/contact)',
+    ],
   },
 ];
 

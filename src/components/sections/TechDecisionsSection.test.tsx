@@ -1,15 +1,27 @@
 import { vi } from 'vitest';
 
-vi.mock('@/contexts/LocaleContext', async () => {
-  const { fr } = await import('@/lib/i18n/fr');
-  return { useLocale: () => ({ locale: 'fr' as const, t: fr, setLocale: () => {} }) };
-});
+import { fr } from '@/lib/i18n/fr';
+import { en } from '@/lib/i18n/en';
+
+const current = vi.hoisted(() => ({ locale: 'fr' as 'fr' | 'en' }));
+
+vi.mock('@/contexts/LocaleContext', () => ({
+  useLocale: () => ({
+    locale: current.locale,
+    t: current.locale === 'fr' ? fr : en,
+    setLocale: () => {},
+  }),
+}));
 
 import { render, screen, within } from '@testing-library/react';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterEach } from 'vitest';
 import { TechDecisionsSection } from './TechDecisionsSection';
 
 describe('TechDecisionsSection', () => {
+  afterEach(() => {
+    current.locale = 'fr';
+  });
+
   it('affiche le titre et les trois décisions', () => {
     render(<TechDecisionsSection />);
     expect(
@@ -35,5 +47,15 @@ describe('TechDecisionsSection', () => {
   it('expose un id "decisions" sur la section', () => {
     const { container } = render(<TechDecisionsSection />);
     expect(container.querySelector('#decisions')).toBeTruthy();
+  });
+
+  it('garde les mêmes cartes quand la langue change, pour que la révélation au scroll les voie', () => {
+    const { rerender } = render(<TechDecisionsSection />);
+    const before = screen.getAllByRole('listitem');
+    current.locale = 'en';
+    rerender(<TechDecisionsSection />);
+    const after = screen.getAllByRole('listitem');
+    expect(after[0]).toHaveTextContent('Problem');
+    after.forEach((item, i) => expect(item).toBe(before[i]));
   });
 });
