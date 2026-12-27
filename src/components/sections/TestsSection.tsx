@@ -6,6 +6,7 @@ import { useReveal } from '@/hooks/useReveal';
 import { SectionTitle } from '@/components/molecules';
 import { useLocale } from '@/contexts/LocaleContext';
 import { VIOLET, CYAN, V_MID, GREEN, va, accentText } from '@/lib/colors';
+import { TEST_STATS, TOTAL_ALL } from '@/lib/generated/test-stats';
 
 // ─── Static data ─────────────────────────────────────────────────────────────
 
@@ -17,7 +18,6 @@ const UNIT_SUITES_STATIC = [
     colorVar: 'var(--violet)',
     bg: va(VIOLET, 0.1),
     border: va(VIOLET, 0.22),
-    count: 5,
   },
   {
     category: 'Atom',
@@ -26,7 +26,6 @@ const UNIT_SUITES_STATIC = [
     colorVar: 'var(--cyan)',
     bg: va(CYAN, 0.08),
     border: va(CYAN, 0.2),
-    count: 6,
   },
   {
     category: 'Atom',
@@ -35,7 +34,6 @@ const UNIT_SUITES_STATIC = [
     colorVar: 'var(--cyan)',
     bg: va(CYAN, 0.08),
     border: va(CYAN, 0.2),
-    count: 4,
   },
   {
     category: 'Atom',
@@ -44,7 +42,6 @@ const UNIT_SUITES_STATIC = [
     colorVar: 'var(--cyan)',
     bg: va(CYAN, 0.08),
     border: va(CYAN, 0.2),
-    count: 2,
   },
   {
     category: 'Molecule',
@@ -53,7 +50,6 @@ const UNIT_SUITES_STATIC = [
     colorVar: 'var(--violet-mid)',
     bg: va(V_MID, 0.1),
     border: va(V_MID, 0.22),
-    count: 5,
   },
   {
     category: 'Molecule',
@@ -62,7 +58,6 @@ const UNIT_SUITES_STATIC = [
     colorVar: 'var(--violet-mid)',
     bg: va(V_MID, 0.1),
     border: va(V_MID, 0.22),
-    count: 3,
   },
   {
     category: 'Molecule',
@@ -71,7 +66,6 @@ const UNIT_SUITES_STATIC = [
     colorVar: 'var(--violet-mid)',
     bg: va(V_MID, 0.1),
     border: va(V_MID, 0.22),
-    count: 4,
   },
   {
     category: 'Route',
@@ -80,18 +74,29 @@ const UNIT_SUITES_STATIC = [
     colorVar: GREEN,
     bg: va(GREEN, 0.07),
     border: va(GREEN, 0.2),
-    count: 12,
   },
 ] as const;
 
 const E2E_SUITES_STATIC = [
-  { file: 'theme.spec.ts', bg: va(VIOLET, 0.1), border: va(VIOLET, 0.22), count: 5 },
-  { file: 'navigation.spec.ts', bg: va(CYAN, 0.08), border: va(CYAN, 0.2), count: 6 },
+  { file: 'theme.spec.ts', key: 'theme', bg: va(VIOLET, 0.1), border: va(VIOLET, 0.22) },
+  { file: 'navigation.spec.ts', key: 'navigation', bg: va(CYAN, 0.08), border: va(CYAN, 0.2) },
 ] as const;
 
-const TOTAL_UNIT = UNIT_SUITES_STATIC.reduce((s, suite) => s + suite.count, 0);
-const TOTAL_E2E = E2E_SUITES_STATIC.reduce((s, suite) => s + suite.count, 0);
-const TOTAL = TOTAL_UNIT + TOTAL_E2E;
+// Every figure comes from `npm run sync-tests`
+const UNIT_FILES = TEST_STATS.unit.files;
+const PLAYWRIGHT_TOTAL = Object.values(TEST_STATS.playwright).reduce((s, n) => s + n, 0);
+const PLAYWRIGHT_FILES = Object.values(TEST_STATS.playwright).filter(n => n > 0).length;
+const UNIT_PASS_PCT =
+  TEST_STATS.unit.total > 0
+    ? Math.floor((TEST_STATS.unit.passed / TEST_STATS.unit.total) * 100)
+    : 0;
+/** The sync runs the unit tests: their result is known. E2E tests are only listed. */
+const UNIT_GREEN = TEST_STATS.unit.total > 0 && TEST_STATS.unit.failed === 0;
+
+export const unitSuiteCount = (file: string) =>
+  TEST_STATS.unit.byFile[file as keyof typeof TEST_STATS.unit.byFile];
+export const e2eSuiteCount = (key: keyof typeof TEST_STATS.playwright) =>
+  TEST_STATS.playwright[key];
 
 // ─── Types ───────────────────────────────────────────────────────────────────
 
@@ -103,6 +108,7 @@ interface UnitSuiteMerged {
   bg: string;
   border: string;
   tests: readonly string[];
+  count: number;
 }
 
 interface E2ESuiteMerged {
@@ -111,6 +117,7 @@ interface E2ESuiteMerged {
   border: string;
   label: string;
   tests: readonly string[];
+  count: number;
 }
 
 // ─── Sub-components ──────────────────────────────────────────────────────────
@@ -122,7 +129,15 @@ const categoryClass: Record<string, string> = {
   Route: 'badge badge--dim',
 };
 
-function SuiteCard({ suite, index }: { suite: UnitSuiteMerged; index: number }) {
+function SuiteCard({
+  suite,
+  index,
+  passedLabel,
+}: {
+  suite: UnitSuiteMerged;
+  index: number;
+  passedLabel: string;
+}) {
   const ref = useRef<HTMLDivElement>(null);
   const isInView = useInView(ref, { once: true, margin: '-40px 0px 0px 0px' });
 
@@ -159,12 +174,14 @@ function SuiteCard({ suite, index }: { suite: UnitSuiteMerged; index: number }) 
 
       <div className="suite-card__footer">
         <span className="suite-card__count">
-          {suite.tests.length} test{suite.tests.length > 1 ? 's' : ''}
+          {suite.count} test{suite.count > 1 ? 's' : ''}
         </span>
-        <div className="status-passed">
-          <div className="status-dot status-dot--green" />
-          <span className="status-passed__text">passed</span>
-        </div>
+        {UNIT_GREEN && (
+          <div className="status-passed">
+            <div className="status-dot status-dot--green" />
+            <span className="status-passed__text">{passedLabel}</span>
+          </div>
+        )}
       </div>
     </motion.div>
   );
@@ -204,13 +221,18 @@ export function TestsSection() {
   const unitSuites: UnitSuiteMerged[] = UNIT_SUITES_STATIC.map((suite, i) => ({
     ...suite,
     tests: t.tests.unitSuiteTests[i] as readonly string[],
+    count: unitSuiteCount(suite.file),
   }));
 
   const e2eSuites: E2ESuiteMerged[] = E2E_SUITES_STATIC.map((suite, i) => ({
     ...suite,
     label: t.tests.e2eSuiteLabels[i],
     tests: t.tests.e2eSuiteTests[i] as readonly string[],
+    count: e2eSuiteCount(suite.key),
   }));
+
+  const runnerCount = (tests: number, files: number) =>
+    t.tests.runnerCountTemplate.replace('{tests}', String(tests)).replace('{files}', String(files));
 
   return (
     <section id="tests" ref={ref} className="section">
@@ -226,14 +248,11 @@ export function TestsSection() {
         <div className="reveal reveal-s3">
           <div className="tests-stats">
             <div className="section-glow section-glow--tests" />
-            <StatCounter value={TOTAL} label={t.tests.totalLabel} />
+            <StatCounter value={TOTAL_ALL} label={t.tests.totalLabel} />
             <div className="tests-stats__divider">
-              <StatCounter
-                value={UNIT_SUITES_STATIC.length + E2E_SUITES_STATIC.length}
-                label={t.tests.filesLabel}
-              />
+              <StatCounter value={UNIT_FILES + PLAYWRIGHT_FILES} label={t.tests.filesLabel} />
             </div>
-            <StatCounter value={100} label={t.tests.passingLabel} />
+            <StatCounter value={UNIT_PASS_PCT} label={t.tests.passingLabel} />
           </div>
         </div>
 
@@ -254,13 +273,13 @@ export function TestsSection() {
             {t.tests.vitestLabel}
           </div>
           <span className="tests-runner-count">
-            {TOTAL_UNIT} tests · {UNIT_SUITES_STATIC.length} fichiers
+            {runnerCount(TEST_STATS.unit.total, UNIT_FILES)}
           </span>
         </div>
 
         <div className="tests-suite-grid">
           {unitSuites.map((suite, i) => (
-            <SuiteCard key={suite.file} suite={suite} index={i} />
+            <SuiteCard key={suite.file} suite={suite} index={i} passedLabel={t.tests.passedLabel} />
           ))}
         </div>
 
@@ -282,7 +301,7 @@ export function TestsSection() {
             {t.tests.playwrightLabel}
           </div>
           <span className="tests-runner-count">
-            {TOTAL_E2E} tests · {E2E_SUITES_STATIC.length} fichiers
+            {runnerCount(PLAYWRIGHT_TOTAL, PLAYWRIGHT_FILES)}
           </span>
         </div>
 
@@ -311,11 +330,8 @@ export function TestsSection() {
                 ))}
               </ul>
               <div className="suite-card__footer">
-                <span className="suite-card__count">{suite.tests.length} tests</span>
-                <div className="status-passed">
-                  <div className="status-dot status-dot--green" />
-                  <span className="status-passed__text">passed</span>
-                </div>
+                {/* No "passed" here: the sync lists the E2E tests, it does not run them */}
+                <span className="suite-card__count">{suite.count} tests</span>
               </div>
             </motion.div>
           ))}

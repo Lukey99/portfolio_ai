@@ -3,6 +3,7 @@
 import { useRef } from 'react';
 import { motion, useInView } from 'motion/react';
 import { useLocale } from '@/contexts/LocaleContext';
+import { UNIT_TOTAL } from '@/lib/generated/test-stats';
 import { CARD, COVERAGE_LAYERS, COVERAGE_GAPS_STATIC, COL_COLORS, mix } from './data';
 import type { Priority, TestType } from './data';
 import { CoverageBar } from './primitives';
@@ -15,7 +16,7 @@ export function CoverageView() {
 
   const coverageGaps = COVERAGE_GAPS_STATIC.map((s, i) => ({
     ...s,
-    note: t.testsDashboard.coverageGapNotes[i],
+    note: t.testsDashboard.coverageGapNotes[i].replace('{unit}', String(UNIT_TOTAL)),
   }));
 
   const priorityMetaColors: Record<Priority, string> = {

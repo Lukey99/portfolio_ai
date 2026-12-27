@@ -176,7 +176,7 @@ test.describe('Accessibilité E2E — Dashboard qualité', () => {
         await page.evaluate(() => document.documentElement.classList.add('light'));
       }
       const tabs = page.getByRole('tab');
-      await expect(tabs).toHaveCount(5);
+      await expect(tabs).toHaveCount(4);
       for (const tab of await tabs.all()) {
         await tab.click();
         await expect(tab).toHaveAttribute('aria-selected', 'true');

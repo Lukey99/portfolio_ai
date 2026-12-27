@@ -4,6 +4,8 @@ import { Timeline } from './Timeline';
 import { TimelineCard, CredentialCard } from '@/components/molecules';
 import { toTimelineCardProps, toCredentialCardProps } from '@/adapters/portfolio';
 import type { Experience, Education } from '@/types/portfolio.types';
+import { fr } from '@/lib/i18n/fr';
+import { en } from '@/lib/i18n/en';
 
 const EXPS: Experience[] = [
   {
@@ -43,7 +45,9 @@ describe('Timeline (experiences)', () => {
       <Timeline
         title={EXP_TITLE}
         items={EXPS}
-        renderItem={(exp, i) => <TimelineCard {...toTimelineCardProps(exp)} index={i} />}
+        renderItem={(exp, i) => (
+          <TimelineCard {...toTimelineCardProps(exp, fr.experienceTypes)} index={i} />
+        )}
       />
     );
   });
@@ -53,7 +57,9 @@ describe('Timeline (experiences)', () => {
       <Timeline
         title={EXP_TITLE}
         items={EXPS}
-        renderItem={(exp, i) => <TimelineCard {...toTimelineCardProps(exp)} index={i} />}
+        renderItem={(exp, i) => (
+          <TimelineCard {...toTimelineCardProps(exp, fr.experienceTypes)} index={i} />
+        )}
       />
     );
     expect(screen.getByText('Mon Parcours')).toBeInTheDocument();
@@ -64,7 +70,9 @@ describe('Timeline (experiences)', () => {
       <Timeline
         title={EXP_TITLE}
         items={EXPS}
-        renderItem={(exp, i) => <TimelineCard {...toTimelineCardProps(exp)} index={i} />}
+        renderItem={(exp, i) => (
+          <TimelineCard {...toTimelineCardProps(exp, fr.experienceTypes)} index={i} />
+        )}
       />
     );
     expect(screen.getByText('Acme Corp')).toBeInTheDocument();
@@ -77,10 +85,39 @@ describe('Timeline (experiences)', () => {
         sectionId="experience"
         title={EXP_TITLE}
         items={EXPS}
-        renderItem={(exp, i) => <TimelineCard {...toTimelineCardProps(exp)} index={i} />}
+        renderItem={(exp, i) => (
+          <TimelineCard {...toTimelineCardProps(exp, fr.experienceTypes)} index={i} />
+        )}
       />
     );
     expect(container.querySelector('#experience')).toBeTruthy();
+  });
+
+  it('affiche le type de contrat dans la langue de la page', () => {
+    const { unmount } = render(
+      <Timeline
+        title={EXP_TITLE}
+        items={EXPS}
+        renderItem={(exp, i) => (
+          <TimelineCard {...toTimelineCardProps(exp, fr.experienceTypes)} index={i} />
+        )}
+      />
+    );
+    expect(screen.getByText('CDI')).toBeInTheDocument();
+    expect(screen.getByText('Alternance')).toBeInTheDocument();
+    unmount();
+    render(
+      <Timeline
+        title={EXP_TITLE}
+        items={EXPS}
+        renderItem={(exp, i) => (
+          <TimelineCard {...toTimelineCardProps(exp, en.experienceTypes)} index={i} />
+        )}
+      />
+    );
+    expect(screen.getByText('Permanent')).toBeInTheDocument();
+    expect(screen.getByText('Apprenticeship')).toBeInTheDocument();
+    expect(screen.queryByText('CDI')).not.toBeInTheDocument();
   });
 
   it('fonctionne avec une liste vide', () => {

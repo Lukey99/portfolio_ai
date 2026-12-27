@@ -1,4 +1,5 @@
 import type { AppKind, StepId } from '@/content/apps/types';
+import type { Experience } from '@/types/portfolio.types';
 
 export type Locale = 'fr' | 'en';
 
@@ -86,6 +87,9 @@ export interface Translations {
     profile: SectionTitleData;
   };
 
+  /** Contract type shown on each experience card */
+  experienceTypes: Record<Experience['type'], string>;
+
   // ── Portfolio content ────────────────────────────────────────
   data: {
     personalTitle: string;
@@ -95,7 +99,7 @@ export interface Translations {
       company: string;
       title: string;
       period: string;
-      type: 'full-time' | 'apprenticeship' | 'entrepreneur';
+      type: Experience['type'];
       description: string[];
     }[];
     education: {
@@ -181,6 +185,9 @@ export interface Translations {
     totalLabel: string;
     filesLabel: string;
     passingLabel: string;
+    /** {tests} and {files} */
+    runnerCountTemplate: string;
+    passedLabel: string;
     vitestLabel: string;
     playwrightLabel: string;
     ghActionsBtn: string;
@@ -194,28 +201,24 @@ export interface Translations {
     section: SectionTitleData;
     tabs: { label: string }[];
 
-    // QUALITY items (parallel to QUALITY constant)
-    qualityItems: {
-      label: string;
-      desc: string;
-      popover: { title: string; body: string; items: string[] };
-    }[];
-
     // Global view
+    /** `sub` may hold {types} and {skipped} */
     globalStats: { label: string; sub: string }[];
-    qualityAxesLabel: string;
-    globalGradeLabel: string;
     pipelineCiLabel: string;
-    pipelineGreenBadge: string;
+    /** Link to the CI runs, the only proof that the whole pipeline passed */
+    ciLinkLabel: string;
+    /** Read by screen readers for a stage the generated stats confirm */
+    stagePassedLabel: string;
+    /** {tests} */
     pipelineSummaryTemplate: string;
-    pipelineTimestamp: string;
+    /** {date}: date of the last `npm run sync-tests` */
+    syncedTemplate: string;
     coverageAtomicLabel: string;
     coverageWeakPrefix: string;
 
     // Pipeline view
     pipelineStatsLabels: [string, string, string];
-    pipelineGanttLabel: string;
-    pipelineSlowestTemplate: string;
+    /** May hold {files} and {api} */
     pipelineDetails: string[];
 
     // Coverage view
@@ -227,14 +230,9 @@ export interface Translations {
     componentColLabel: string;
     covColLabel: string;
     missingLabel: string;
+    /** May hold {unit} */
     coverageGapNotes: string[];
     priorityMeta: { high: string; medium: string; low: string };
-
-    // Score view
-    improvementsLabel: string;
-    improvementItems: { action: string; detail: string }[];
-    priorityLabels: { high: string; medium: string; low: string };
-    scoreCalcNote: string;
 
     // Why view
     whyAnglesLabel: string;
@@ -242,6 +240,7 @@ export interface Translations {
       title: string;
       statSuffix: string;
       statLabel: string;
+      /** May hold {unit} */
       body: string;
     }[];
     whyTestItems: { tool: string; points: string[] }[];

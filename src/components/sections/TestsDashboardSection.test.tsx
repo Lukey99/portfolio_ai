@@ -22,7 +22,7 @@ describe('TestsDashboardSection', () => {
   it('affiche les onglets de navigation (role tab)', () => {
     render(<TestsDashboardSection />);
     expect(screen.getByRole('tab', { name: /Vue globale/i })).toBeInTheDocument();
-    expect(screen.getByRole('tab', { name: /Score qualité/i })).toBeInTheDocument();
+    expect(screen.queryByRole('tab', { name: /Score qualité/i })).not.toBeInTheDocument();
     expect(screen.getByRole('tab', { name: /Pipeline/i })).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: /Couverture/i })).toBeInTheDocument();
   });
@@ -33,19 +33,24 @@ describe('TestsDashboardSection', () => {
     expect(screen.getByText('Échecs')).toBeInTheDocument();
   });
 
-  it('passe à la vue Score qualité', async () => {
+  it("n'affiche ni note inventée ni badge vert non vérifié", () => {
     render(<TestsDashboardSection />);
-    fireEvent.click(screen.getByRole('tab', { name: /Score qualité/i }));
-    await waitFor(() => {
-      expect(screen.getByText("Axes d'amélioration")).toBeInTheDocument();
-    });
+    expect(screen.queryByText(/\/100/)).not.toBeInTheDocument();
+    expect(screen.queryByText('6/6 vert')).not.toBeInTheDocument();
+    expect(screen.queryByText(/il y a 2h/)).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Voir la CI/ })).toHaveAttribute(
+      'href',
+      expect.stringContaining('github.com/Lukey99/portfolio_ai/actions')
+    );
+    expect(screen.getByText(/Dernière synchro :/)).toBeInTheDocument();
   });
 
   it('passe à la vue Pipeline', async () => {
     render(<TestsDashboardSection />);
     fireEvent.click(screen.getByRole('tab', { name: /Pipeline/i }));
     await waitFor(() => {
-      expect(screen.getByText('Répartition du temps CI')).toBeInTheDocument();
+      expect(screen.getByText('Étapes')).toBeInTheDocument();
+      expect(screen.queryByText(/\d+(\.\d+)?s$/)).not.toBeInTheDocument();
     });
   });
 
@@ -71,9 +76,9 @@ describe('TestsDashboardSection', () => {
     render(<TestsDashboardSection />);
     const tablist = screen.getByRole('tablist');
     fireEvent.keyDown(tablist, { key: 'ArrowRight' });
-    const score = screen.getByRole('tab', { name: /Score qualité/i });
-    expect(score).toHaveAttribute('aria-selected', 'true');
-    expect(score).toHaveFocus();
+    const pipeline = screen.getByRole('tab', { name: /Pipeline/i });
+    expect(pipeline).toHaveAttribute('aria-selected', 'true');
+    expect(pipeline).toHaveFocus();
     fireEvent.keyDown(tablist, { key: 'End' });
     expect(screen.getByRole('tab', { name: /Pourquoi/i })).toHaveAttribute('aria-selected', 'true');
     fireEvent.keyDown(tablist, { key: 'ArrowRight' });

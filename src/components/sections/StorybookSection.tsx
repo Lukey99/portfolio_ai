@@ -1,5 +1,6 @@
 'use client';
 
+import { UNIT_TOTAL, COVERAGE_AVG } from '@/lib/generated/test-stats';
 import { motion, useInView } from 'motion/react';
 import { useReveal } from '@/hooks/useReveal';
 import { accentText } from '@/lib/colors';
@@ -219,7 +220,7 @@ const SHOWCASES: ShowcaseBlock[] = [
             subtitle="Portefeuille généré avec IA"
             description={[
               'Next.js 16 + React 19, animations Framer Motion v12.',
-              'Pipeline CI/CD : 252 tests Vitest, couverture 100 %.',
+              `Pipeline CI/CD : ${UNIT_TOTAL} tests Vitest, couverture moyenne ${COVERAGE_AVG} %.`,
             ]}
             tags={['Next.js', 'TypeScript', 'Framer Motion', 'Vitest']}
             index={0}

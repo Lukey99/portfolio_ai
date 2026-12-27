@@ -57,7 +57,7 @@ describe('GET /api/portfolio/experiences', () => {
 
   it('chaque expérience a un id, company et type valide', async () => {
     const data = await (await getExperiences()).json();
-    const validTypes = new Set(['full-time', 'apprenticeship', 'entrepreneur']);
+    const validTypes = new Set(['full-time', 'internship', 'apprenticeship', 'entrepreneur']);
     for (const exp of data) {
       expect(exp).toHaveProperty('id');
       expect(exp).toHaveProperty('company');

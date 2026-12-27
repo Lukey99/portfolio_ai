@@ -25,7 +25,7 @@ export interface Experience {
   title: string;
   company: string;
   period: string;
-  type: 'full-time' | 'apprenticeship' | 'entrepreneur';
+  type: 'full-time' | 'internship' | 'apprenticeship' | 'entrepreneur';
   description: string[];
 }
 

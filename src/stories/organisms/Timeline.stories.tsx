@@ -4,6 +4,7 @@ import { Timeline } from '@/components/organisms/Timeline';
 import { TimelineCard, CredentialCard } from '@/components/molecules';
 import { toTimelineCardProps, toCredentialCardProps } from '@/adapters/portfolio';
 import { portfolioData } from '@/lib/mock-data';
+import { fr } from '@/lib/i18n/fr';
 
 const meta = {
   title: 'Organisms/Timeline',
@@ -27,7 +28,7 @@ const meta = {
     },
     items: portfolioData.experiences,
     renderItem: ((exp: (typeof portfolioData.experiences)[0], i: number) => (
-      <TimelineCard {...toTimelineCardProps(exp)} index={i} />
+      <TimelineCard {...toTimelineCardProps(exp, fr.experienceTypes)} index={i} />
     )) as unknown as (item: { id: string }, index: number) => ReactNode,
   },
 } satisfies Meta<typeof Timeline>;

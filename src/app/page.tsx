@@ -40,7 +40,9 @@ export default function HomePage() {
           sectionId="experience"
           title={t.sections.experience}
           items={t.data.experiences}
-          renderItem={(exp, i) => <TimelineCard {...toTimelineCardProps(exp)} index={i} />}
+          renderItem={(exp, i) => (
+            <TimelineCard {...toTimelineCardProps(exp, t.experienceTypes)} index={i} />
+          )}
         />,
         <BentoGrid
           key="skills"

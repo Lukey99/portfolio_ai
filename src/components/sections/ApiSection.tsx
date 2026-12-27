@@ -200,7 +200,8 @@ export function ApiSection() {
                 minWidth: 0,
               }}
             >
-              {!isMobile && <span style={{ color: 'var(--fg-muted)' }}>localhost:3000</span>}
+              {/* The path really fetched, basePath included */}
+              {BASE_PATH && <span style={{ color: 'var(--fg-muted)' }}>{BASE_PATH}</span>}
               <span style={{ color: active.color, fontWeight: 600 }}>{active.path}</span>
             </span>
 

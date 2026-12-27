@@ -25,7 +25,7 @@ export const portfolioData: Portfolio = {
       title: 'Développeur Front-End',
       company: 'Jane Énergie',
       period: '2025 — 2026',
-      type: 'full-time',
+      type: 'internship',
       description: [
         "Définition et mise en place de l'architecture front-end",
         "Création d'un design system from scratch",
@@ -81,7 +81,7 @@ export const portfolioData: Portfolio = {
       degree: "Diplôme d'Ingénieur du Numérique",
       school: 'ESIEA Paris',
       period: '2019 — 2022',
-      specialization: 'Majeur Software Engineering',
+      specialization: 'Majeure Software Engineering · diplôme obtenu en 2026',
     },
     {
       id: 'iut',

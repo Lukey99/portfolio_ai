@@ -121,6 +121,13 @@ export const en: Translations = {
     },
   },
 
+  experienceTypes: {
+    'full-time': 'Permanent',
+    internship: 'Final-year internship',
+    apprenticeship: 'Apprenticeship',
+    entrepreneur: 'Project',
+  },
+
   // ── Portfolio data ───────────────────────────────────────────
   data: {
     personalTitle: 'Front-End Developer',
@@ -132,7 +139,7 @@ export const en: Translations = {
         title: 'Front-End Developer',
         company: 'Jane Énergie',
         period: '2025 — 2026',
-        type: 'full-time',
+        type: 'internship',
         description: [
           'Defining and implementing the front-end architecture',
           'Building a design system from scratch',
@@ -188,7 +195,7 @@ export const en: Translations = {
         degree: 'Digital Engineering Degree',
         school: 'ESIEA Paris',
         period: '2019 — 2022',
-        specialization: 'Software Engineering Major',
+        specialization: 'Software Engineering major · degree awarded in 2026',
       },
       {
         id: 'iut',
@@ -374,7 +381,9 @@ export const en: Translations = {
     },
     totalLabel: 'tests total',
     filesLabel: 'test files',
-    passingLabel: '% passing',
+    passingLabel: '% of unit tests passing',
+    runnerCountTemplate: '{tests} tests · {files} files',
+    passedLabel: 'passed',
     vitestLabel: 'Vitest + React Testing Library',
     playwrightLabel: 'Playwright E2E',
     ghActionsBtn: 'View GitHub Actions',
@@ -385,6 +394,8 @@ export const en: Translations = {
         'toggle → light mode + class + localStorage',
         'toggle → dark mode, removes class',
         'two consecutive toggles return to initial state',
+        'follows the system while no choice is saved',
+        'ignores the system once a choice is made',
       ],
       [
         'renders an <a> when href is provided',
@@ -402,16 +413,17 @@ export const en: Translations = {
       ],
       ['displays its content', 'applies the chip class'],
       [
-        'displays the watermark number',
+        'displays the watermark number as decoration',
         'displays the label with the number',
         'displays the title in h2',
         'displays the subtitle when provided',
         'does not display subtitle when absent',
       ],
       [
-        'displays badge, title, subtitle and period',
-        'displays all bullet points',
+        'displays title, subtitle and period',
         'displays the badge passed as prop',
+        'displays a different badge',
+        'displays all bullet points',
       ],
       [
         'displays the label and value',
@@ -442,14 +454,16 @@ export const en: Translations = {
         'toggle switches back to dark mode',
         'theme persists after page reload',
         'localStorage contains the correct theme',
+        'with no saved choice, a light system gives the light theme',
+        'the saved choice wins over the system',
       ],
       [
         'header visible on load',
-        'logo points to #home',
-        'Experiences link → #experience',
-        'click scrolls to the section',
+        'logo points to /',
+        'the Experiences section exists',
+        'scrolling to Experiences brings it into view',
         'email button visible and clickable on contact page',
-        'Contact me CTA → #contact',
+        'header Contact me CTA → /contact/',
       ],
     ],
   },
@@ -463,88 +477,24 @@ export const en: Translations = {
       subtitle:
         'Overall score, CI/CD pipeline and per-component coverage — a complete view of code reliability.',
     },
-    tabs: [
-      { label: 'Overview' },
-      { label: 'Quality score' },
-      { label: 'Pipeline' },
-      { label: 'Coverage' },
-      { label: 'Why?' },
-    ],
-    qualityItems: [
-      {
-        label: 'Coverage',
-        desc: 'Avg. coverage per atomic layer',
-        popover: {
-          title: 'Code coverage',
-          body: 'Statement coverage measured by @vitest/coverage-v8 across 6 atomic layers. Average: 93%.',
-          items: [
-            'App 93% · Atoms 100% · Molecules 95%',
-            'Hooks 86% · API 100% · Organisms 84%',
-            'E2E and Organism benchmarks still to complete',
-          ],
-        },
-      },
-      {
-        label: 'Accessibility',
-        desc: 'WCAG 2A/2AA score via axe-core',
-        popover: {
-          title: 'Accessibility score',
-          body: '0 critical or serious violations on the 4 pages, in dark and light themes, compliant with WCAG 2.1 Level AA.',
-          items: [
-            '9 unit tests via axe-core',
-            'E2E tests on the 4 pages and the 5 dashboard tabs',
-            'Alt texts + ARIA roles verified',
-          ],
-        },
-      },
-      {
-        label: 'Performance',
-        desc: 'LCP, CLS, TTFB within targets',
-        popover: {
-          title: 'Web Vitals',
-          body: 'Core Web Vitals measured via PerformanceObserver in Playwright on the home page locally.',
-          items: [
-            'LCP < 2.5s ✓ · CLS < 0.1 ✓',
-            'TTFB < 500ms ✓ · API < 200ms ✓',
-            'FCP not measured → 12pts missing',
-          ],
-        },
-      },
-      {
-        label: 'Density',
-        desc: 'Tests per exposed component',
-        popover: {
-          title: 'Test density',
-          body: 'Ratio between the total number of tests and the public components exposed in the application.',
-          items: [
-            '~10 tests / component on average',
-            '6 different test types',
-            'E2E Organisms + benchmarks to complete',
-          ],
-        },
-      },
-    ],
+    tabs: [{ label: 'Overview' }, { label: 'Pipeline' }, { label: 'Coverage' }, { label: 'Why?' }],
     globalStats: [
-      { label: 'Tests', sub: '6 types · 0 skip' },
-      { label: 'Failures', sub: 'Green pipeline' },
-      { label: 'Quality score', sub: '4-axis average' },
+      { label: 'Tests', sub: '{types} types · {skipped} skipped' },
+      { label: 'Failures', sub: 'Unit tests, last sync' },
       { label: 'Avg. cov.', sub: 'Average 6 layers' },
     ],
-    qualityAxesLabel: 'Quality axes',
-    globalGradeLabel: 'Overall grade · average of 4 axes',
     pipelineCiLabel: 'CI/CD Pipeline',
-    pipelineGreenBadge: '6/6 green',
-    pipelineSummaryTemplate: '{tests} tests · {total} total',
-    pipelineTimestamp: 'main · 2h ago',
+    ciLinkLabel: 'See the CI',
+    stagePassedLabel: 'Passed at the last sync',
+    pipelineSummaryTemplate: '{tests} tests',
+    syncedTemplate: 'Last sync: {date}',
     coverageAtomicLabel: 'Coverage by atomic layer',
     coverageWeakPrefix: 'Weak point:',
-    pipelineStatsLabels: ['Total duration', 'Tests run', 'Status'],
-    pipelineGanttLabel: 'CI time breakdown',
-    pipelineSlowestTemplate: 'is the slowest step',
+    pipelineStatsLabels: ['Stages', 'Tests', 'Status'],
     pipelineDetails: [
       'TypeScript strict + ESLint — 0 errors',
-      '46 files · 246 tests · App · Atoms · Molecules · Organisms · Hooks · Service · Lib',
-      '5 REST routes · mocked data',
+      '{files} Vitest files in total · App · Atoms · Molecules · Organisms · Hooks · Service · Lib',
+      '5 REST routes · {api} tests · mocked data',
       'axe-core + Playwright · dark & light mode · WCAG 2A + 2AA',
       'Playwright · 4 pages · navigation + content',
       'LCP < 2.5s · CLS < 0.1 · TTFB < 500ms',
@@ -558,38 +508,19 @@ export const en: Translations = {
     covColLabel: 'Cov.',
     missingLabel: 'missing',
     coverageGapNotes: [
-      'Unit tests covered (245 tests). E2E and benchmarks to complete for full coverage.',
+      'Unit tests covered ({unit} tests in total). E2E and benchmarks to complete for full coverage.',
       'Only covered by accessibility tests. 2-3 unit tests would be sufficient.',
       'E2E and benchmark missing. Frequently used component.',
       'Hook with no direct rendering — A11y not applicable, Bench optional.',
     ],
     priorityMeta: { high: 'Critical', medium: 'Moderate', low: 'Low' },
-    improvementsLabel: 'Improvement areas',
-    improvementItems: [
-      {
-        action: 'E2E & Bench tests for Organisms',
-        detail:
-          '15 Organisms covered with unit tests. E2E and benchmarks missing to complete density.',
-      },
-      {
-        action: 'Measure FCP & TTI',
-        detail: 'First Contentful Paint and Time to Interactive not yet measured.',
-      },
-      {
-        action: 'Keyboard navigation tests',
-        detail: 'Focus trap, tab order and keyboard shortcuts to validate.',
-      },
-    ],
-    priorityLabels: { high: 'High priority', medium: 'Medium priority', low: 'Low impact' },
-    scoreCalcNote:
-      'Score calculated as the average of 4 axes. Each point gained on coverage or density has the strongest impact on the overall score.',
     whyAnglesLabel: '6 test angles',
     whyReasonItems: [
       {
         title: 'Deploy without fear',
         statSuffix: 'regression',
         statLabel: 'undetected in production',
-        body: 'A green pipeline = deployable code. No more manual checks before every release: if the 246 unit tests pass, we ship.',
+        body: 'A green pipeline = deployable code. No more manual checks before every release: if the {unit} unit tests pass, we ship.',
       },
       {
         title: 'Fix early',
@@ -616,7 +547,7 @@ export const en: Translations = {
         points: [
           'Validate each component in isolation — catch regressions without opening a browser',
           'Document expected behaviour: tests are the living spec for the component',
-          'Test hooks and services without a DOM — feedback in 9s, not 60s',
+          'Test hooks and services without a DOM — fast feedback, no browser needed',
         ],
       },
       {
@@ -654,9 +585,9 @@ export const en: Translations = {
       {
         tool: 'Vitest bench',
         points: [
-          'Detect in 3s if a component became much slower to render — before the PR merges',
+          'Detect if a component became much slower to render — before the PR merges',
           'Compare variants objectively: reproducible numbers, not subjective impression',
-          'Badge, Button, Tag, SectionTitle, TimelineCard — all confirmed < 1ms to render',
+          'Badge, Button, Tag, SectionTitle, TimelineCard: render time measured by benchmark',
         ],
       },
     ],

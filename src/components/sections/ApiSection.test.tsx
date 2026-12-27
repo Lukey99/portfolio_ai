@@ -23,4 +23,10 @@ describe('ApiSection', () => {
     const { container } = render(<ApiSection />);
     expect(container.querySelector('section')).toBeTruthy();
   });
+
+  it("affiche le chemin réel de l'endpoint, sans localhost", () => {
+    render(<ApiSection />);
+    expect(screen.queryByText(/localhost/)).not.toBeInTheDocument();
+    expect(screen.getAllByText('/api/portfolio/all').length).toBeGreaterThan(0);
+  });
 });

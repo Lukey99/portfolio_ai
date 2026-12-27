@@ -18,7 +18,7 @@ const coverageOut = join(root, 'coverage', 'coverage-final.json');
 // ── Run Vitest with coverage ────────────────────────────────────
 console.log('▶ Running Vitest (json reporter + coverage)…');
 try {
-  execSync(`npx vitest run --coverage --reporter=json --outputFile="${vitestOut}"`, {
+  execSync(`npx vitest run --coverage --coverage.reportOnFailure --reporter=json --outputFile="${vitestOut}"`, {
     cwd: root,
     stdio: 'pipe',
   });
@@ -53,10 +53,13 @@ function getLayer(filePath) {
   return null;
 }
 
-// Fallback values (used if coverage-final.json is missing)
-let coverageByLayer = { App: 80, Atoms: 100, Molecules: 72, Hooks: 68, API: 100, Organisms: 12 };
-
-if (existsSync(coverageOut)) {
+// No made-up fallback: without a coverage report, the page would show invented numbers
+if (!existsSync(coverageOut)) {
+  console.error('✗ coverage/coverage-final.json not found. Aborting.');
+  process.exit(1);
+}
+const coverageByLayer = {};
+{
   console.log('▶ Parsing coverage report…');
   const cov = JSON.parse(readFileSync(coverageOut, 'utf8'));
   const buckets = {};
@@ -74,8 +77,6 @@ if (existsSync(coverageOut)) {
     }
   }
   console.log('  Coverage by layer:', coverageByLayer);
-} else {
-  console.warn('  ⚠ coverage-final.json not found — using fallback values.');
 }
 
 const coverageAvg = Math.round(
@@ -140,9 +141,17 @@ const stats = {
     failed:  vr.numFailedTests  ?? 0,
     skipped: vr.numPendingTests ?? 0,
     files:   vr.testResults?.length ?? vr.numTotalTestSuites ?? 0,
+    // Files shown on the Tech page (TestsSection), plus the ones the dashboard counts
     byFile: {
       'api.test.ts':            countInFile(vr.testResults, 'api/portfolio/api.test.ts'),
       'accessibility.test.tsx': countInFile(vr.testResults, 'tests/accessibility.test.tsx'),
+      'useTheme.test.ts':       countInFile(vr.testResults, 'hooks/useTheme.test.ts'),
+      'Button.test.tsx':        countInFile(vr.testResults, 'atoms/Button.test.tsx'),
+      'Badge.test.tsx':         countInFile(vr.testResults, 'atoms/Badge.test.tsx'),
+      'Tag.test.tsx':           countInFile(vr.testResults, 'atoms/Tag.test.tsx'),
+      'SectionTitle.test.tsx':  countInFile(vr.testResults, 'molecules/SectionTitle.test.tsx'),
+      'TimelineCard.test.tsx':  countInFile(vr.testResults, 'molecules/TimelineCard.test.tsx'),
+      'ContactItem.test.tsx':   countInFile(vr.testResults, 'molecules/ContactItem.test.tsx'),
     },
   },
   playwright: {
