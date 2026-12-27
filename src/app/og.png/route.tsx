@@ -9,7 +9,7 @@ export const dynamic = 'force-static';
 export const OG_IMAGE = {
   width: 1200,
   height: 630,
-  alt: 'Kévin Nguyen — Développeur Front End',
+  alt: 'Kévin Nguyen — Développeur front-end orienté produit',
 };
 
 export function GET() {
@@ -39,7 +39,7 @@ export function GET() {
           marginBottom: 28,
         }}
       >
-        DÉVELOPPEUR FRONT END
+        DÉVELOPPEUR FRONT-END ORIENTÉ PRODUIT
       </div>
       <div style={{ display: 'flex', fontSize: 120, fontWeight: 800, letterSpacing: '-4px' }}>
         Kévin&nbsp;

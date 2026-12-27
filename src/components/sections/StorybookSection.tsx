@@ -1,5 +1,7 @@
 'use client';
 
+import { portfolioData } from '@/lib/mock-data';
+import type { Translations } from '@/lib/i18n/types';
 import { motion, useInView } from 'motion/react';
 import { useReveal } from '@/hooks/useReveal';
 import { accentText } from '@/lib/colors';
@@ -94,220 +96,220 @@ interface ShowcaseBlock {
 
 // ── Showcases ─────────────────────────────────────────────────
 
-const SHOWCASES: ShowcaseBlock[] = [
-  {
-    name: 'Button',
-    category: 'Atom',
-    path: 'src/components/atoms/Button.tsx',
-    stories: [
-      {
-        label: 'primary',
-        node: (
-          <Button href="#" variant="primary">
-            Voir mon parcours →
-          </Button>
-        ),
-      },
-      {
-        label: 'secondary',
-        node: (
-          <Button href="#" variant="secondary">
-            Me contacter
-          </Button>
-        ),
-      },
-    ],
-  },
-  {
-    name: 'Badge',
-    category: 'Atom',
-    path: 'src/components/atoms/Badge.tsx',
-    stories: [
-      { label: 'accent', node: <Badge variant="accent">CDI</Badge> },
-      { label: 'cyan', node: <Badge variant="cyan">Alternance</Badge> },
-      { label: 'dim', node: <Badge variant="dim">Projet</Badge> },
-    ],
-  },
-  {
-    name: 'Tag',
-    category: 'Atom',
-    path: 'src/components/atoms/Tag.tsx',
-    stories: [
-      {
-        label: 'default',
-        node: (
-          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
-            <Tag>React</Tag>
-            <Tag>TypeScript</Tag>
-            <Tag>Next.js</Tag>
-            <Tag>Tailwind</Tag>
-          </div>
-        ),
-      },
-    ],
-  },
-  {
-    name: 'GradientText',
-    category: 'Atom',
-    path: 'src/components/atoms/GradientText.tsx',
-    stories: [
-      {
-        label: 'heading',
-        node: (
-          <p style={{ fontSize: '1.5rem', fontWeight: 800, letterSpacing: '-0.02em' }}>
-            <GradientText>Design System</GradientText>
-          </p>
-        ),
-      },
-      {
-        label: 'inline',
-        node: (
-          <p style={{ fontSize: '0.9rem', color: 'rgba(var(--fg-rgb), 0.7)' }}>
-            Spécialisé en <GradientText>React & TypeScript</GradientText>
-          </p>
-        ),
-      },
-    ],
-  },
-  {
-    name: 'TimelineCard',
-    category: 'Molecule',
-    path: 'src/components/molecules/TimelineCard.tsx',
-    stories: [
-      {
-        label: 'full-time',
-        node: (
-          <TimelineCard
-            badge="CDI"
-            period="Jan. 2023 — Aujourd'hui"
-            title="Acme Corp"
-            subtitle="Développeur Front-End Senior"
-            items={[
-              'Design system React partagé entre 4 équipes product.',
-              "Refonte de l'interface admin (−40 % temps de chargement).",
-            ]}
-            index={0}
-          />
-        ),
-      },
-      {
-        label: 'apprenticeship',
-        node: (
-          <TimelineCard
-            badge="Alternance"
-            period="Sept. 2021 — Août 2023"
-            title="StartupXYZ"
-            subtitle="Développeur Front-End"
-            items={['Migration Angular → Vue 3 + Composition API.']}
-            index={0}
-          />
-        ),
-      },
-    ],
-  },
-  {
-    name: 'ShowcaseCard',
-    category: 'Molecule',
-    path: 'src/components/molecules/ShowcaseCard.tsx',
-    stories: [
-      {
-        label: 'default',
-        node: (
-          <ShowcaseCard
-            period="2024"
-            title="Portfolio AI"
-            subtitle="Portefeuille généré avec IA"
-            description={[
-              'Next.js 16 + React 19, animations Framer Motion v12.',
-              'Pipeline CI/CD : 252 tests Vitest, couverture 100 %.',
-            ]}
-            tags={['Next.js', 'TypeScript', 'Framer Motion', 'Vitest']}
-            index={0}
-          />
-        ),
-      },
-    ],
-  },
-  {
-    name: 'CredentialCard',
-    category: 'Molecule',
-    path: 'src/components/molecules/CredentialCard.tsx',
-    stories: [
-      {
-        label: 'with-detail',
-        node: (
-          <CredentialCard
-            period="2020 — 2023"
-            institution="IUT de Bordeaux"
-            title="BUT Informatique"
-            detail="Développement logiciel & web"
-            index={0}
-          />
-        ),
-      },
-    ],
-  },
-  {
-    name: 'ContactItem',
-    category: 'Molecule',
-    path: 'src/components/molecules/ContactItem.tsx',
-    stories: [
-      {
-        label: 'with-link',
-        node: (
-          <ContactItem
-            icon={<EmailIcon />}
-            label="Email"
-            value="kevinngn.2802@gmail.com"
-            href="mailto:kevinngn.2802@gmail.com"
-            index={0}
-          />
-        ),
-      },
-      {
-        label: 'no-link',
-        node: (
-          <ContactItem
-            icon={<LocationIcon />}
-            label="Localisation"
-            value="Paris, France"
-            index={0}
-          />
-        ),
-      },
-      {
-        label: 'github',
-        node: (
-          <ContactItem
-            icon={<GithubIcon />}
-            label="GitHub"
-            value="github.com/Lukey99"
-            href="https://github.com/Lukey99"
-            index={0}
-          />
-        ),
-      },
-    ],
-  },
-  {
-    name: 'BentoCell',
-    category: 'Molecule',
-    path: 'src/components/molecules/BentoCell.tsx',
-    stories: [
-      {
-        label: 'default',
-        node: (
-          <BentoCell
-            icon="⚛️"
-            name="Front-End"
-            skills={['React', 'Vue', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Framer Motion']}
-            index={0}
-          />
-        ),
-      },
-    ],
-  },
-];
+/**
+ * The examples use my real data, in the page language: a recruiter could take
+ * made-up companies or schools for mine.
+ */
+function buildShowcases(t: Translations): ShowcaseBlock[] {
+  const job = t.data.experiences.find(e => e.id === 'checkmyguest')!;
+  const apprenticeship = t.data.experiences.find(e => e.id === 'credit-agricole')!;
+  const project = t.data.projects[0];
+  const school = t.data.education[0];
+  const skills = t.data.skills[0];
+  return [
+    {
+      name: 'Button',
+      category: 'Atom',
+      path: 'src/components/atoms/Button.tsx',
+      stories: [
+        {
+          label: 'primary',
+          node: (
+            <Button href="#" variant="primary">
+              Voir mon parcours →
+            </Button>
+          ),
+        },
+        {
+          label: 'secondary',
+          node: (
+            <Button href="#" variant="secondary">
+              Me contacter
+            </Button>
+          ),
+        },
+      ],
+    },
+    {
+      name: 'Badge',
+      category: 'Atom',
+      path: 'src/components/atoms/Badge.tsx',
+      stories: [
+        { label: 'accent', node: <Badge variant="accent">CDI</Badge> },
+        { label: 'cyan', node: <Badge variant="cyan">Alternance</Badge> },
+        { label: 'dim', node: <Badge variant="dim">Projet</Badge> },
+      ],
+    },
+    {
+      name: 'Tag',
+      category: 'Atom',
+      path: 'src/components/atoms/Tag.tsx',
+      stories: [
+        {
+          label: 'default',
+          node: (
+            <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+              <Tag>React</Tag>
+              <Tag>TypeScript</Tag>
+              <Tag>Next.js</Tag>
+              <Tag>Tailwind</Tag>
+            </div>
+          ),
+        },
+      ],
+    },
+    {
+      name: 'GradientText',
+      category: 'Atom',
+      path: 'src/components/atoms/GradientText.tsx',
+      stories: [
+        {
+          label: 'heading',
+          node: (
+            <p style={{ fontSize: '1.5rem', fontWeight: 800, letterSpacing: '-0.02em' }}>
+              <GradientText>Design System</GradientText>
+            </p>
+          ),
+        },
+        {
+          label: 'inline',
+          node: (
+            <p style={{ fontSize: '0.9rem', color: 'rgba(var(--fg-rgb), 0.7)' }}>
+              Spécialisé en <GradientText>React & TypeScript</GradientText>
+            </p>
+          ),
+        },
+      ],
+    },
+    {
+      name: 'TimelineCard',
+      category: 'Molecule',
+      path: 'src/components/molecules/TimelineCard.tsx',
+      stories: [
+        {
+          label: 'full-time',
+          node: (
+            <TimelineCard
+              badge={t.experienceTypes[job.type]}
+              period={job.period}
+              title={job.company}
+              subtitle={job.title}
+              items={job.description.slice(2, 4)}
+              index={0}
+            />
+          ),
+        },
+        {
+          label: 'apprenticeship',
+          node: (
+            <TimelineCard
+              badge={t.experienceTypes[apprenticeship.type]}
+              period={apprenticeship.period}
+              title={apprenticeship.company}
+              subtitle={apprenticeship.title}
+              items={apprenticeship.description.slice(0, 1)}
+              index={0}
+            />
+          ),
+        },
+      ],
+    },
+    {
+      name: 'ShowcaseCard',
+      category: 'Molecule',
+      path: 'src/components/molecules/ShowcaseCard.tsx',
+      stories: [
+        {
+          label: 'default',
+          node: (
+            <ShowcaseCard
+              period={project.period}
+              title={project.company}
+              subtitle={project.title}
+              description={project.description.slice(0, 2)}
+              tags={project.tags}
+              index={0}
+            />
+          ),
+        },
+      ],
+    },
+    {
+      name: 'CredentialCard',
+      category: 'Molecule',
+      path: 'src/components/molecules/CredentialCard.tsx',
+      stories: [
+        {
+          label: 'with-detail',
+          node: (
+            <CredentialCard
+              period={school.period}
+              institution={school.school}
+              title={school.degree}
+              detail={school.specialization}
+              index={0}
+            />
+          ),
+        },
+      ],
+    },
+    {
+      name: 'ContactItem',
+      category: 'Molecule',
+      path: 'src/components/molecules/ContactItem.tsx',
+      stories: [
+        {
+          label: 'with-link',
+          node: (
+            <ContactItem
+              icon={<EmailIcon />}
+              label={t.contact.emailItemLabel}
+              value="kevinngn.2802@gmail.com"
+              href="mailto:kevinngn.2802@gmail.com"
+              index={0}
+            />
+          ),
+        },
+        {
+          label: 'no-link',
+          node: (
+            <ContactItem
+              icon={<LocationIcon />}
+              label={t.contact.locationItemLabel}
+              value={portfolioData.personalInfo.location}
+              index={0}
+            />
+          ),
+        },
+        {
+          label: 'github',
+          node: (
+            <ContactItem
+              icon={<GithubIcon />}
+              label={t.contact.githubItemLabel}
+              value="github.com/Lukey99"
+              href="https://github.com/Lukey99"
+              index={0}
+            />
+          ),
+        },
+      ],
+    },
+    {
+      name: 'BentoCell',
+      category: 'Molecule',
+      path: 'src/components/molecules/BentoCell.tsx',
+      stories: [
+        {
+          label: 'default',
+          node: (
+            <BentoCell icon={skills.icon} name={skills.name} skills={skills.skills} index={0} />
+          ),
+        },
+      ],
+    },
+  ];
+}
 
 // ── ComponentShowcase ─────────────────────────────────────────
 
@@ -513,7 +515,7 @@ export function StorybookSection() {
   const isMobile = useIsMobile();
   const isInView = useInView(ref, { once: true, margin: '-10% 0px' });
 
-  const allBlocks = SHOWCASES.map((block, i) => ({
+  const allBlocks = buildShowcases(t).map((block, i) => ({
     block,
     description: t.storybook.showcaseDescriptions[i] ?? '',
   }));
@@ -521,7 +523,12 @@ export function StorybookSection() {
   const molecules = allBlocks.filter(b => b.block.category === 'Molecule');
 
   return (
-    <section ref={ref} className="section" style={{ position: 'relative', overflow: 'hidden' }}>
+    <section
+      id="storybook"
+      ref={ref}
+      className="section"
+      style={{ position: 'relative', overflow: 'hidden' }}
+    >
       <div className="section-glow section-glow--storybook" />
 
       <div className="container--wide" style={{ position: 'relative' }}>

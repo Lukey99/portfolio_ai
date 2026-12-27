@@ -8,7 +8,6 @@ import { useLocale } from '@/contexts/LocaleContext';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { TABS_STATIC } from './TestsDashboard/data';
 import { GlobalView } from './TestsDashboard/GlobalView';
-import { ScoreView } from './TestsDashboard/ScoreView';
 import { PipelineView } from './TestsDashboard/PipelineView';
 import { CoverageView } from './TestsDashboard/CoverageView';
 import { WhyView } from './TestsDashboard/WhyView';
@@ -161,7 +160,6 @@ export function TestsDashboardSection() {
               transition={{ duration: 0.22 }}
             >
               {activeTab === 'global' && <GlobalView />}
-              {activeTab === 'score' && <ScoreView />}
               {activeTab === 'pipeline' && <PipelineView />}
               {activeTab === 'coverage' && <CoverageView />}
               {activeTab === 'why' && <WhyView />}

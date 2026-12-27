@@ -8,6 +8,7 @@ vi.mock('next/link', () => ({
 import { describe, it, expect } from 'vitest';
 import {
   Hero,
+  AppsSection,
   ContactSection,
   ApiSection,
   AIWorkflowSection,
@@ -16,11 +17,17 @@ import {
   ArchitectureSection,
   StorybookSection,
   TechPageIntro,
+  BehindPageIntro,
+  TechDecisionsSection,
+  QualitySummarySection,
 } from './index';
 
 describe('sections/index barrel', () => {
   it('re-exporte Hero', () => {
     expect(Hero).toBeDefined();
+  });
+  it('re-exporte AppsSection', () => {
+    expect(AppsSection).toBeDefined();
   });
   it('re-exporte ContactSection', () => {
     expect(ContactSection).toBeDefined();
@@ -45,5 +52,10 @@ describe('sections/index barrel', () => {
   });
   it('re-exporte TechPageIntro', () => {
     expect(TechPageIntro).toBeDefined();
+  });
+  it('re-exporte les sections des pages Tech', () => {
+    expect(BehindPageIntro).toBeDefined();
+    expect(TechDecisionsSection).toBeDefined();
+    expect(QualitySummarySection).toBeDefined();
   });
 });

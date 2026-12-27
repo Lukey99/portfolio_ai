@@ -55,7 +55,7 @@ describe('RootLayout', () => {
 
 describe('metadata', () => {
   it('titre correct', () => {
-    expect(metadata.title).toBe('Kévin Nguyen — Développeur Front End');
+    expect(metadata.title).toBe('Kévin Nguyen — Développeur front-end orienté produit');
   });
 
   it('description renseignée', () => {

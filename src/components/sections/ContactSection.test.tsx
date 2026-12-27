@@ -12,7 +12,7 @@ import type { PersonalInfo } from '@/types/portfolio.types';
 
 const INFO: PersonalInfo = {
   name: 'Kévin Nguyen',
-  title: 'Développeur Front End',
+  title: 'Développeur front-end orienté produit',
   description: 'Dev React / Vue spécialisé UI.',
   phone: '07 77 69 01 82',
   email: 'kevin@example.com',

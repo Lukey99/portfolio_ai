@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import {
+  TEST_STATS,
   UNIT_TOTAL,
   A11Y_E2E,
   A11Y_TOTAL,
@@ -21,18 +22,16 @@ export const mix = (color: string, pct: number): string =>
 
 export type Priority = 'high' | 'medium' | 'low';
 export type TestType = 'Unit' | 'API' | 'A11y' | 'E2E' | 'Bench';
-export type DashTab = 'global' | 'score' | 'pipeline' | 'coverage' | 'why';
+export type DashTab = 'global' | 'pipeline' | 'coverage' | 'why';
 
-export const QUALITY_STATIC = [
-  { score: COVERAGE_AVG, color: 'var(--t-unit)' },
-  { score: 95, color: 'var(--t-api)' },
-  { score: 88, color: 'var(--t-organism)' },
-  { score: 90, color: 'var(--t-a11y)' },
-];
+/**
+ * The unit run of `npm run sync-tests` confirms these stages. The E2E stages are
+ * only listed, not run, so the page cannot claim they passed.
+ */
+export const UNIT_RUN_GREEN = TEST_STATS.unit.total > 0 && TEST_STATS.unit.failed === 0;
 
-export const OVERALL = Math.round(
-  QUALITY_STATIC.reduce((s, q) => s + q.score, 0) / QUALITY_STATIC.length
-);
+/** Number of Playwright spec files the sync found */
+export const E2E_FILES = Object.values(TEST_STATS.playwright).filter(n => n > 0).length;
 
 export const COVERAGE_LAYERS = [
   { label: 'App', pct: COVERAGE_BY_LAYER.App, color: 'var(--t-perf)' },
@@ -43,36 +42,32 @@ export const COVERAGE_LAYERS = [
   { label: 'Organisms', pct: COVERAGE_BY_LAYER.Organisms, color: 'var(--t-organism)' },
 ];
 
+// No durations: the sync does not time the stages, and made-up ones are not shown
 export const PIPELINE_STATIC = [
-  { label: 'Lint & Types', duration: '0.3s', count: null as null, color: 'var(--t-organism)' },
-  { label: 'Unit', duration: '9s', count: UNIT_TOTAL, color: 'var(--t-unit)' },
-  { label: 'API', duration: '0.8s', count: API_COUNT, color: 'var(--t-api)' },
-  { label: 'A11y', duration: '1.2s', count: A11Y_E2E, color: 'var(--t-a11y)' },
-  { label: 'E2E', duration: '12s', count: E2E_TOTAL, color: 'var(--t-e2e)' },
-  { label: 'Perf', duration: '8s', count: PERF_TOTAL, color: 'var(--t-perf)' },
+  {
+    label: 'Lint & Types',
+    count: null as number | null,
+    verified: false,
+    color: 'var(--t-organism)',
+  },
+  // api.test.ts runs with Vitest: counted once, under API
+  {
+    label: 'Unit',
+    count: UNIT_TOTAL - API_COUNT,
+    verified: UNIT_RUN_GREEN,
+    color: 'var(--t-unit)',
+  },
+  { label: 'API', count: API_COUNT, verified: UNIT_RUN_GREEN, color: 'var(--t-api)' },
+  { label: 'A11y', count: A11Y_E2E, verified: false, color: 'var(--t-a11y)' },
+  { label: 'E2E', count: E2E_TOTAL, verified: false, color: 'var(--t-e2e)' },
+  { label: 'Perf', count: PERF_TOTAL, verified: false, color: 'var(--t-perf)' },
 ];
 
-export const TOTAL_DURATION = '31.3s';
-export const PIPELINE_SECS: Record<string, number> = {
-  'Lint & Types': 0.3,
-  Unit: 9.0,
-  API: 0.8,
-  A11y: 1.2,
-  E2E: 12,
-  Perf: 8,
-};
-export const TOTAL_SECS = Object.values(PIPELINE_SECS).reduce((s, v) => s + v, 0);
+/** Date of the last `npm run sync-tests`, in the page language */
+export const formatSyncDate = (locale: string) =>
+  new Intl.DateTimeFormat(locale, { dateStyle: 'long' }).format(new Date(TEST_STATS.generatedAt));
 
-export const IMPROVEMENTS_STATIC: {
-  label: string;
-  gap: number;
-  priority: Priority;
-  color: string;
-}[] = [
-  { label: 'Densité', gap: 10, priority: 'high', color: 'var(--t-a11y)' },
-  { label: 'Performance', gap: 7, priority: 'medium', color: 'var(--t-organism)' },
-  { label: 'Accessibilité', gap: 5, priority: 'low', color: 'var(--t-api)' },
-];
+export const CI_URL = 'https://github.com/Lukey99/portfolio_ai/actions/workflows/ci.yml';
 
 export const COVERAGE_GAPS_STATIC: {
   name: string;
@@ -159,14 +154,14 @@ export const LAYER_COLORS: Record<string, string> = {
 
 export const GLOBAL_STATS_STATIC = [
   { value: TOTAL_ALL, suffix: '', color: 'var(--t-unit)' },
-  { value: 0, suffix: '', color: 'var(--t-organism)' },
-  { value: OVERALL, suffix: '/100', color: 'var(--t-api)' },
+  { value: TEST_STATS.unit.failed, suffix: '', color: 'var(--t-organism)' },
   { value: COVERAGE_AVG, suffix: '%', color: 'var(--t-a11y)' },
 ];
 
-export const WHY_REASONS_STATIC = [
-  { icon: '⚡', color: 'var(--t-unit)', stat: '0' },
-  { icon: '⏱', color: 'var(--t-api)', stat: '9s' },
+/** `stat: null` hides the figure: no measured value backs it */
+export const WHY_REASONS_STATIC: { icon: string; color: string; stat: string | null }[] = [
+  { icon: '⚡', color: 'var(--t-unit)', stat: null },
+  { icon: '⏱', color: 'var(--t-api)', stat: null },
   { icon: '📖', color: 'var(--t-organism)', stat: String(UNIT_TOTAL) },
   { icon: '↺', color: 'var(--t-a11y)', stat: String(TOTAL_ALL) },
 ];
@@ -182,7 +177,6 @@ export const WHY_TEST_TYPES_STATIC = [
 
 export const TABS_STATIC: { id: DashTab; icon: string }[] = [
   { id: 'global', icon: '◉' },
-  { id: 'score', icon: '◎' },
   { id: 'pipeline', icon: '▶' },
   { id: 'coverage', icon: '▦' },
   { id: 'why', icon: '◆' },
@@ -196,14 +190,6 @@ export const CARD: CSSProperties = {
 };
 
 // ── Merged types ──────────────────────────────────────────────
-
-export interface QualityMerged {
-  score: number;
-  color: string;
-  label: string;
-  desc: string;
-  popover: { title: string; body: string; items: readonly string[] };
-}
 
 export interface StatHeroCardData {
   value: number;

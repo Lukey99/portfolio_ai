@@ -1,14 +1,12 @@
 import type { Experience, Education, Project, SkillCategory } from '@/types/portfolio.types';
 
-const TYPE_LABELS: Record<Experience['type'], string> = {
-  'full-time': 'CDI',
-  apprenticeship: 'Alternance',
-  entrepreneur: 'Projet',
-};
-
-export function toTimelineCardProps(exp: Experience) {
+/** Contract labels come from the translations: `t.experienceTypes`. */
+export function toTimelineCardProps(
+  exp: Experience,
+  typeLabels: Record<Experience['type'], string>
+) {
   return {
-    badge: TYPE_LABELS[exp.type],
+    badge: typeLabels[exp.type],
     period: exp.period,
     title: exp.company,
     subtitle: exp.title,

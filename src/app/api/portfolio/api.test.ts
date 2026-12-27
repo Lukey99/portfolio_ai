@@ -57,7 +57,7 @@ describe('GET /api/portfolio/experiences', () => {
 
   it('chaque expérience a un id, company et type valide', async () => {
     const data = await (await getExperiences()).json();
-    const validTypes = new Set(['full-time', 'apprenticeship', 'entrepreneur']);
+    const validTypes = new Set(['full-time', 'internship', 'apprenticeship', 'entrepreneur']);
     for (const exp of data) {
       expect(exp).toHaveProperty('id');
       expect(exp).toHaveProperty('company');
@@ -74,9 +74,10 @@ describe('GET /api/portfolio/skills', () => {
     expect(res.status).toBe(200);
   });
 
-  it('retourne 4 catégories avec id, name et skills[]', async () => {
+  it('retourne 3 catégories avec id, name et skills[]', async () => {
     const data = await (await getSkills()).json();
-    expect(data).toHaveLength(portfolioData.skills.length);
+    expect(data).toHaveLength(3);
+    expect(data).toEqual(portfolioData.skills);
     for (const cat of data) {
       expect(cat).toHaveProperty('id');
       expect(cat).toHaveProperty('name');

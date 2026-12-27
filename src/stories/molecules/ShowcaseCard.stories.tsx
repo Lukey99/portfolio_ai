@@ -1,5 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react';
 import { ShowcaseCard } from '@/components/molecules/ShowcaseCard';
+import { UNIT_TOTAL, COVERAGE_AVG } from '@/lib/generated/test-stats';
 
 const meta = {
   title: 'Molecules/ShowcaseCard',
@@ -24,7 +25,7 @@ const meta = {
     subtitle: 'Portefeuille généré avec IA',
     description: [
       'Next.js 16 + React 19, animations Framer Motion v12.',
-      'Pipeline CI/CD : 252 tests Vitest, couverture 100 %.',
+      `Pipeline CI/CD : ${UNIT_TOTAL} tests Vitest, couverture moyenne ${COVERAGE_AVG} %.`,
       'Design system Atomic Design avec Storybook intégré.',
     ],
     tags: ['Next.js', 'React', 'TypeScript', 'Framer Motion', 'Vitest', 'Storybook'],

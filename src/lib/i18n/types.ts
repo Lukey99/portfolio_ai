@@ -1,4 +1,5 @@
 import type { AppKind, StepId } from '@/content/apps/types';
+import type { Experience } from '@/types/portfolio.types';
 
 export type Locale = 'fr' | 'en';
 
@@ -20,8 +21,10 @@ export interface Translations {
 
   // ── Header ──────────────────────────────────────────────────
   meta: {
-    /** Document title of the home page (the other pages' titles are language-neutral) */
+    /** Document title of the home page */
     homeTitle: string;
+    /** Document title of /tech/coulisses/ (the other pages' titles are language-neutral) */
+    behindTitle: string;
   };
   header: {
     navPortfolio: string;
@@ -59,32 +62,68 @@ export interface Translations {
     close: string;
     play: string;
     pause: string;
-    /** Link to the page, under the home page projects */
-    callout: { title: string; text: string; link: string };
   };
 
   // ── Tech page intro ─────────────────────────────────────────
   techPage: {
     eyebrow: string;
     subtitle: string;
+    /** Card at the bottom of /tech/, towards /tech/coulisses/ */
+    callout: { title: string; text: string; link: string };
+  };
+
+  // ── /tech/coulisses/ ────────────────────────────────────────
+  behindPage: {
+    title: string;
+    subtitle: string;
+    tocLabel: string;
+    backLink: string;
+  };
+
+  // ── Tech: three decisions ───────────────────────────────────
+  decisions: {
+    section: SectionTitleData;
+    labels: { problem: string; choice: string; result: string };
+    items: { title: string; problem: string; choice: string; result: string }[];
+  };
+
+  // ── Tech: quality summary ───────────────────────────────────
+  qualitySummary: {
+    /** subtitle holds {date}, the date of the last `npm run sync-tests` */
+    section: SectionTitleData;
+    unitLabel: string;
+    e2eLabel: string;
+    coverageLabel: string;
   };
 
   // ── Hero ────────────────────────────────────────────────────
   hero: {
-    ctaExperience: string;
+    ctaApps: string;
     ctaContact: string;
-    stats: { value: string; label: string }[];
+    /** The number of apps is computed from the app list */
+    stats: {
+      years: { value: string; label: string };
+      appsLabel: string;
+      toeic: { value: string; label: string };
+    };
+    /** Under the Carnet de séance visual */
+    visualCaption: string;
     scrollLabel: string;
   };
 
   // ── Portfolio section titles ─────────────────────────────────
   sections: {
+    /** allLink holds {n}, the number of apps */
+    apps: SectionTitleData & { allLink: string };
     experience: SectionTitleData;
     skills: SectionTitleData;
     projects: SectionTitleData;
     education: SectionTitleData;
     profile: SectionTitleData;
   };
+
+  /** Contract type shown on each experience card */
+  experienceTypes: Record<Experience['type'], string>;
 
   // ── Portfolio content ────────────────────────────────────────
   data: {
@@ -95,7 +134,7 @@ export interface Translations {
       company: string;
       title: string;
       period: string;
-      type: 'full-time' | 'apprenticeship' | 'entrepreneur';
+      type: Experience['type'];
       description: string[];
     }[];
     education: {
@@ -105,6 +144,7 @@ export interface Translations {
       period: string;
       specialization?: string;
     }[];
+    skills: { id: string; name: string; icon: string; skills: string[] }[];
     projects: {
       id: string;
       title: string;
@@ -181,6 +221,9 @@ export interface Translations {
     totalLabel: string;
     filesLabel: string;
     passingLabel: string;
+    /** {tests} and {files} */
+    runnerCountTemplate: string;
+    passedLabel: string;
     vitestLabel: string;
     playwrightLabel: string;
     ghActionsBtn: string;
@@ -194,28 +237,24 @@ export interface Translations {
     section: SectionTitleData;
     tabs: { label: string }[];
 
-    // QUALITY items (parallel to QUALITY constant)
-    qualityItems: {
-      label: string;
-      desc: string;
-      popover: { title: string; body: string; items: string[] };
-    }[];
-
     // Global view
+    /** `sub` may hold {types} and {skipped} */
     globalStats: { label: string; sub: string }[];
-    qualityAxesLabel: string;
-    globalGradeLabel: string;
     pipelineCiLabel: string;
-    pipelineGreenBadge: string;
+    /** Link to the CI runs, the only proof that the whole pipeline passed */
+    ciLinkLabel: string;
+    /** Read by screen readers for a stage the generated stats confirm */
+    stagePassedLabel: string;
+    /** {tests} */
     pipelineSummaryTemplate: string;
-    pipelineTimestamp: string;
+    /** {date}: date of the last `npm run sync-tests` */
+    syncedTemplate: string;
     coverageAtomicLabel: string;
     coverageWeakPrefix: string;
 
     // Pipeline view
     pipelineStatsLabels: [string, string, string];
-    pipelineGanttLabel: string;
-    pipelineSlowestTemplate: string;
+    /** May hold {files} and {api} */
     pipelineDetails: string[];
 
     // Coverage view
@@ -227,14 +266,9 @@ export interface Translations {
     componentColLabel: string;
     covColLabel: string;
     missingLabel: string;
+    /** May hold {unit} */
     coverageGapNotes: string[];
     priorityMeta: { high: string; medium: string; low: string };
-
-    // Score view
-    improvementsLabel: string;
-    improvementItems: { action: string; detail: string }[];
-    priorityLabels: { high: string; medium: string; low: string };
-    scoreCalcNote: string;
 
     // Why view
     whyAnglesLabel: string;
@@ -242,6 +276,7 @@ export interface Translations {
       title: string;
       statSuffix: string;
       statLabel: string;
+      /** May hold {unit} */
       body: string;
     }[];
     whyTestItems: { tool: string; points: string[] }[];

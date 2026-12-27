@@ -5,6 +5,7 @@ import { useRef, useState } from 'react';
 import { motion, useInView } from 'motion/react';
 import { useLocale } from '@/contexts/LocaleContext';
 import { useIsMobile } from '@/hooks/useIsMobile';
+import { UNIT_TOTAL } from '@/lib/generated/test-stats';
 import { CARD, WHY_REASONS_STATIC, WHY_TEST_TYPES_STATIC, mix } from './data';
 
 export function WhyView() {
@@ -42,7 +43,7 @@ export function WhyView() {
     title: t.testsDashboard.whyReasonItems[i].title,
     statSuffix: t.testsDashboard.whyReasonItems[i].statSuffix,
     statLabel: t.testsDashboard.whyReasonItems[i].statLabel,
-    body: t.testsDashboard.whyReasonItems[i].body,
+    body: t.testsDashboard.whyReasonItems[i].body.replace('{unit}', String(UNIT_TOTAL)),
   }));
 
   const whyTestTypes = WHY_TEST_TYPES_STATIC.map((s, i) => ({
@@ -97,23 +98,38 @@ export function WhyView() {
                 {r.title}
               </span>
             </div>
-            <div
-              style={{ display: 'flex', alignItems: 'baseline', gap: '0.35rem', flexWrap: 'wrap' }}
-            >
-              <span style={{ fontSize: '1.6rem', fontWeight: 900, color: r.color, lineHeight: 1 }}>
-                {r.stat}
-              </span>
-              {r.statSuffix && (
-                <span style={{ fontSize: '0.75rem', fontWeight: 700, color: accentText(r.color) }}>
-                  {r.statSuffix}
-                </span>
-              )}
-              <span
-                style={{ fontSize: 'var(--text-2xs)', color: 'var(--fg-subtle)', lineHeight: 1.3 }}
+            {r.stat !== null && (
+              <div
+                style={{
+                  display: 'flex',
+                  alignItems: 'baseline',
+                  gap: '0.35rem',
+                  flexWrap: 'wrap',
+                }}
               >
-                {r.statLabel}
-              </span>
-            </div>
+                <span
+                  style={{ fontSize: '1.6rem', fontWeight: 900, color: r.color, lineHeight: 1 }}
+                >
+                  {r.stat}
+                </span>
+                {r.statSuffix && (
+                  <span
+                    style={{ fontSize: '0.75rem', fontWeight: 700, color: accentText(r.color) }}
+                  >
+                    {r.statSuffix}
+                  </span>
+                )}
+                <span
+                  style={{
+                    fontSize: 'var(--text-2xs)',
+                    color: 'var(--fg-subtle)',
+                    lineHeight: 1.3,
+                  }}
+                >
+                  {r.statLabel}
+                </span>
+              </div>
+            )}
             <p
               style={{
                 fontSize: 'var(--text-2xs)',

@@ -16,7 +16,7 @@ const inter = Inter({
   weight: ['300', '400', '500', '600', '700', '800', '900'],
 });
 
-const TITLE = 'Kévin Nguyen — Développeur Front End';
+const TITLE = 'Kévin Nguyen — Développeur front-end orienté produit';
 const DESCRIPTION =
   "Développeur front-end spécialisé en création d'interfaces scalables et performantes (React / Vue). Expérience dans la mise en place de design systems et l'amélioration des workflows d'équipe.";
 

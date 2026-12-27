@@ -5,8 +5,9 @@ vi.mock('@/contexts/LocaleContext', async () => {
   return { useLocale: () => ({ locale: 'fr' as const, t: fr, setLocale: () => {} }) };
 });
 
+let pathname = '/';
 vi.mock('next/navigation', () => ({
-  usePathname: () => '/',
+  usePathname: () => pathname,
 }));
 
 vi.mock('next/link', () => ({
@@ -26,10 +27,22 @@ vi.mock('next/link', () => ({
 }));
 
 import { render, screen, fireEvent } from '@testing-library/react';
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterEach } from 'vitest';
 import { Header } from './Header';
 
 describe('Header', () => {
+  afterEach(() => {
+    pathname = '/';
+  });
+
+  it('garde « Tech » actif sur la page des coulisses', () => {
+    pathname = '/tech/coulisses/';
+    render(<Header />);
+    const current = document.querySelectorAll('a[aria-current="page"]');
+    expect([...current].map(a => a.textContent)).toContain('Tech');
+    expect([...current].every(a => a.getAttribute('href') === '/tech')).toBe(true);
+  });
+
   it('rend sans erreur', () => {
     render(<Header />);
   });

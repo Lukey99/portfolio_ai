@@ -64,6 +64,19 @@ test.describe('Accessibilité E2E — Dark mode', () => {
     expect(blocking(results.violations)).toEqual([]);
   });
 
+  test('page coulisses — aucune violation critique ou sérieuse', async ({ page }) => {
+    await page.goto('/tech/coulisses');
+    await page.waitForLoadState('networkidle');
+    await settle(page);
+
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa'])
+      .exclude('[aria-hidden="true"]')
+      .analyze();
+
+    expect(blocking(results.violations)).toEqual([]);
+  });
+
   test('page contact — aucune violation critique ou sérieuse', async ({ page }) => {
     await page.goto('/contact');
     await page.waitForLoadState('networkidle');
@@ -126,6 +139,18 @@ test.describe('Accessibilité E2E — Light mode', () => {
     });
   });
 
+  test('page coulisses light — aucune violation critique ou sérieuse', async ({ page }) => {
+    await page.goto('/tech/coulisses');
+    await page.waitForLoadState('networkidle');
+    await withLightMode(page, async () => {
+      const results = await new AxeBuilder({ page })
+        .withTags(['wcag2a', 'wcag2aa'])
+        .exclude('[aria-hidden="true"]')
+        .analyze();
+      expect(blocking(results.violations)).toEqual([]);
+    });
+  });
+
   test('page contact light — aucune violation critique ou sérieuse', async ({ page }) => {
     await page.goto('/contact');
     await page.waitForLoadState('networkidle');
@@ -151,18 +176,20 @@ test.describe('Accessibilité E2E — Light mode', () => {
     });
   });
 
-  test('contraste suffisant en light mode — page tech', async ({ page }) => {
-    await page.goto('/tech');
-    await page.waitForLoadState('networkidle');
-    await withLightMode(page, async () => {
-      const results = await new AxeBuilder({ page })
-        .withTags(['wcag2aa'])
-        .withRules(['color-contrast'])
-        .exclude('.section-watermark')
-        .analyze();
-      expect(results.violations).toHaveLength(0);
+  for (const path of ['/tech', '/tech/coulisses']) {
+    test(`contraste suffisant en light mode — ${path}`, async ({ page }) => {
+      await page.goto(path);
+      await page.waitForLoadState('networkidle');
+      await withLightMode(page, async () => {
+        const results = await new AxeBuilder({ page })
+          .withTags(['wcag2aa'])
+          .withRules(['color-contrast'])
+          .exclude('.section-watermark')
+          .analyze();
+        expect(results.violations).toHaveLength(0);
+      });
     });
-  });
+  }
 });
 
 test.describe('Accessibilité E2E — Dashboard qualité', () => {
@@ -170,13 +197,13 @@ test.describe('Accessibilité E2E — Dashboard qualité', () => {
     test(`chaque onglet du dashboard — ${theme} — aucune violation critique ou sérieuse`, async ({
       page,
     }) => {
-      await page.goto('/tech');
+      await page.goto('/tech/coulisses');
       await page.waitForLoadState('networkidle');
       if (theme === 'light') {
         await page.evaluate(() => document.documentElement.classList.add('light'));
       }
       const tabs = page.getByRole('tab');
-      await expect(tabs).toHaveCount(5);
+      await expect(tabs).toHaveCount(4);
       for (const tab of await tabs.all()) {
         await tab.click();
         await expect(tab).toHaveAttribute('aria-selected', 'true');
@@ -201,7 +228,7 @@ test.describe('Accessibilité E2E — Dashboard qualité', () => {
   }
 
   test('les onglets se pilotent au clavier', async ({ page }) => {
-    await page.goto('/tech');
+    await page.goto('/tech/coulisses');
     await page.waitForLoadState('networkidle');
     await page.getByRole('tab', { selected: true }).focus();
     await page.keyboard.press('ArrowRight');
@@ -216,7 +243,7 @@ test.describe('Accessibilité E2E — Dashboard qualité', () => {
 test.describe('Responsive E2E — 320 px', () => {
   test.use({ viewport: { width: 320, height: 640 } });
 
-  for (const path of ['/', '/tech', '/contact']) {
+  for (const path of ['/', '/tech', '/tech/coulisses', '/contact']) {
     test(`${path} — pas de débordement horizontal`, async ({ page }) => {
       await page.goto(path);
       await page.waitForLoadState('networkidle');

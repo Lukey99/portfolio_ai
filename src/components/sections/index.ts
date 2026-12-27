@@ -1,4 +1,5 @@
 export { Hero } from './Hero';
+export { AppsSection } from './AppsSection';
 export { ProfileSection } from './ProfileSection';
 export { ContactSection } from './ContactSection';
 export { ApiSection } from './ApiSection';
@@ -8,3 +9,6 @@ export { TestsDashboardSection } from './TestsDashboardSection';
 export { ArchitectureSection } from './ArchitectureSection';
 export { StorybookSection } from './StorybookSection';
 export { TechPageIntro } from './TechPageIntro';
+export { BehindPageIntro } from './BehindPageIntro';
+export { TechDecisionsSection } from './TechDecisionsSection';
+export { QualitySummarySection } from './QualitySummarySection';

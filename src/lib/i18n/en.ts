@@ -11,7 +11,8 @@ export const en: Translations = {
 
   // ── Header ──────────────────────────────────────────────────
   meta: {
-    homeTitle: 'Kévin Nguyen — Front-End Developer',
+    homeTitle: 'Kévin Nguyen — Product-minded front-end developer',
+    behindTitle: 'Behind the portfolio — Kévin Nguyen',
   },
   header: {
     navPortfolio: 'Portfolio',
@@ -61,84 +62,147 @@ export const en: Translations = {
     close: 'Close',
     play: 'Play the video',
     pause: 'Pause the video',
-    callout: {
-      title: 'My applications',
-      text: 'The apps I came up with, from strength-training logs to learning Vietnamese: the starting problem, the product choices and the tech.',
-      link: 'Explore the applications',
-    },
   },
 
   // ── Tech page intro ─────────────────────────────────────────
   techPage: {
     eyebrow: 'Stack & Methodology',
-    subtitle: 'AI & Workflow · Tests · Architecture · Storybook',
+    subtitle: 'Decisions · AI and workflow · Quality',
+    callout: {
+      title: 'Want to dig deeper?',
+      text: 'Architecture, components, tests and API: the full technical detail of this site.',
+      link: 'Go behind the scenes',
+    },
+  },
+
+  behindPage: {
+    title: 'Behind the portfolio',
+    subtitle: 'How this site is built, tested and documented.',
+    tocLabel: 'Contents',
+    backLink: 'Back to the Tech page',
+  },
+
+  decisions: {
+    section: {
+      number: '01',
+      label: 'Decisions',
+      title: 'Three technical decisions',
+      subtitle: '',
+    },
+    labels: { problem: 'Problem', choice: 'Choice', result: 'Result' },
+    items: [
+      {
+        title: 'Securing a shared design system (CheckMyGuest)',
+        problem: 'Changing one component could alter the display of several applications.',
+        choice: 'A monorepo, Storybook, and Chromatic visual tests in CI.',
+        result: 'Visual and DOM changes are caught before release.',
+      },
+      {
+        title: 'Not rebuilding everything (Jane Énergie)',
+        problem: 'The design system had to match the mockups, with little time to maintain it.',
+        choice:
+          'Build our own components where the design required it and keep MUI for some others.',
+        result: 'Less code and fewer tests to maintain, since MUI already tests its components.',
+      },
+      {
+        title: 'Adding an app without touching the components (this portfolio)',
+        problem: 'Each new app needed a page, two languages and visuals.',
+        choice: 'One typed content file per app, which generates the menu, the page and its URL.',
+        result: 'A missing translation triggers a TypeScript error before release.',
+      },
+    ],
+  },
+
+  qualitySummary: {
+    section: {
+      number: '03',
+      label: 'Quality',
+      title: 'Tests and coverage',
+      subtitle: 'Figures from the last test sync, on {date}.',
+    },
+    unitLabel: 'Unit tests',
+    e2eLabel: 'E2E tests',
+    coverageLabel: 'Average coverage',
   },
 
   // ── Hero ────────────────────────────────────────────────────
   hero: {
-    ctaExperience: 'View my career',
+    ctaApps: 'See my apps',
     ctaContact: 'Contact me',
-    stats: [
-      { value: '3+', label: 'Years of experience' },
-      { value: '4', label: 'Companies' },
-      { value: '925', label: 'TOEIC English' },
-    ],
+    stats: {
+      years: { value: '3+', label: 'Years of experience' },
+      appsLabel: 'Apps created',
+      toeic: { value: '925', label: 'TOEIC English' },
+    },
+    visualCaption: 'Carnet de séance, the app I use every day',
     scrollLabel: 'Scroll',
   },
 
   // ── Portfolio sections ───────────────────────────────────────
   sections: {
-    experience: {
+    apps: {
       number: '01',
+      label: 'Apps',
+      title: 'What I build',
+      subtitle: 'Apps born from real needs, from idea to prototype or daily use.',
+      allLink: 'See all {n} apps',
+    },
+    experience: {
+      number: '02',
       label: 'Experience',
       title: 'My Career',
-      subtitle:
-        'Varied experiences that have allowed me to develop a comprehensive expertise in front-end development.',
+      subtitle: 'Business tools, design systems and teams I have helped work better.',
     },
     skills: {
-      number: '02',
+      number: '04',
       label: 'Skills',
       title: 'My Stack',
-      subtitle: 'The technologies and tools I use daily to build high-quality interfaces.',
+      subtitle: 'The tools I know well and can discuss in depth.',
     },
     projects: {
       number: '03',
       label: 'Projects',
-      title: 'Entrepreneurial Projects',
+      title: 'Entrepreneurial project',
       subtitle: 'Personal initiatives that reflect my passion for product and user experience.',
     },
     education: {
-      number: '04',
+      number: '05',
       label: 'Education',
       title: 'My Studies',
       subtitle: 'A solid academic background that combines theory and practice.',
     },
     profile: {
-      number: '05',
+      number: '06',
       label: 'Profile',
       title: 'About me',
       subtitle: 'Languages I speak and interests that shape my approach to work.',
     },
   },
 
+  experienceTypes: {
+    'full-time': 'Permanent',
+    internship: 'Final-year internship',
+    apprenticeship: 'Apprenticeship',
+    entrepreneur: 'Project',
+  },
+
   // ── Portfolio data ───────────────────────────────────────────
   data: {
-    personalTitle: 'Front-End Developer',
+    personalTitle: 'Product-minded front-end developer',
     personalDescription:
-      'Front-end developer specialised in building scalable, high-performance interfaces (React / Vue), with a strong focus on pixel-perfect design and user experience. Experience in setting up design systems and improving team workflows.',
+      'I imagine, design and build useful apps, with AI as part of my workflow. In companies, I have built design systems and business tools with Vue and React.',
     experiences: [
       {
         id: 'jane-energie',
         title: 'Front-End Developer',
         company: 'Jane Énergie',
-        period: '2025 — 2026',
-        type: 'full-time',
+        period: 'Jul 2025 — Feb 2026',
+        type: 'internship',
         description: [
-          'Defining and implementing the front-end architecture',
-          'Building a design system from scratch',
-          'Setting up a structured Git workflow (CI/CD, branch management)',
-          'Code standardisation improving maintainability and collaboration',
-          'Rolling out best practices across the team',
+          'Overhauled the front end of a SaaS for managing collective solar self-consumption projects (React, TypeScript)',
+          'Built the design system and reorganised the code around atomic design',
+          'Developed the project creation and monitoring flows, with Mapbox maps',
+          'Structured commits and pull requests, and pair-programmed with the team',
         ],
       },
       {
@@ -148,11 +212,11 @@ export const en: Translations = {
         period: '2022 — 2024',
         type: 'full-time',
         description: [
-          'Designing and deploying a scalable design system used by multiple teams',
-          'Setting up visual regression testing (Storybook + Chromatic)',
-          'Developing components following atomic design principles',
-          'Improving code maintainability and cross-team collaboration',
-          'Supervising and mentoring an international team (4 devs)',
+          'Built around 90% of the features of Uman, the in-house CRM for bookings, properties and owners',
+          'Gradually migrated from Vue 2 to Vue 3 / Nuxt and adopted TypeScript',
+          'Created a design system shared by several applications in a monorepo',
+          'Added visual regression tests to the CI pipeline (Storybook, Chromatic)',
+          'Front-end lead, mentoring an international team of 4 developers',
         ],
       },
       {
@@ -162,11 +226,10 @@ export const en: Translations = {
         period: '2020 — 2022',
         type: 'apprenticeship',
         description: [
-          'Back-end development (C#, .NET)',
-          'Deploying applications on the SharePoint platform',
-          'Developing a REST API server',
-          'Code version management (GitLab)',
-          'Designing and developing intranet solutions and applications',
+          'Migrated 3 intranet applications from Silverlight to Vue.js, used by around 3,000 employees',
+          'Developed the .NET API and deployed with IIS and SharePoint',
+          'Designed the interfaces and ran sessions with business teams to clarify their needs',
+          'Supported branch managers, maintained the apps and wrote the documentation',
         ],
       },
       {
@@ -176,9 +239,9 @@ export const en: Translations = {
         period: '2019 — 2020',
         type: 'apprenticeship',
         description: [
-          'Writing Python scripts',
-          'Analysing real-time data',
-          'Setting up connected sensors on the rail network',
+          'Installed and configured connected sensors to monitor train power supply',
+          'Built ThingsBoard dashboards to follow the data in real time',
+          'Wrote Python and JavaScript data collection scripts',
         ],
       },
     ],
@@ -188,13 +251,33 @@ export const en: Translations = {
         degree: 'Digital Engineering Degree',
         school: 'ESIEA Paris',
         period: '2019 — 2022',
-        specialization: 'Software Engineering Major',
+        specialization: 'Software Engineering major · degree awarded in 2026',
       },
       {
         id: 'iut',
         degree: 'DUT Electrical Engineering and Industrial Computing',
         school: 'IUT de Créteil Vitry',
         period: '2017 — 2019',
+      },
+    ],
+    skills: [
+      {
+        id: 'front-end',
+        name: 'Front-end',
+        icon: '⚡',
+        skills: ['Vue', 'Nuxt', 'React', 'Next.js', 'TypeScript'],
+      },
+      {
+        id: 'design-system',
+        name: 'Design system',
+        icon: '✦',
+        skills: ['Storybook', 'Chromatic', 'SCSS', 'Tailwind CSS'],
+      },
+      {
+        id: 'workflow',
+        name: 'Workflow',
+        icon: '◈',
+        skills: ['Git', 'Claude Code', 'Cursor', 'Vitest', 'Playwright'],
       },
     ],
     projects: [
@@ -250,7 +333,7 @@ export const en: Translations = {
   // ── Tech: AI Workflow ────────────────────────────────────────
   aiWorkflow: {
     section: {
-      number: '01',
+      number: '02',
       label: 'AI & Workflow',
       title: 'Augmented productivity',
       subtitle:
@@ -283,7 +366,7 @@ export const en: Translations = {
   // ── Tech: API ────────────────────────────────────────────────
   api: {
     section: {
-      number: '04',
+      number: '05',
       label: 'REST API',
       title: 'API Demo',
       subtitle:
@@ -304,7 +387,7 @@ export const en: Translations = {
   // ── Tech: Architecture ───────────────────────────────────────
   architecture: {
     section: {
-      number: '05',
+      number: '01',
       label: 'Architecture',
       title: 'Atomic Design',
       subtitle:
@@ -339,7 +422,7 @@ export const en: Translations = {
   // ── Tech: Storybook ──────────────────────────────────────────
   storybook: {
     section: {
-      number: '06',
+      number: '02',
       label: 'Storybook',
       title: 'Component library',
       subtitle:
@@ -366,7 +449,7 @@ export const en: Translations = {
   // ── Tech: Tests ──────────────────────────────────────────────
   tests: {
     section: {
-      number: '02',
+      number: '03',
       label: 'Tests & Quality',
       title: 'Test coverage',
       subtitle:
@@ -374,7 +457,9 @@ export const en: Translations = {
     },
     totalLabel: 'tests total',
     filesLabel: 'test files',
-    passingLabel: '% passing',
+    passingLabel: '% of unit tests passing',
+    runnerCountTemplate: '{tests} tests · {files} files',
+    passedLabel: 'passed',
     vitestLabel: 'Vitest + React Testing Library',
     playwrightLabel: 'Playwright E2E',
     ghActionsBtn: 'View GitHub Actions',
@@ -385,6 +470,8 @@ export const en: Translations = {
         'toggle → light mode + class + localStorage',
         'toggle → dark mode, removes class',
         'two consecutive toggles return to initial state',
+        'follows the system while no choice is saved',
+        'ignores the system once a choice is made',
       ],
       [
         'renders an <a> when href is provided',
@@ -402,16 +489,17 @@ export const en: Translations = {
       ],
       ['displays its content', 'applies the chip class'],
       [
-        'displays the watermark number',
+        'displays the watermark number as decoration',
         'displays the label with the number',
         'displays the title in h2',
         'displays the subtitle when provided',
         'does not display subtitle when absent',
       ],
       [
-        'displays badge, title, subtitle and period',
-        'displays all bullet points',
+        'displays title, subtitle and period',
         'displays the badge passed as prop',
+        'displays a different badge',
+        'displays all bullet points',
       ],
       [
         'displays the label and value',
@@ -427,7 +515,7 @@ export const en: Translations = {
         'returns an array of 4 experiences',
         'each experience has a valid id, company and type',
         'GET /api/portfolio/skills — returns 200',
-        'returns 4 categories with id, name and skills[]',
+        'returns 3 categories with id, name and skills[]',
         'GET /api/portfolio/education — returns 200',
         'returns 2 education entries with id and degree',
         'GET /api/portfolio/projects — returns 200',
@@ -442,14 +530,16 @@ export const en: Translations = {
         'toggle switches back to dark mode',
         'theme persists after page reload',
         'localStorage contains the correct theme',
+        'with no saved choice, a light system gives the light theme',
+        'the saved choice wins over the system',
       ],
       [
         'header visible on load',
-        'logo points to #home',
-        'Experiences link → #experience',
-        'click scrolls to the section',
+        'logo points to /',
+        'the Experiences section exists',
+        'scrolling to Experiences brings it into view',
         'email button visible and clickable on contact page',
-        'Contact me CTA → #contact',
+        'header Contact me CTA → /contact/',
       ],
     ],
   },
@@ -457,96 +547,32 @@ export const en: Translations = {
   // ── Tech: TestsDashboard ─────────────────────────────────────
   testsDashboard: {
     section: {
-      number: '03',
+      number: '04',
       label: 'Quality Report',
       title: 'Quality dashboard',
       subtitle:
         'Overall score, CI/CD pipeline and per-component coverage — a complete view of code reliability.',
     },
-    tabs: [
-      { label: 'Overview' },
-      { label: 'Quality score' },
-      { label: 'Pipeline' },
-      { label: 'Coverage' },
-      { label: 'Why?' },
-    ],
-    qualityItems: [
-      {
-        label: 'Coverage',
-        desc: 'Avg. coverage per atomic layer',
-        popover: {
-          title: 'Code coverage',
-          body: 'Statement coverage measured by @vitest/coverage-v8 across 6 atomic layers. Average: 93%.',
-          items: [
-            'App 93% · Atoms 100% · Molecules 95%',
-            'Hooks 86% · API 100% · Organisms 84%',
-            'E2E and Organism benchmarks still to complete',
-          ],
-        },
-      },
-      {
-        label: 'Accessibility',
-        desc: 'WCAG 2A/2AA score via axe-core',
-        popover: {
-          title: 'Accessibility score',
-          body: '0 critical or serious violations on the 4 pages, in dark and light themes, compliant with WCAG 2.1 Level AA.',
-          items: [
-            '9 unit tests via axe-core',
-            'E2E tests on the 4 pages and the 5 dashboard tabs',
-            'Alt texts + ARIA roles verified',
-          ],
-        },
-      },
-      {
-        label: 'Performance',
-        desc: 'LCP, CLS, TTFB within targets',
-        popover: {
-          title: 'Web Vitals',
-          body: 'Core Web Vitals measured via PerformanceObserver in Playwright on the home page locally.',
-          items: [
-            'LCP < 2.5s ✓ · CLS < 0.1 ✓',
-            'TTFB < 500ms ✓ · API < 200ms ✓',
-            'FCP not measured → 12pts missing',
-          ],
-        },
-      },
-      {
-        label: 'Density',
-        desc: 'Tests per exposed component',
-        popover: {
-          title: 'Test density',
-          body: 'Ratio between the total number of tests and the public components exposed in the application.',
-          items: [
-            '~10 tests / component on average',
-            '6 different test types',
-            'E2E Organisms + benchmarks to complete',
-          ],
-        },
-      },
-    ],
+    tabs: [{ label: 'Overview' }, { label: 'Pipeline' }, { label: 'Coverage' }, { label: 'Why?' }],
     globalStats: [
-      { label: 'Tests', sub: '6 types · 0 skip' },
-      { label: 'Failures', sub: 'Green pipeline' },
-      { label: 'Quality score', sub: '4-axis average' },
+      { label: 'Tests', sub: '{types} types · {skipped} skipped' },
+      { label: 'Failures', sub: 'Unit tests, last sync' },
       { label: 'Avg. cov.', sub: 'Average 6 layers' },
     ],
-    qualityAxesLabel: 'Quality axes',
-    globalGradeLabel: 'Overall grade · average of 4 axes',
     pipelineCiLabel: 'CI/CD Pipeline',
-    pipelineGreenBadge: '6/6 green',
-    pipelineSummaryTemplate: '{tests} tests · {total} total',
-    pipelineTimestamp: 'main · 2h ago',
+    ciLinkLabel: 'See the CI',
+    stagePassedLabel: 'Passed at the last sync',
+    pipelineSummaryTemplate: '{tests} tests',
+    syncedTemplate: 'Last sync: {date}',
     coverageAtomicLabel: 'Coverage by atomic layer',
     coverageWeakPrefix: 'Weak point:',
-    pipelineStatsLabels: ['Total duration', 'Tests run', 'Status'],
-    pipelineGanttLabel: 'CI time breakdown',
-    pipelineSlowestTemplate: 'is the slowest step',
+    pipelineStatsLabels: ['Stages', 'Tests', 'Status'],
     pipelineDetails: [
       'TypeScript strict + ESLint — 0 errors',
-      '46 files · 246 tests · App · Atoms · Molecules · Organisms · Hooks · Service · Lib',
-      '5 REST routes · mocked data',
+      '{files} Vitest files in total · App · Atoms · Molecules · Organisms · Hooks · Service · Lib',
+      '5 REST routes · {api} tests · mocked data',
       'axe-core + Playwright · dark & light mode · WCAG 2A + 2AA',
-      'Playwright · 4 pages · navigation + content',
+      'Playwright · navigation + page content',
       'LCP < 2.5s · CLS < 0.1 · TTFB < 500ms',
     ],
     coverageLayerLabel: 'By atomic layer',
@@ -558,38 +584,19 @@ export const en: Translations = {
     covColLabel: 'Cov.',
     missingLabel: 'missing',
     coverageGapNotes: [
-      'Unit tests covered (245 tests). E2E and benchmarks to complete for full coverage.',
+      'Unit tests covered ({unit} tests in total). E2E and benchmarks to complete for full coverage.',
       'Only covered by accessibility tests. 2-3 unit tests would be sufficient.',
       'E2E and benchmark missing. Frequently used component.',
       'Hook with no direct rendering — A11y not applicable, Bench optional.',
     ],
     priorityMeta: { high: 'Critical', medium: 'Moderate', low: 'Low' },
-    improvementsLabel: 'Improvement areas',
-    improvementItems: [
-      {
-        action: 'E2E & Bench tests for Organisms',
-        detail:
-          '15 Organisms covered with unit tests. E2E and benchmarks missing to complete density.',
-      },
-      {
-        action: 'Measure FCP & TTI',
-        detail: 'First Contentful Paint and Time to Interactive not yet measured.',
-      },
-      {
-        action: 'Keyboard navigation tests',
-        detail: 'Focus trap, tab order and keyboard shortcuts to validate.',
-      },
-    ],
-    priorityLabels: { high: 'High priority', medium: 'Medium priority', low: 'Low impact' },
-    scoreCalcNote:
-      'Score calculated as the average of 4 axes. Each point gained on coverage or density has the strongest impact on the overall score.',
     whyAnglesLabel: '6 test angles',
     whyReasonItems: [
       {
         title: 'Deploy without fear',
         statSuffix: 'regression',
         statLabel: 'undetected in production',
-        body: 'A green pipeline = deployable code. No more manual checks before every release: if the 246 unit tests pass, we ship.',
+        body: 'A green pipeline = deployable code. No more manual checks before every release: if the {unit} unit tests pass, we ship.',
       },
       {
         title: 'Fix early',
@@ -616,7 +623,7 @@ export const en: Translations = {
         points: [
           'Validate each component in isolation — catch regressions without opening a browser',
           'Document expected behaviour: tests are the living spec for the component',
-          'Test hooks and services without a DOM — feedback in 9s, not 60s',
+          'Test hooks and services without a DOM — fast feedback, no browser needed',
         ],
       },
       {
@@ -654,9 +661,9 @@ export const en: Translations = {
       {
         tool: 'Vitest bench',
         points: [
-          'Detect in 3s if a component became much slower to render — before the PR merges',
+          'Detect if a component became much slower to render — before the PR merges',
           'Compare variants objectively: reproducible numbers, not subjective impression',
-          'Badge, Button, Tag, SectionTitle, TimelineCard — all confirmed < 1ms to render',
+          'Badge, Button, Tag, SectionTitle, TimelineCard: render time measured by benchmark',
         ],
       },
     ],
