@@ -9,3 +9,6 @@ export { TestsDashboardSection } from './TestsDashboardSection';
 export { ArchitectureSection } from './ArchitectureSection';
 export { StorybookSection } from './StorybookSection';
 export { TechPageIntro } from './TechPageIntro';
+export { BehindPageIntro } from './BehindPageIntro';
+export { TechDecisionsSection } from './TechDecisionsSection';
+export { QualitySummarySection } from './QualitySummarySection';

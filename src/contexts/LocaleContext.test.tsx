@@ -49,6 +49,17 @@ describe('LocaleProvider', () => {
     await waitFor(() => expect(document.title).toBe(en.meta.homeTitle));
   });
 
+  it('traduit aussi le titre de la page des coulisses', async () => {
+    document.title = fr.meta.behindTitle;
+    render(
+      <LocaleProvider>
+        <Toggle />
+      </LocaleProvider>
+    );
+    fireEvent.click(screen.getByRole('button'));
+    await waitFor(() => expect(document.title).toBe(en.meta.behindTitle));
+  });
+
   it('ne touche pas aux titres qui ne dépendent pas de la langue', async () => {
     document.title = 'Tech — Kévin Nguyen';
     render(

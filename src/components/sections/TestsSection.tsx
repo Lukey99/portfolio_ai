@@ -6,7 +6,7 @@ import { useReveal } from '@/hooks/useReveal';
 import { SectionTitle } from '@/components/molecules';
 import { useLocale } from '@/contexts/LocaleContext';
 import { VIOLET, CYAN, V_MID, GREEN, va, accentText } from '@/lib/colors';
-import { TEST_STATS, TOTAL_ALL } from '@/lib/generated/test-stats';
+import { TEST_STATS, TOTAL_ALL, PLAYWRIGHT_TOTAL } from '@/lib/generated/test-stats';
 
 // ─── Static data ─────────────────────────────────────────────────────────────
 
@@ -84,7 +84,6 @@ const E2E_SUITES_STATIC = [
 
 // Every figure comes from `npm run sync-tests`
 const UNIT_FILES = TEST_STATS.unit.files;
-const PLAYWRIGHT_TOTAL = Object.values(TEST_STATS.playwright).reduce((s, n) => s + n, 0);
 const PLAYWRIGHT_FILES = Object.values(TEST_STATS.playwright).filter(n => n > 0).length;
 const UNIT_PASS_PCT =
   TEST_STATS.unit.total > 0

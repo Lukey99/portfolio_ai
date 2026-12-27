@@ -12,6 +12,7 @@ export const fr: Translations = {
   // ── Header ──────────────────────────────────────────────────
   meta: {
     homeTitle: 'Kévin Nguyen — Développeur front-end orienté produit',
+    behindTitle: 'Les coulisses du portfolio — Kévin Nguyen',
   },
   header: {
     navPortfolio: 'Portfolio',
@@ -66,7 +67,65 @@ export const fr: Translations = {
   // ── Tech page intro ─────────────────────────────────────────
   techPage: {
     eyebrow: 'Stack & Méthodologie',
-    subtitle: 'IA & Workflow · Tests · Architecture · Storybook',
+    subtitle: 'Décisions · IA et workflow · Qualité',
+    callout: {
+      title: 'Envie de creuser ?',
+      text: 'Architecture, composants, tests et API : tout le détail technique de ce site.',
+      link: 'Voir les coulisses',
+    },
+  },
+
+  behindPage: {
+    title: 'Les coulisses du portfolio',
+    subtitle: 'Comment ce site est construit, testé et documenté.',
+    tocLabel: 'Sommaire',
+    backLink: 'Retour à la page Tech',
+  },
+
+  decisions: {
+    section: {
+      number: '01',
+      label: 'Décisions',
+      title: 'Trois décisions techniques',
+      subtitle: '',
+    },
+    labels: { problem: 'Problème', choice: 'Choix', result: 'Résultat' },
+    items: [
+      {
+        title: 'Sécuriser un design system partagé (CheckMyGuest)',
+        problem:
+          "Une modification d'un composant pouvait changer l'affichage de plusieurs applications.",
+        choice: 'Un monorepo, Storybook, et des tests visuels Chromatic dans la CI.',
+        result: 'Les changements visuels et de DOM sont détectés avant la mise en ligne.',
+      },
+      {
+        title: 'Ne pas tout recoder (Jane Énergie)',
+        problem:
+          'Le design system devait suivre les maquettes, avec peu de temps pour le maintenir.',
+        choice:
+          "Créer nos composants quand le design l'exigeait et garder MUI pour certains autres.",
+        result: 'Moins de code et de tests à maintenir, car MUI teste déjà ses composants.',
+      },
+      {
+        title: 'Ajouter une appli sans toucher aux composants (ce portfolio)',
+        problem: 'Chaque nouvelle appli demandait une page, deux langues et des visuels.',
+        choice:
+          'Un fichier de contenu typé par appli, qui génère le menu, la fiche et son adresse.',
+        result: 'Une traduction oubliée provoque une erreur TypeScript avant la mise en ligne.',
+      },
+    ],
+  },
+
+  qualitySummary: {
+    section: {
+      number: '03',
+      label: 'Qualité',
+      title: 'Tests et couverture',
+      subtitle: 'Chiffres de la dernière synchronisation des tests, le {date}.',
+    },
+    unitLabel: 'Tests unitaires',
+    e2eLabel: 'Tests E2E',
+    coverageLabel: 'Couverture moyenne',
   },
 
   // ── Hero ────────────────────────────────────────────────────
@@ -279,7 +338,7 @@ export const fr: Translations = {
   // ── Tech: AI Workflow ────────────────────────────────────────
   aiWorkflow: {
     section: {
-      number: '01',
+      number: '02',
       label: 'IA & Workflow',
       title: 'Productivité augmentée',
       subtitle:
@@ -312,7 +371,7 @@ export const fr: Translations = {
   // ── Tech: API ────────────────────────────────────────────────
   api: {
     section: {
-      number: '04',
+      number: '05',
       label: 'API REST',
       title: 'Démo API',
       subtitle:
@@ -333,7 +392,7 @@ export const fr: Translations = {
   // ── Tech: Architecture ───────────────────────────────────────
   architecture: {
     section: {
-      number: '05',
+      number: '01',
       label: 'Architecture',
       title: 'Design atomique',
       subtitle:
@@ -376,7 +435,7 @@ export const fr: Translations = {
   // ── Tech: Storybook ──────────────────────────────────────────
   storybook: {
     section: {
-      number: '06',
+      number: '02',
       label: 'Storybook',
       title: 'Bibliothèque de composants',
       subtitle:
@@ -403,7 +462,7 @@ export const fr: Translations = {
   // ── Tech: Tests ──────────────────────────────────────────────
   tests: {
     section: {
-      number: '02',
+      number: '03',
       label: 'Tests & Qualité',
       title: 'Couverture de tests',
       subtitle:
@@ -501,7 +560,7 @@ export const fr: Translations = {
   // ── Tech: TestsDashboard ─────────────────────────────────────
   testsDashboard: {
     section: {
-      number: '03',
+      number: '04',
       label: 'Quality Report',
       title: 'Dashboard qualité',
       subtitle:
@@ -531,7 +590,7 @@ export const fr: Translations = {
       '{files} fichiers Vitest au total · App · Atoms · Molecules · Organisms · Hooks · Service · Lib',
       '5 routes REST · {api} tests · données mockées',
       'axe-core + Playwright · dark & light mode · WCAG 2A + 2AA',
-      'Playwright · 4 pages · navigation + contenu',
+      'Playwright · navigation + contenu des pages',
       'LCP < 2.5s · CLS < 0.1 · TTFB < 500ms',
     ],
     coverageLayerLabel: 'Par couche atomique',

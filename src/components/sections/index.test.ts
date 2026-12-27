@@ -17,6 +17,9 @@ import {
   ArchitectureSection,
   StorybookSection,
   TechPageIntro,
+  BehindPageIntro,
+  TechDecisionsSection,
+  QualitySummarySection,
 } from './index';
 
 describe('sections/index barrel', () => {
@@ -49,5 +52,10 @@ describe('sections/index barrel', () => {
   });
   it('re-exporte TechPageIntro', () => {
     expect(TechPageIntro).toBeDefined();
+  });
+  it('re-exporte les sections des pages Tech', () => {
+    expect(BehindPageIntro).toBeDefined();
+    expect(TechDecisionsSection).toBeDefined();
+    expect(QualitySummarySection).toBeDefined();
   });
 });

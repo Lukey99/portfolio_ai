@@ -909,6 +909,144 @@ $gradient: linear-gradient(135deg, $violet 0%, $cyan 100%);
     max-width: 480px;
     margin: 1rem auto 0;
   }
+
+  // Link back to /tech/, above the title of /tech/coulisses/
+  &__back {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-bottom: 0.75rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--violet-mid);
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+// Contents of /tech/coulisses/
+.page-toc {
+  position: relative;
+  margin-top: 1.75rem;
+
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 0 1rem;
+    border-radius: 999px;
+    border: 1px solid rgba(var(--overlay-rgb), 0.14);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--fg-muted);
+    text-decoration: none;
+    transition:
+      color 0.2s,
+      border-color 0.2s;
+
+    &:hover {
+      color: var(--fg);
+      border-color: rgba(139, 92, 246, 0.45);
+    }
+  }
+}
+
+// ═══════════════════════════════════════════════════════════
+// Tech: three decisions and quality summary
+// ═══════════════════════════════════════════════════════════
+
+.decisions {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+
+  @media (min-width: 900px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.decision {
+  padding: 1.5rem;
+
+  &__title {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    color: var(--fg);
+    line-height: 1.35;
+    margin-bottom: 1.1rem;
+  }
+
+  &__steps {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    margin: 0;
+
+    dt {
+      font-size: var(--text-xs);
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--violet-mid);
+      margin-bottom: 0.25rem;
+    }
+
+    dd {
+      margin: 0;
+      font-size: var(--text-sm);
+      color: var(--fg-muted);
+      line-height: 1.6;
+    }
+  }
+}
+
+.quality-summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  margin: 0;
+
+  @media (min-width: 640px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  &__item {
+    display: flex;
+    flex-direction: column-reverse;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 1.5rem 1rem;
+    text-align: center;
+  }
+
+  &__value {
+    margin: 0;
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+
+  &__callout {
+    margin-top: 2.5rem;
+  }
 }
 
 // ═══════════════════════════════════════════════════════════

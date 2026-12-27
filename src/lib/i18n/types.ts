@@ -21,8 +21,10 @@ export interface Translations {
 
   // ── Header ──────────────────────────────────────────────────
   meta: {
-    /** Document title of the home page (the other pages' titles are language-neutral) */
+    /** Document title of the home page */
     homeTitle: string;
+    /** Document title of /tech/coulisses/ (the other pages' titles are language-neutral) */
+    behindTitle: string;
   };
   header: {
     navPortfolio: string;
@@ -66,6 +68,32 @@ export interface Translations {
   techPage: {
     eyebrow: string;
     subtitle: string;
+    /** Card at the bottom of /tech/, towards /tech/coulisses/ */
+    callout: { title: string; text: string; link: string };
+  };
+
+  // ── /tech/coulisses/ ────────────────────────────────────────
+  behindPage: {
+    title: string;
+    subtitle: string;
+    tocLabel: string;
+    backLink: string;
+  };
+
+  // ── Tech: three decisions ───────────────────────────────────
+  decisions: {
+    section: SectionTitleData;
+    labels: { problem: string; choice: string; result: string };
+    items: { title: string; problem: string; choice: string; result: string }[];
+  };
+
+  // ── Tech: quality summary ───────────────────────────────────
+  qualitySummary: {
+    /** subtitle holds {date}, the date of the last `npm run sync-tests` */
+    section: SectionTitleData;
+    unitLabel: string;
+    e2eLabel: string;
+    coverageLabel: string;
   };
 
   // ── Hero ────────────────────────────────────────────────────

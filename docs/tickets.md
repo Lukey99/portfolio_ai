@@ -29,7 +29,7 @@ Ordre de commit = ordre des tickets : chaque commit compile et passe les tests s
 | PF-22 | Montrer les applis avant le parcours              | feat  | P1       | ✅ Fait            |
 | PF-23 | Des expériences qui montrent un impact            | feat  | P1       | ✅ Fait            |
 | PF-24 | Réduire les compétences                           | feat  | P1       | ✅ Fait            |
-| PF-25 | Séparer l'essentiel et les coulisses techniques   | feat  | P1       | À faire            |
+| PF-25 | Séparer l'essentiel et les coulisses techniques   | feat  | P1       | ✅ Fait            |
 | PF-26 | Essayer le Carnet de séance (démo)                | feat  | P2       | En attente         |
 
 ---
@@ -228,9 +228,13 @@ Nouvelles descriptions des quatre expériences et nouveau sous-titre de section.
 
 Trois groupes et 14 compétences : Front-end (Vue, Nuxt, React, Next.js, TypeScript), Design system (Storybook, Chromatic, SCSS, Tailwind CSS), Méthode / Workflow (Git, Claude Code, Cursor, Vitest, Playwright). Vitest et Playwright ajoutés à la liste du brief, validés. Les noms de groupes sont traduits ; l'API sert les mêmes données.
 
-### PF-25 — Séparer l'essentiel et les coulisses techniques
+### PF-25 — Séparer l'essentiel et les coulisses techniques ✅
 
-`/tech/` : trois décisions, IA et workflow, résumé qualité, carte vers les coulisses. `/tech/coulisses/` : architecture, composants, tests, dashboard, API.
+- `/tech/` : trois décisions techniques, IA et workflow, résumé qualité (tests unitaires, E2E, couverture moyenne, lus dans `test-stats.ts`), carte vers les coulisses.
+- `/tech/coulisses/` : sommaire, lien de retour, architecture, bibliothèque de composants, tests, dashboard qualité, démo d'API. Métadonnées via `pageMetadata` ; le titre du document est traduit à la bascule FR/EN.
+- « Tech » reste actif dans le menu sur les deux pages.
+- Démos d'`ArchitectureSection` et de `StorybookSection` : vraies données (CheckMyGuest, Crédit Agricole Assurances, ESIEA, Aerin Studio) à la place d'Acme Corp, StartupXYZ et l'IUT de Bordeaux.
+- E2E : dashboard testé sur `/tech/coulisses/`, nouvelle page ajoutée aux tests d'accessibilité, de contraste, de débordement à 320 px et à l'audit.
 
 ### PF-26 — Essayer le Carnet de séance
 

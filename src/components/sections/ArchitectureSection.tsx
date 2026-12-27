@@ -89,6 +89,23 @@ const STATS_N = LAYERS_STATIC.filter(l => l.level !== 'Templates').map(l =>
 
 // ── Sub-components ────────────────────────────────────────────
 
+/**
+ * The demo shows a real experience (CheckMyGuest), in the page language:
+ * a recruiter could otherwise take made-up data for mine.
+ */
+function useDemoExperience() {
+  const { t } = useLocale();
+  const exp = t.data.experiences.find(e => e.id === 'checkmyguest')!;
+  return {
+    badge: t.experienceTypes[exp.type],
+    period: exp.period,
+    company: exp.company,
+    title: exp.title,
+    // The design system and visual tests lines: short enough for the demo
+    items: [exp.description[2], exp.description[3]],
+  };
+}
+
 function LayerRow({
   layer,
   index,
@@ -323,6 +340,7 @@ function ExperienceSkeletonCard() {
 }
 
 function MiniExperienceCard() {
+  const exp = useDemoExperience();
   return (
     <div className="glass-card" style={{ padding: '0.75rem 0.9rem', position: 'relative' }}>
       <div className="gradient-top-border" />
@@ -346,26 +364,27 @@ function MiniExperienceCard() {
             color: accentText(V_MID),
           }}
         >
-          CDI
+          {exp.badge}
         </span>
         <span className="text-mono text-faint" style={{ fontSize: 'var(--text-2xs)' }}>
-          2023 — Ajd
+          {exp.period}
         </span>
       </div>
       <p
         className="gradient-text"
         style={{ fontSize: '0.82rem', fontWeight: 800, marginBottom: '0.12rem' }}
       >
-        Acme Corp
+        {exp.company}
       </p>
       <p style={{ fontSize: 'var(--text-2xs)', color: 'var(--fg-muted)', fontWeight: 500 }}>
-        Développeur Front-End Sr
+        {exp.title}
       </p>
     </div>
   );
 }
 
 function DemoExperienceCard() {
+  const exp = useDemoExperience();
   return (
     <div className="glass-card" style={{ padding: '1.75rem 2rem', position: 'relative' }}>
       <div className="gradient-top-border" />
@@ -390,10 +409,10 @@ function DemoExperienceCard() {
             color: accentText(V_MID),
           }}
         >
-          CDI
+          {exp.badge}
         </span>
         <p className="text-mono text-faint" style={{ fontSize: '0.75rem' }}>
-          Jan. 2023 — Aujourd'hui
+          {exp.period}
         </p>
       </div>
       <h3
@@ -405,7 +424,7 @@ function DemoExperienceCard() {
           marginBottom: '0.2rem',
         }}
       >
-        Acme Corp
+        {exp.company}
       </h3>
       <p
         style={{
@@ -415,7 +434,7 @@ function DemoExperienceCard() {
           marginBottom: '1.1rem',
         }}
       >
-        Développeur Front-End Senior
+        {exp.title}
       </p>
       <div className="divider" style={{ marginBottom: '1.1rem' }} />
       <div
@@ -439,7 +458,7 @@ function DemoExperienceCard() {
             flexShrink: 0,
           }}
         />
-        Mise en place d'un design system React partagé entre 4 équipes.
+        {exp.items[0]}
       </div>
       <div
         style={{
@@ -461,7 +480,7 @@ function DemoExperienceCard() {
             flexShrink: 0,
           }}
         />
-        Refonte de l'interface admin (−40% temps de chargement).
+        {exp.items[1]}
       </div>
     </div>
   );
@@ -684,6 +703,7 @@ function SectionView() {
 }
 
 function AtomBreakdownView() {
+  const exp = useDemoExperience();
   const atoms = [
     {
       label: 'Atom · Badge',
@@ -701,7 +721,7 @@ function AtomBreakdownView() {
             color: accentText(V_MID),
           }}
         >
-          CDI
+          {exp.badge}
         </span>
       ),
     },
@@ -713,7 +733,7 @@ function AtomBreakdownView() {
           className="gradient-text"
           style={{ fontSize: '1.1rem', fontWeight: 800, letterSpacing: '-0.02em' }}
         >
-          Acme Corp
+          {exp.company}
         </span>
       ),
     },
@@ -722,7 +742,7 @@ function AtomBreakdownView() {
       delay: 0.14,
       content: (
         <p style={{ fontSize: '0.72rem', color: 'rgba(var(--fg-rgb), 0.65)', fontWeight: 600 }}>
-          Développeur Front-End Senior
+          {exp.title}
         </p>
       ),
     },
@@ -731,7 +751,7 @@ function AtomBreakdownView() {
       delay: 0.21,
       content: (
         <p className="text-mono text-faint" style={{ fontSize: 'var(--text-2xs)' }}>
-          Jan. 2023 — Aujourd'hui
+          {exp.period}
         </p>
       ),
     },
@@ -740,7 +760,7 @@ function AtomBreakdownView() {
       delay: 0.28,
       content: (
         <p style={{ fontSize: '0.7rem', color: 'var(--fg-subtle)', lineHeight: 1.5 }}>
-          Design system React partagé entre 4 équipes.
+          {exp.items[0]}
         </p>
       ),
     },
@@ -1122,7 +1142,12 @@ export function ArchitectureSection() {
   );
 
   return (
-    <section ref={ref} className="section" style={{ position: 'relative', overflow: 'hidden' }}>
+    <section
+      id="architecture"
+      ref={ref}
+      className="section"
+      style={{ position: 'relative', overflow: 'hidden' }}
+    >
       <div className="section-glow section-glow--arch" />
 
       <div className="container--wide" style={{ position: 'relative' }}>

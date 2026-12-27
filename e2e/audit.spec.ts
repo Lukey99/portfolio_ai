@@ -55,6 +55,35 @@ test('desktop — tech', async ({ page }) => {
   expect(errs, `JS errors: ${errs.join(' | ')}`).toHaveLength(0);
 });
 
+test('desktop — coulisses', async ({ page }) => {
+  const errs = collectJsErrors(page);
+  await page.goto('/tech/coulisses/');
+  await page.waitForLoadState('networkidle');
+  await page.waitForTimeout(1200);
+  await page.screenshot({ path: `${SC}/audit-desktop-coulisses.png`, fullPage: true });
+  const text = await page.locator('body').innerText();
+  const hits = PLACEHOLDERS.filter(p =>
+    p === 'NaN' ? text.includes('NaN') : text.toLowerCase().includes(p.toLowerCase())
+  );
+  expect(hits, `Placeholder text found: ${hits.join(', ')}`).toHaveLength(0);
+  expect(errs, `JS errors: ${errs.join(' | ')}`).toHaveLength(0);
+});
+
+test('tech — la carte mène aux coulisses, et le sommaire et le retour fonctionnent', async ({ page }) => {
+  await page.goto('/tech/');
+  await page.waitForLoadState('networkidle');
+  await page.getByRole('link', { name: 'Voir les coulisses' }).click();
+  await page.waitForURL('**/tech/coulisses/', { timeout: 8000 });
+  await expect(page.locator('header a[aria-current="page"]').first()).toHaveText('Tech');
+  const toc = page.getByRole('navigation', { name: 'Sommaire' });
+  for (const href of ['#architecture', '#storybook', '#tests', '#tests-dashboard', '#api']) {
+    await expect(page.locator(href)).toBeAttached();
+    await expect(toc.locator(`a[href="${href}"]`)).toBeVisible();
+  }
+  await page.getByRole('link', { name: /Retour à la page Tech/ }).click();
+  await page.waitForURL(/\/tech\/$/, { timeout: 8000 });
+});
+
 test('desktop — contact', async ({ page }) => {
   const errs = collectJsErrors(page);
   await page.goto('/contact/');

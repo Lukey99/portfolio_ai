@@ -190,6 +190,7 @@ export const API_COUNT   = TEST_STATS.unit.byFile['api.test.ts'];
 export const E2E_TOTAL   = TEST_STATS.playwright.navigation + TEST_STATS.playwright.theme + TEST_STATS.playwright.audit + TEST_STATS.playwright.apps;
 export const PERF_TOTAL  = TEST_STATS.playwright.performance;
 export const BENCH_TOTAL = TEST_STATS.bench.total;
+export const PLAYWRIGHT_TOTAL = Object.values(TEST_STATS.playwright).reduce((s, n) => s + n, 0);
 export const TOTAL_ALL   = ${totalAll};
 
 export const COVERAGE_BY_LAYER = ${JSON.stringify(coverageByLayer, null, 2)} as const;

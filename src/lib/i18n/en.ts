@@ -12,6 +12,7 @@ export const en: Translations = {
   // ── Header ──────────────────────────────────────────────────
   meta: {
     homeTitle: 'Kévin Nguyen — Product-minded front-end developer',
+    behindTitle: 'Behind the portfolio — Kévin Nguyen',
   },
   header: {
     navPortfolio: 'Portfolio',
@@ -66,7 +67,62 @@ export const en: Translations = {
   // ── Tech page intro ─────────────────────────────────────────
   techPage: {
     eyebrow: 'Stack & Methodology',
-    subtitle: 'AI & Workflow · Tests · Architecture · Storybook',
+    subtitle: 'Decisions · AI and workflow · Quality',
+    callout: {
+      title: 'Want to dig deeper?',
+      text: 'Architecture, components, tests and API: the full technical detail of this site.',
+      link: 'Go behind the scenes',
+    },
+  },
+
+  behindPage: {
+    title: 'Behind the portfolio',
+    subtitle: 'How this site is built, tested and documented.',
+    tocLabel: 'Contents',
+    backLink: 'Back to the Tech page',
+  },
+
+  decisions: {
+    section: {
+      number: '01',
+      label: 'Decisions',
+      title: 'Three technical decisions',
+      subtitle: '',
+    },
+    labels: { problem: 'Problem', choice: 'Choice', result: 'Result' },
+    items: [
+      {
+        title: 'Securing a shared design system (CheckMyGuest)',
+        problem: 'Changing one component could alter the display of several applications.',
+        choice: 'A monorepo, Storybook, and Chromatic visual tests in CI.',
+        result: 'Visual and DOM changes are caught before release.',
+      },
+      {
+        title: 'Not rebuilding everything (Jane Énergie)',
+        problem: 'The design system had to match the mockups, with little time to maintain it.',
+        choice:
+          'Build our own components where the design required it and keep MUI for some others.',
+        result: 'Less code and fewer tests to maintain, since MUI already tests its components.',
+      },
+      {
+        title: 'Adding an app without touching the components (this portfolio)',
+        problem: 'Each new app needed a page, two languages and visuals.',
+        choice: 'One typed content file per app, which generates the menu, the page and its URL.',
+        result: 'A missing translation triggers a TypeScript error before release.',
+      },
+    ],
+  },
+
+  qualitySummary: {
+    section: {
+      number: '03',
+      label: 'Quality',
+      title: 'Tests and coverage',
+      subtitle: 'Figures from the last test sync, on {date}.',
+    },
+    unitLabel: 'Unit tests',
+    e2eLabel: 'E2E tests',
+    coverageLabel: 'Average coverage',
   },
 
   // ── Hero ────────────────────────────────────────────────────
@@ -277,7 +333,7 @@ export const en: Translations = {
   // ── Tech: AI Workflow ────────────────────────────────────────
   aiWorkflow: {
     section: {
-      number: '01',
+      number: '02',
       label: 'AI & Workflow',
       title: 'Augmented productivity',
       subtitle:
@@ -310,7 +366,7 @@ export const en: Translations = {
   // ── Tech: API ────────────────────────────────────────────────
   api: {
     section: {
-      number: '04',
+      number: '05',
       label: 'REST API',
       title: 'API Demo',
       subtitle:
@@ -331,7 +387,7 @@ export const en: Translations = {
   // ── Tech: Architecture ───────────────────────────────────────
   architecture: {
     section: {
-      number: '05',
+      number: '01',
       label: 'Architecture',
       title: 'Atomic Design',
       subtitle:
@@ -366,7 +422,7 @@ export const en: Translations = {
   // ── Tech: Storybook ──────────────────────────────────────────
   storybook: {
     section: {
-      number: '06',
+      number: '02',
       label: 'Storybook',
       title: 'Component library',
       subtitle:
@@ -393,7 +449,7 @@ export const en: Translations = {
   // ── Tech: Tests ──────────────────────────────────────────────
   tests: {
     section: {
-      number: '02',
+      number: '03',
       label: 'Tests & Quality',
       title: 'Test coverage',
       subtitle:
@@ -491,7 +547,7 @@ export const en: Translations = {
   // ── Tech: TestsDashboard ─────────────────────────────────────
   testsDashboard: {
     section: {
-      number: '03',
+      number: '04',
       label: 'Quality Report',
       title: 'Quality dashboard',
       subtitle:
@@ -516,7 +572,7 @@ export const en: Translations = {
       '{files} Vitest files in total · App · Atoms · Molecules · Organisms · Hooks · Service · Lib',
       '5 REST routes · {api} tests · mocked data',
       'axe-core + Playwright · dark & light mode · WCAG 2A + 2AA',
-      'Playwright · 4 pages · navigation + content',
+      'Playwright · navigation + page content',
       'LCP < 2.5s · CLS < 0.1 · TTFB < 500ms',
     ],
     coverageLayerLabel: 'By atomic layer',

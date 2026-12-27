@@ -1,76 +1,33 @@
-import type React from 'react';
-import dynamic from 'next/dynamic';
 import { pageMetadata } from '@/lib/metadata';
 import {
   AIWorkflowSection,
-  TestsSection,
-  ApiSection,
-  StorybookSection,
+  QualitySummarySection,
+  TechDecisionsSection,
   TechPageIntro,
 } from '@/components/sections';
-
-const TestsDashboardSection = dynamic(
-  () =>
-    import('@/components/sections/TestsDashboardSection').then(m => ({
-      default: m.TestsDashboardSection,
-    })),
-  { loading: () => <div style={{ minHeight: '400px' }} /> }
-);
-
-const ArchitectureSection = dynamic(
-  () =>
-    import('@/components/sections/ArchitectureSection').then(m => ({
-      default: m.ArchitectureSection,
-    })),
-  { loading: () => <div style={{ minHeight: '200px' }} /> }
-);
+import { TechDivider, TECH_TINT } from '@/components/templates/TechDivider';
 
 export const metadata = pageMetadata({
   title: 'Tech — Kévin Nguyen',
   description:
-    'Stack technique, workflow IA, tests automatisés, API REST, architecture atomique et Storybook.',
+    'Trois décisions techniques, le workflow avec l’IA et la qualité du code en chiffres : tests unitaires, E2E et couverture.',
   path: '/tech/',
 });
 
-const Divider = () => (
-  <div style={{ padding: '0 1.5rem' }}>
-    <div
-      style={{
-        height: '1px',
-        background:
-          'linear-gradient(90deg, transparent, rgba(var(--overlay-rgb), 0.18), transparent)',
-        maxWidth: '72rem',
-        margin: '0 auto',
-      }}
-    />
-  </div>
-);
-
-const TINT: React.CSSProperties = { backgroundColor: 'rgba(255,255,255,0.018)' };
-
+/** The essentials, readable in a minute. The detail is on /tech/coulisses/. */
 export default function TechPage() {
   return (
     <div style={{ backgroundColor: 'var(--bg)', minHeight: '100vh' }}>
       <TechPageIntro />
 
-      <Divider />
-      <div style={TINT}>
+      <TechDivider />
+      <TechDecisionsSection />
+      <TechDivider />
+      <div style={TECH_TINT}>
         <AIWorkflowSection />
       </div>
-      <Divider />
-      <TestsSection />
-      <Divider />
-      <div style={TINT}>
-        <TestsDashboardSection />
-      </div>
-      <Divider />
-      <ApiSection />
-      <Divider />
-      <div style={TINT}>
-        <ArchitectureSection />
-      </div>
-      <Divider />
-      <StorybookSection />
+      <TechDivider />
+      <QualitySummarySection />
     </div>
   );
 }
