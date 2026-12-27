@@ -18,6 +18,8 @@ interface CardListProps<T extends { id: string }> {
   renderItem: (item: T, index: number) => React.ReactNode;
   maxWidth?: string;
   gap?: string;
+  /** Shown after the last item */
+  footer?: React.ReactNode;
 }
 
 export function CardList<T extends { id: string }>({
@@ -27,6 +29,7 @@ export function CardList<T extends { id: string }>({
   renderItem,
   maxWidth = '64rem',
   gap = '2rem',
+  footer,
 }: CardListProps<T>) {
   const ref = useReveal();
 
@@ -38,6 +41,7 @@ export function CardList<T extends { id: string }>({
           {items.map((item, i) => (
             <Fragment key={item.id}>{renderItem(item, i)}</Fragment>
           ))}
+          {footer}
         </div>
       </div>
     </section>
