@@ -35,10 +35,25 @@ test.describe('Applications — ordinateur', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Carnet de séance');
   });
 
-  test("l'accueil renvoie vers la page et ne présente plus Fenrir", async ({ page }) => {
+  test("l'accueil montre trois applis, avant le parcours, et renvoie vers la page", async ({
+    page,
+  }) => {
     await open(page, '/');
+    const section = page.locator('#apps');
+    await expect(section.getByRole('heading', { level: 3 })).toHaveText([
+      'Carnet de séance',
+      'Học tiếng Việt',
+      'Invoicera',
+    ]);
     await expect(page.locator('#projects')).not.toContainText('Fenrir');
-    await page.getByRole('link', { name: 'Découvrir les applications' }).click();
+    // The section comes before the experiences
+    const appsTop = await section.evaluate(el => el.getBoundingClientRect().top);
+    const expTop = await page.locator('#experience').evaluate(el => el.getBoundingClientRect().top);
+    expect(appsTop).toBeLessThan(expTop);
+    await section.getByRole('link', { name: 'Học tiếng Việt' }).click();
+    await page.waitForURL('**/apps/hoc-tieng-viet/');
+    await open(page, '/');
+    await section.getByRole('link', { name: /Voir les \d+ applications/ }).click();
     await page.waitForURL('**/apps/');
   });
 

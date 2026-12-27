@@ -3,15 +3,9 @@
 import { portfolioData } from '@/lib/mock-data';
 import { useLocale } from '@/contexts/LocaleContext';
 import { MainLayout } from '@/components/templates/MainLayout';
-import { Hero, ProfileSection } from '@/components/sections';
+import { Hero, AppsSection, ProfileSection } from '@/components/sections';
 import { Timeline, BentoGrid, CardList } from '@/components/organisms';
-import {
-  TimelineCard,
-  CredentialCard,
-  ShowcaseCard,
-  BentoCell,
-  CalloutCard,
-} from '@/components/molecules';
+import { TimelineCard, CredentialCard, ShowcaseCard, BentoCell } from '@/components/molecules';
 import {
   toTimelineCardProps,
   toCredentialCardProps,
@@ -35,6 +29,7 @@ export default function HomePage() {
     <MainLayout
       hero={<Hero info={personalInfo} />}
       sections={[
+        <AppsSection key="apps" />,
         <Timeline
           key="experience"
           sectionId="experience"
@@ -42,6 +37,15 @@ export default function HomePage() {
           items={t.data.experiences}
           renderItem={(exp, i) => (
             <TimelineCard {...toTimelineCardProps(exp, t.experienceTypes)} index={i} />
+          )}
+        />,
+        <CardList
+          key="projects"
+          sectionId="projects"
+          title={t.sections.projects}
+          items={t.data.projects}
+          renderItem={(proj, i) => (
+            <ShowcaseCard {...toShowcaseCardProps(proj)} index={i} linkLabel={t.common.visitSite} />
           )}
         />,
         <BentoGrid
@@ -58,23 +62,6 @@ export default function HomePage() {
             { data: skills[6], colSpan: 6 },
           ]}
           renderItem={(skill, i) => <BentoCell {...toBentoCellProps(skill)} index={i} />}
-        />,
-        <CardList
-          key="projects"
-          sectionId="projects"
-          title={t.sections.projects}
-          items={t.data.projects}
-          renderItem={(proj, i) => (
-            <ShowcaseCard {...toShowcaseCardProps(proj)} index={i} linkLabel={t.common.visitSite} />
-          )}
-          footer={
-            <CalloutCard
-              title={t.appsPage.callout.title}
-              text={t.appsPage.callout.text}
-              href="/apps/"
-              linkLabel={t.appsPage.callout.link}
-            />
-          }
         />,
         <Timeline
           key="education"

@@ -4,6 +4,7 @@ export const carnetDeSeance: AppEntry = {
   slug: 'carnet-de-seance',
   name: 'Carnet de séance',
   kind: 'artifact',
+  featured: true,
   tagline: { fr: 'Sport et nutrition', en: 'Training and nutrition' },
   status: { fr: 'Utilisé au quotidien', en: 'Used daily' },
   tags: {

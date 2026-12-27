@@ -26,7 +26,7 @@ Ordre de commit = ordre des tickets : chaque commit compile et passe les tests s
 | PF-19 | Compteur de tests e2e exact + stats à jour      | chore | P2       | ✅ Mergé `aacbdac` |
 | PF-20 | Corriger les informations fausses ou incohérentes | fix   | P0       | ✅ Fait            |
 | PF-21 | Refaire le haut de l'accueil                      | feat  | P0       | ✅ Fait            |
-| PF-22 | Montrer les applis avant le parcours              | feat  | P1       | À faire            |
+| PF-22 | Montrer les applis avant le parcours              | feat  | P1       | ✅ Fait            |
 | PF-23 | Des expériences qui montrent un impact            | feat  | P1       | À faire            |
 | PF-24 | Réduire les compétences                           | feat  | P1       | À faire            |
 | PF-25 | Séparer l'essentiel et les coulisses techniques   | feat  | P1       | À faire            |
@@ -216,7 +216,7 @@ Objectif : en 10 secondes, un recruteur comprend qui je suis, voit une vraie app
 
 Hero en deux colonnes à partir de 1024 px, visuel du Carnet de séance, nouveaux textes, nombre d'applis calculé, titre « Développeur front-end orienté produit » dans les métadonnées.
 
-### PF-22 — Montrer les applis avant le parcours
+### PF-22 — Montrer les applis avant le parcours ✅
 
 Nouvelle section Applications en tête de l'accueil (champ `featured`), sections renumérotées, `CalloutCard` des projets retirée.
 

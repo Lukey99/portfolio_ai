@@ -38,6 +38,8 @@ export interface AppEntry {
   tagline: Localized<string>;
   status: Localized<string>;
   tags: Localized<string[]>;
+  /** Shown in the Applications section of the home page */
+  featured?: boolean;
   /** Without a link, the matching button is not shown */
   demoUrl?: string;
   codeUrl?: string;

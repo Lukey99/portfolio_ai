@@ -1,4 +1,5 @@
 export { Hero } from './Hero';
+export { AppsSection } from './AppsSection';
 export { ProfileSection } from './ProfileSection';
 export { ContactSection } from './ContactSection';
 export { ApiSection } from './ApiSection';

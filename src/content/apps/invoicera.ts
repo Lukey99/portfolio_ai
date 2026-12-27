@@ -6,6 +6,7 @@ export const invoicera: AppEntry = {
   slug: 'invoicera',
   name: 'Invoicera',
   kind: 'web',
+  featured: true,
   tagline: { fr: 'Factures et livraisons', en: 'Invoices and deliveries' },
   status: { fr: 'Prototype', en: 'Prototype' },
   tags: { fr: tags, en: tags },

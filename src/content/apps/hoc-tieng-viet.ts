@@ -4,6 +4,7 @@ export const hocTiengViet: AppEntry = {
   slug: 'hoc-tieng-viet',
   name: 'Học tiếng Việt',
   kind: 'artifact',
+  featured: true,
   tagline: { fr: 'Apprendre le vietnamien du Sud', en: 'Learning Southern Vietnamese' },
   status: { fr: 'Utilisé régulièrement', en: 'Used regularly' },
   tags: {

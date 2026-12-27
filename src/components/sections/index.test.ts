@@ -8,6 +8,7 @@ vi.mock('next/link', () => ({
 import { describe, it, expect } from 'vitest';
 import {
   Hero,
+  AppsSection,
   ContactSection,
   ApiSection,
   AIWorkflowSection,
@@ -21,6 +22,9 @@ import {
 describe('sections/index barrel', () => {
   it('re-exporte Hero', () => {
     expect(Hero).toBeDefined();
+  });
+  it('re-exporte AppsSection', () => {
+    expect(AppsSection).toBeDefined();
   });
   it('re-exporte ContactSection', () => {
     expect(ContactSection).toBeDefined();

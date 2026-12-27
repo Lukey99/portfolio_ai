@@ -15,6 +15,7 @@ vi.mock('@/components/templates/MainLayout', () => ({
 
 vi.mock('@/components/sections', () => ({
   Hero: () => <div data-testid="hero" />,
+  AppsSection: () => null,
   ProfileSection: () => null,
 }));
 
@@ -29,7 +30,6 @@ vi.mock('@/components/molecules', () => ({
   CredentialCard: () => null,
   ShowcaseCard: () => null,
   BentoCell: () => null,
-  CalloutCard: () => null,
 }));
 
 vi.mock('@/adapters/portfolio', () => ({
@@ -53,9 +53,9 @@ describe('HomePage', () => {
     expect(screen.getByTestId('main-layout')).toBeInTheDocument();
   });
 
-  it('passe 4 sections à MainLayout', () => {
+  it('passe 6 sections à MainLayout', () => {
     render(<HomePage />);
-    expect(screen.getByTestId('main-layout').getAttribute('data-sections')).toBe('5');
+    expect(screen.getByTestId('main-layout').getAttribute('data-sections')).toBe('6');
   });
 
   it('passe le Hero en slot hero', () => {

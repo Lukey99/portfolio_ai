@@ -21,6 +21,8 @@ La page Applications se construit à partir de `src/content/apps/`. Aucun compos
 - Une étape ou une langue oubliée provoque une erreur TypeScript.
 - `text` est une phrase, ou `{ intro, bullets }` pour une liste (`intro` est facultatif).
 - Sans `demoUrl` ou `codeUrl`, le bouton correspondant ne s'affiche pas.
+- `featured: true` montre l'appli dans la section Applications de l'accueil, avec son visuel
+  `overview`, son nom, sa `tagline` et son `status`. L'ordre est celui de la liste. Garde-en trois.
 - Sans `media`, la page affiche un emplacement neutre. `alt` décrit le visuel pour les lecteurs
   d'écran, dans les deux langues.
 - La mention sous les visuels est « Captures avec des données fictives ». `media.note` la remplace.

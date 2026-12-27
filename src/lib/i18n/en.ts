@@ -61,11 +61,6 @@ export const en: Translations = {
     close: 'Close',
     play: 'Play the video',
     pause: 'Pause the video',
-    callout: {
-      title: 'My applications',
-      text: 'The apps I came up with, from strength-training logs to learning Vietnamese: the starting problem, the product choices and the tech.',
-      link: 'Explore the applications',
-    },
   },
 
   // ── Tech page intro ─────────────────────────────────────────
@@ -89,15 +84,22 @@ export const en: Translations = {
 
   // ── Portfolio sections ───────────────────────────────────────
   sections: {
-    experience: {
+    apps: {
       number: '01',
+      label: 'Apps',
+      title: 'What I build',
+      subtitle: 'Apps born from real needs, from idea to prototype or daily use.',
+      allLink: 'See all {n} apps',
+    },
+    experience: {
+      number: '02',
       label: 'Experience',
       title: 'My Career',
       subtitle:
         'Varied experiences that have allowed me to develop a comprehensive expertise in front-end development.',
     },
     skills: {
-      number: '02',
+      number: '04',
       label: 'Skills',
       title: 'My Stack',
       subtitle: 'The technologies and tools I use daily to build high-quality interfaces.',
@@ -105,17 +107,17 @@ export const en: Translations = {
     projects: {
       number: '03',
       label: 'Projects',
-      title: 'Entrepreneurial Projects',
+      title: 'Entrepreneurial project',
       subtitle: 'Personal initiatives that reflect my passion for product and user experience.',
     },
     education: {
-      number: '04',
+      number: '05',
       label: 'Education',
       title: 'My Studies',
       subtitle: 'A solid academic background that combines theory and practice.',
     },
     profile: {
-      number: '05',
+      number: '06',
       label: 'Profile',
       title: 'About me',
       subtitle: 'Languages I speak and interests that shape my approach to work.',

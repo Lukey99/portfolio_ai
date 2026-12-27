@@ -60,8 +60,6 @@ export interface Translations {
     close: string;
     play: string;
     pause: string;
-    /** Link to the page, under the home page projects */
-    callout: { title: string; text: string; link: string };
   };
 
   // ── Tech page intro ─────────────────────────────────────────
@@ -87,6 +85,8 @@ export interface Translations {
 
   // ── Portfolio section titles ─────────────────────────────────
   sections: {
+    /** allLink holds {n}, the number of apps */
+    apps: SectionTitleData & { allLink: string };
     experience: SectionTitleData;
     skills: SectionTitleData;
     projects: SectionTitleData;
